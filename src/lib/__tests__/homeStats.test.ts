@@ -189,3 +189,31 @@ describe("headToHead", () => {
     expect(headToHead(null)).toBeNull();
   });
 });
+
+describe("heroStats — shared card window", () => {
+  const s = {
+    totals: {},
+    entries: [
+      { date: "2026-03-05", openmeteo: 90, raysweather: 50 },
+      { date: "2026-03-06", openmeteo: 80, raysweather: 60 },
+      { date: "2026-06-23", composite: 96, openmeteo: 94, raysweather: 70 },
+      { date: "2026-06-24", composite: 94, openmeteo: 92, raysweather: 80 },
+    ],
+  };
+  it("averages every card over the days all carded sources were scored", () => {
+    const h = heroStats(s);
+    expect(h.trackingDays).toBe(4);
+    expect(h.cardDays).toBe(2);
+    expect(h.cardSince).toBe("2026-06-23");
+    const by = Object.fromEntries(h.trackingSources.map((x) => [x.key, x]));
+    expect(by.composite.avg).toBe(95);
+    expect(by.openmeteo.avg).toBe(93);
+    expect(by.raysweather.avg).toBe(75);
+    expect(by.raysweather.days).toBe(2);
+  });
+  it("keeps the full head-to-head window when a source has no scores at all", () => {
+    const h = heroStats({ totals: {}, entries: s.entries.slice(0, 2) });
+    expect(h.cardDays).toBe(2);
+    expect(h.trackingSources.map((x) => x.key)).toEqual(["openmeteo", "raysweather"]);
+  });
+});

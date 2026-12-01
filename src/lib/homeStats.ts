@@ -21,7 +21,10 @@ export interface HeroStats {
   rays: SourceStat | null; bestFree: SourceStat | null;
   pointGap: number; raysWrongDays: number;
   // Tracking-period stats (entries where raysweather is present)
-  trackingDays: number; trackingSources: SourceStat[];
+  trackingDays: number;
+  // The hero cards' shared window: days every carded source was scored.
+  cardDays: number; cardSince: string | null;
+  trackingSources: SourceStat[];
   trackingRays: SourceStat | null; trackingBestFree: SourceStat | null;
   trackingPointGap: number; trackingFreeNeverWrong: boolean; trackingRaysWrong: number;
   // Open-Meteo full-record (474-day) stat
@@ -71,8 +74,20 @@ export function heroStats(scores: Scores | null): HeroStats {
   const trackingDays = trackingEntries.length;
 
   const TRACKING_ORDER: SrcKey[] = ["composite", "openmeteo", "raysweather"];
+  // The hero cards compare like with like: only days on which every carded
+  // source was scored. The Index starts 2026-06-23 and Ray's 2026-03-05, so
+  // averaging each over its own record put a 159-day Index next to a 268-day
+  // Ray. A source with no scores at all is not carded and does not narrow it.
+  const isNum = (e: unknown, k: SrcKey) => typeof (e as Record<string, unknown>)[k] === "number";
+  const carded = TRACKING_ORDER.filter((k) => trackingEntries.some((e) => isNum(e, k)));
+  const cardEntries = trackingEntries.filter((e) => carded.every((k) => isNum(e, k)));
+  const cardDays = cardEntries.length;
+  const cardSince = cardEntries.reduce<string | null>((min, e) => {
+    const d = typeof e.date === "string" ? e.date : null;
+    return d !== null && (min === null || d < min) ? d : min;
+  }, null);
   const trackingScoreMap: Record<SrcKey, number[]> = { composite: [], openmeteo: [], apple_weather: [], raysweather: [] };
-  for (const e of trackingEntries) {
+  for (const e of cardEntries) {
     for (const k of TRACKING_ORDER) {
       if (typeof (e as Record<string, unknown>)[k] === "number") {
         trackingScoreMap[k].push((e as Record<string, unknown>)[k] as number);
@@ -98,7 +113,7 @@ export function heroStats(scores: Scores | null): HeroStats {
 
   return {
     trackedDays, sources, rays, bestFree, pointGap, raysWrongDays: rays?.wrong ?? 0,
-    trackingDays, trackingSources, trackingRays, trackingBestFree,
+    trackingDays, cardDays, cardSince, trackingSources, trackingRays, trackingBestFree,
     trackingPointGap, trackingFreeNeverWrong, trackingRaysWrong,
     openmeteoFull,
   };

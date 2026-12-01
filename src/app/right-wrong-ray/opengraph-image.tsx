@@ -33,7 +33,8 @@ export default async function OgImage() {
     },
     {
       label: "Days scored head-to-head",
-      value: String(stats.trackingDays || "—"),
+      // The two averages above share the hero's window, so count that window.
+      value: String(stats.cardDays || "—"),
       color: "#ffffff",
       border: "rgba(148, 163, 184, 0.35)",
     },

@@ -5,6 +5,7 @@ import Scoreboard from "@/components/Scoreboard";
 import ForecasterLogos from "@/components/ForecasterLogos";
 import WeatherBackdrop from "@/components/WeatherBackdrop";
 import { copy } from "@/content/copy";
+import { fmtLongDate } from "@/lib/dates";
 
 export default function Hero({ stats, forecasters }: { stats: HeroStats; forecasters: string[] }) {
   return (
@@ -26,6 +27,11 @@ export default function Hero({ stats, forecasters }: { stats: HeroStats; forecas
         <ForecasterLogos sources={forecasters} align="start" />
         <div className="mt-5 max-w-md">
           <Scoreboard sources={stats.trackingSources} />
+          {stats.cardSince && stats.cardDays < stats.trackingDays && (
+            <p className="mt-2 text-xs text-white/75">
+              All three averaged over the same {stats.cardDays} days, since {fmtLongDate(stats.cardSince)}.
+            </p>
+          )}
         </div>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           <Link href="/right-wrong-ray"
