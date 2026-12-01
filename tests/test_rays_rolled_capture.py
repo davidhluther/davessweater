@@ -95,7 +95,9 @@ def test_compare_scores_normal_capture():
 def test_compare_unchanged_for_stored_capture_without_flag():
     # History rule: a capture saved before the flag existed scores exactly as before.
     stored = json.load(open(Path(compare.DATA_DIR) / "predictions" / "2026-11-28" / "rays_boone.json"))
-    assert "capture_status" not in stored
+    # 12/01: the history fix flagged this day rolled; drop the flag to test an unflagged capture.
+    stored.pop("capture_status", None)
+    stored.pop("capture_status_note", None)
     pred = compare._best_rays_prediction(stored, "2026-11-28")
     assert pred["today_high_f"] == 53.0
 
