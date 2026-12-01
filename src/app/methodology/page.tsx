@@ -182,7 +182,7 @@ export default async function Page() {
         <p className="mt-1 max-w-2xl ds-body text-muted">
           Most services hand us a finished daily low that already covers the whole day, including the pre-dawn
           hours. Two of them, Met.no and OpenWeather, don&apos;t. We rebuild their daily low ourselves from an
-          hour-by-hour feed, and by the time we capture at midday that feed no longer reaches back to the
+          hour-by-hour feed, and by the time we capture, usually in the late morning or early afternoon, that feed no longer reaches back to the
           overnight low.
         </p>
         <p className="mt-3 max-w-2xl ds-body text-muted">

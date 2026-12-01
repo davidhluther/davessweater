@@ -75,11 +75,11 @@ The capture-and-score pipeline is Python standard library only: no pip install, 
 
 ## What does the daily GitHub Actions job actually do?
 
-One daily cron job does the whole loop: capture today's forecast from each source around midday, then fetch yesterday's verified actuals and score every forecast against them. It commits the results back to the repo, which triggers a fresh site build. No human touches it. One daily cron job, and the scoreboard updates itself.
+One daily cron job does the whole loop: capture today's forecast from each source, usually in the late morning or early afternoon, then fetch yesterday's verified actuals and score every forecast against them. It commits the results back to the repo, which triggers a fresh site build. No human touches it. One daily cron job, and the scoreboard updates itself.
 
-### Capture at midday, score against tomorrow's actuals
+### Capture once a day, score against that day's actuals
 
-The timing matters for honesty. Each forecast is captured around midday and graded against the next day's verified actuals, so what the scoreboard measures is short-range accuracy, roughly a one-day lead time. That's a real, repeatable test, and it's the one we run. It is not a claim about 7- or 10-day forecasts; forecast skill decays with lead time, and the shape of that decay is published meteorology (see NOAA's [Forecast Verification](https://www.weather.gov/about/verification) materials), not something this site has measured. When you see our numbers, read them as a short-range local data point. For the longer-horizon question, see [how accurate a 10-day forecast really is](/resources/articles/how-accurate-is-a-10-day-forecast).
+The timing matters for honesty. Each forecast is captured once a day, usually in the late morning or early afternoon, and graded the next day against that day's verified actuals, so what the scoreboard measures is short-range accuracy, the forecast for the same day it was captured. That's a real, repeatable test, and it's the one we run. It is not a claim about 7- or 10-day forecasts; forecast skill decays with lead time, and the shape of that decay is published meteorology (see NOAA's [Forecast Verification](https://www.weather.gov/about/verification) materials), not something this site has measured. When you see our numbers, read them as a short-range local data point. For the longer-horizon question, see [how accurate a 10-day forecast really is](/resources/articles/how-accurate-is-a-10-day-forecast).
 
 ### No servers, no employees, no database bill
 
@@ -119,7 +119,7 @@ By our tracker, yes. Over 118 days, Open-Meteo (free) averaged 92.0 and Ray's We
 
 ### What does the GitHub Actions job actually do each day?
 
-One daily cron run captures the day's forecast from each source around midday, fetches the prior day's verified actuals, scores every forecast against them, and commits the results. That commit triggers a fresh Vercel build. No servers stay running between jobs, and no one runs it by hand.
+One daily cron run captures the day's forecast from each source, usually in the late morning or early afternoon, fetches the prior day's verified actuals, scores every forecast against them, and commits the results. That commit triggers a fresh Vercel build. No servers stay running between jobs, and no one runs it by hand.
 
 ### Do you pay for Vercel hosting?
 

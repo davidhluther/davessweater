@@ -35,7 +35,7 @@ A 71.0 means Ray's forecasts land, on average, within striking distance of the a
 
 ## How do we score Ray's Weather's accuracy?
 
-We capture each forecast around midday, then score it against the next day's verified actuals on a fixed 100-point scale. Temperature carries the most weight, wind and precipitation the rest. The same model runs on every forecaster, so the comparison is apples to apples. Full detail lives on [how the 100-point scoring works](/methodology).
+We capture each forecast once a day, usually in the late morning or early afternoon, then score it the next day against that day's verified actuals on a fixed 100-point scale. Temperature carries the most weight, wind and precipitation the rest. The same model runs on every forecaster, so the comparison is apples to apples. Full detail lives on [how the 100-point scoring works](/methodology).
 
 ### How does the 100-point model work?
 
@@ -107,7 +107,7 @@ Open-Meteo wins the window and holds up over the long haul at 91.8 across 484 da
 
 ### A fair word on lead time (short-range only)
 
-One honest limit is that everything here is short-range. We capture each forecast around midday and score it against the next day's actuals, so this measures next-day accuracy, not seven- or ten-day accuracy. Forecast skill decays with lead time for every source. That is settled meteorology, not something we measured. For that longer view, see [how accurate a 10-day forecast really is](/resources/articles/how-accurate-is-a-10-day-forecast).
+One honest limit is that everything here is short-range. We capture each forecast once a day, usually in the late morning or early afternoon, and score it against that day's actuals, so this measures same-day accuracy, not seven- or ten-day accuracy. Forecast skill decays with lead time for every source. That is settled meteorology, not something we measured. For that longer view, see [how accurate a 10-day forecast really is](/resources/articles/how-accurate-is-a-10-day-forecast).
 
 ## So should you still use Ray's Weather?
 
@@ -141,7 +141,7 @@ Yes, Ray's has strong days. Its best June 2026 forecast scored 90.7 on June 24, 
 
 ### How do you score Ray's Weather accuracy?
 
-We capture each forecast around midday and score it against the next day's verified actuals on a 100-point model that gives high temp 30, low temp 30, wind 20, precip type 10, and precip amount 10. Actuals come from the Open-Meteo historical archive, which we disclose on our methodology page.
+We capture each forecast once a day, usually in the late morning or early afternoon, and score it the next day against that day's verified actuals on a 100-point model that gives high temp 30, low temp 30, wind 20, precip type 10, and precip amount 10. Actuals come from the Open-Meteo historical archive, which we disclose on our methodology page.
 
 ### Is Ray's Weather worth it if free apps are more accurate?
 

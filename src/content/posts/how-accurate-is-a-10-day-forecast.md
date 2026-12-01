@@ -17,7 +17,7 @@ A 10-day forecast is right only about half the time, per NOAA's NESDIS: near 90%
 - The atmosphere has a hard predictability limit of about two weeks; nobody forecasts specific weather reliably past ~10 days
 - Which source you pick matters even one day out: in our 118-day local tracker the best free forecast averaged 92.0 and the paid local incumbent averaged 71.0
 - A 10-day forecast is still useful, as a trend, not a plan
-- Our tracker is short-range only (midday capture vs next-day verified actuals), so the horizon curve above is NOAA's, not ours
+- Our tracker is short-range only (a same-day forecast, captured once a day, vs that day's verified actuals), so the horizon curve above is NOAA's, not ours
 
 ## How accurate is a 10-day forecast, really?
 
@@ -68,7 +68,7 @@ This is not a technology problem you can spend your way out of. Better satellite
 
 The free ones, at least where we've measured. Across 118 days of local tracking in Boone, the best free source (Open-Meteo) averaged 92.0 on our 100-point scale, while the paid local incumbent, Ray's Weather, averaged 71.0. That's about a 21-point gap a day, one day out, between two forecasts for the same sky.
 
-One honest caveat up front: This is short-range accuracy. We capture each forecast around midday and score it against the next day's verified actuals, so it speaks to one-day-out skill, not the 10-day decay curve above. Use it as proof that source choice matters even at close range, because it clearly does.
+One honest caveat up front: This is short-range accuracy. We capture each forecast once a day, usually in the late morning or early afternoon, and score it against that day's verified actuals, so it speaks to same-day skill, not the 10-day decay curve above. Use it as proof that source choice matters even at close range, because it clearly does.
 
 ### What our 118-day local tracker found
 
@@ -100,7 +100,7 @@ Practically, check the 10-day to sense the season's mood, check the 5-day to mak
 
 ## How we score forecasts, and why you can check our math
 
-Every source, every day, on a fixed 100-point scale. High temp is worth 30 points, low temp 30, wind 20, precipitation type 10, and precipitation amount 10, snow-aware, so a blown snow total costs differently than a blown rain total. We capture forecasts around midday, then grade them against the next day's verified actuals from the Open-Meteo historical archive. The full rubric, including that disclosed archive-as-actuals detail, lives on the methodology page.
+Every source, every day, on a fixed 100-point scale. High temp is worth 30 points, low temp 30, wind 20, precipitation type 10, and precipitation amount 10, snow-aware, so a blown snow total costs differently than a blown rain total. We capture forecasts once a day, usually in the late morning or early afternoon, then grade them the next day against that day's verified actuals from the Open-Meteo historical archive. The full rubric, including that disclosed archive-as-actuals detail, lives on the methodology page.
 
 Nothing here is a black box. The scores are public, the data exports to CSV and JSON, and you can trace any single day's grade back to the forecast that earned it.
 

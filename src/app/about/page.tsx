@@ -63,7 +63,7 @@ export default function Page() {
       <SectionBand tone="light">
         <h2 className="ds-h2">The short version</h2>
         <p className="mt-2 max-w-2xl text-sm">
-          Every day around midday we capture what each forecaster predicts for Boone. The next day, the sky
+          Once a day, usually in the late morning or early afternoon, we capture what each forecaster predicts for Boone. The next day, the sky
           settles the question, and everyone gets graded on the same open 100-point rubric. The scores, the
           raw files, and the math are public. Nothing here is gated, subscribed, or sponsored, and{" "}
           <Link href="/methodology" className="text-teal underline underline-offset-2">the scoring is documented</Link>{" "}
