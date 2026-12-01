@@ -348,7 +348,8 @@ def main(argv=None):
             f"{res[n]['per_source'].get(src, {}).get('mean', float('nan')):9.2f} r{res[n]['per_source'].get(src, {}).get('rank', 0):<2d}    "
             for n in names))
     rc = [s for s in live if live[s]["rank"] != s1.get(s, {}).get("rank")]
-    print(f"\nRank changes, live to S1: {', '.join(f'{s} {live[s]['rank']}->{s1[s]['rank']}' for s in rc) or 'none'}")
+    changes = ", ".join("%s %s->%s" % (s, live[s]["rank"], s1[s]["rank"]) for s in rc) or "none"
+    print("\nRank changes, live to S1: " + changes)
     for n in names:
         rp = res[n]["per_source"].get(RAY, {})
         print(f"Ray days graded Wrong (<{WRONG_BELOW}), {n}: {rp.get('wrong_days')} of {rp.get('n')}")
