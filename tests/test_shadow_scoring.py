@@ -227,3 +227,22 @@ def test_main_stops_on_malformed_stored_data(tmp_path):
     assert not out.exists()
 
 
+# ── rebuilt sibling vs a rolled original (Codex should-fix, 11/30) ───────────
+def test_rolled_original_wins_over_an_unflagged_rebuilt_sibling(tmp_path):
+    pred_dir = tmp_path / "predictions" / "2026-11-30"
+    _write(pred_dir / "rays_boone.json", {"capture_status": "rolled",
+                                          "forecast": {"today_high_f": None, "first_strip_high_f": 49.0}})
+    _write(pred_dir / "rays_boone.rebuilt.json", {"forecast": {"today_high_f": 49.0, "tonight_low_f": 29.0},
+                                                  "daily": [{"date": "2026-11-30", "high_f": 49.0}]})
+    path = compare._rays_capture_path(pred_dir)
+    assert path.name == "rays_boone.json"
+    assert compare._best_rays_prediction(json.load(open(path)), "2026-11-30") is None
+
+
+def test_rebuilt_sibling_still_preferred_when_the_original_is_not_rolled(tmp_path):
+    pred_dir = tmp_path / "predictions" / "2026-10-01"
+    _write(pred_dir / "rays_boone.json", {"forecast": {"today_high_f": 60.0}})
+    _write(pred_dir / "rays_boone.rebuilt.json", {"forecast": {"today_high_f": 60.0}})
+    assert compare._rays_capture_path(pred_dir).name == "rays_boone.rebuilt.json"
+    (pred_dir / "rays_boone.rebuilt.json").unlink()
+    assert compare._rays_capture_path(pred_dir).name == "rays_boone.json"

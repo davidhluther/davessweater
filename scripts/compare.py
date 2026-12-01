@@ -118,6 +118,28 @@ def _get_low(entry):
     return entry.get("tonight_low_f", entry.get("today_low_f", entry.get("low_f")))
 
 
+def _rays_capture_path(pred_dir):
+    """Which saved Ray capture to score for a day.
+
+    The backfill-rebuilt sibling (rays_boone.rebuilt.json: anchored dates,
+    recovered wind interval and precip_type) is preferred when present, unless
+    the original capture is flagged capture_status="rolled". A rebuilt file can
+    predate that flag, and without it a rolled original would be scored on
+    tomorrow's strip high. Keyed on the explicit flag only, like
+    _best_rays_prediction, so stored history and any rescore of it are
+    unchanged."""
+    original = Path(pred_dir) / "rays_boone.json"
+    rebuilt = Path(pred_dir) / "rays_boone.rebuilt.json"
+    if original.exists():
+        try:
+            with open(original) as f:
+                if json.load(f).get("capture_status") == "rolled":
+                    return original
+        except (json.JSONDecodeError, OSError, AttributeError):
+            pass
+    return rebuilt if rebuilt.exists() else original
+
+
 def _best_rays_prediction(rays_data, target_date):
     """
     Build the best prediction dict from Ray's data by merging forecast + daily.
@@ -558,8 +580,7 @@ def run_daily_comparison(target_date=None):
     # Score Ray's prediction (from extracted data — may be sparse).
     # Prefer the backfill-rebuilt sibling (anchored dates + recovered wind
     # interval / precip_type) when present; fall back to the original capture.
-    rays_rebuilt = pred_dir / "rays_boone.rebuilt.json"
-    rays_path = rays_rebuilt if rays_rebuilt.exists() else pred_dir / "rays_boone.json"
+    rays_path = _rays_capture_path(pred_dir)
     if rays_path.exists():
         with open(rays_path) as f:
             rays_data = json.load(f)
@@ -855,8 +876,7 @@ def build_latest_forecasts():
                 member_contracts["openmeteo"] = c
                 break
 
-    rays_rebuilt = pred_dir / "rays_boone.rebuilt.json"
-    rays_path = rays_rebuilt if rays_rebuilt.exists() else pred_dir / "rays_boone.json"
+    rays_path = _rays_capture_path(pred_dir)
     if rays_path.exists():
         rays_pred = _best_rays_prediction(json.load(open(rays_path)), date)
         if rays_pred and (_get_high(rays_pred) is not None or _get_low(rays_pred) is not None):
@@ -1000,8 +1020,7 @@ def build_forecast_5day():
                 sky[day["date"]] = day.get("category")
         hourly_by_date = _daytime_hourly(om.get("hourly") or {}, window)
 
-    rays_rebuilt = pred_dir / "rays_boone.rebuilt.json"
-    rays = _load(rays_rebuilt if rays_rebuilt.exists() else pred_dir / "rays_boone.json")
+    rays = _load(_rays_capture_path(pred_dir))
     if rays:
         rows = {r.get("date"): r for r in (rays.get("daily") or [])}
         for d in window:
