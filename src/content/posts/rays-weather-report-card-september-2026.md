@@ -24,7 +24,7 @@ We scored 30 days of Boone forecasts in September 2026. Open-Meteo averaged 92.8
 
 Ray's Weather averaged 76.8 across 30 scored days in September 2026, which is Right territory by 1.8 points. He posted 17 Right days, 12 Meh days, and 1 Wrong day. Open-Meteo averaged 92.8 and never left Right territory.
 
-We capture each source's forecast around midday and grade it the next day against verified actuals from the Open-Meteo historical archive. The monthly score is the mean of the daily 0 to 100 grades. September had 30 clean days for every source.
+We capture each source's forecast once a day, usually in the late morning or early afternoon, and grade it the next day against verified actuals from the Open-Meteo historical archive. The monthly score is the mean of the daily 0 to 100 grades. September had 30 clean days for every source.
 
 ### September 2026 at a glance
 
@@ -105,7 +105,7 @@ Of the nine forecasters we track in Boone, MET Norway had the highest September 
 
 ### How does Dave's Sweater score a forecast?
 
-Each forecast is graded out of 100 points: high temp 30, low temp 30, wind 20, and precipitation 20. We capture the forecast around midday and score it the next day against verified actuals from the Open-Meteo archive. The scoring is snow-aware and documented on the methodology page.
+Each forecast is graded out of 100 points: high temp 30, low temp 30, wind 20, and precipitation 20. We capture the forecast once a day, usually in the late morning or early afternoon, and score it the next day against verified actuals from the Open-Meteo archive. The scoring is snow-aware and documented on the methodology page.
 
 ### Why did Ray's Weather score lower than the free apps?
 

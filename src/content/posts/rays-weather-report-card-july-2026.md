@@ -87,7 +87,7 @@ Ray's Weather publishes a forecast of rain or snow but never a numeric total. On
 
 A 13.2-point gap means the paid forecast landed about a grade band below the free one, on average, for a whole month. Open-Meteo turned in an A- and Ray's a C+. The gap is smaller than June's 21.2 points, and it has not closed. Through July 31, across the 147 days Ray's has been scored since March 5, Open-Meteo averages 90.0 and Ray's 69.2, a 20.8-point difference on the same days.
 
-This is a short-range measurement. We grade a forecast captured around midday against the next day's actuals, so it says nothing about [seven- or ten-day lead time](/resources/articles/how-accurate-is-a-10-day-forecast). The longer argument lives in [is Ray's Weather accurate?](/resources/articles/is-rays-weather-accurate), and the June numbers are in the [June 2026 report card](/report-card/2026-06).
+This is a short-range measurement. We grade a forecast captured that same day, usually early in the morning, against that day's actuals, so it says nothing about [seven- or ten-day lead time](/resources/articles/how-accurate-is-a-10-day-forecast). The longer argument lives in [is Ray's Weather accurate?](/resources/articles/is-rays-weather-accurate), and the June numbers are in the [June 2026 report card](/report-card/2026-06).
 
 ## See the live scoreboard
 
@@ -105,7 +105,7 @@ Of the nine forecasters we track in Boone, Google had the highest July average a
 
 ### How does Dave's Sweater score a forecast?
 
-Each forecast is graded out of 100 points: high temp 30, low temp 30, wind 20, and precipitation 20. We capture the forecast around midday and score it the next day against verified actuals from the Open-Meteo archive. The scoring is snow-aware and documented on the methodology page.
+Each forecast is graded out of 100 points: high temp 30, low temp 30, wind 20, and precipitation 20. We capture the forecast once a day, usually early in the morning, and score it the next day against verified actuals from the Open-Meteo archive. The scoring is snow-aware and documented on the methodology page.
 
 ### Why did Ray's Weather score lower than the free apps?
 

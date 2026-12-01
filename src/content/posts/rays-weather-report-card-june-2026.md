@@ -24,7 +24,7 @@ We scored 29 days of Boone forecasts in June 2026. Open-Meteo led at 92.3, Apple
 
 Ray's Weather averaged 73.3 across 29 scored days in June 2026, landing in "Meh" territory, a passing month but not a strong one. He posted 14 Right days, 11 Meh days, and 4 Wrong days. The free apps most people ignore did better. Open-Meteo averaged 92.3 and Apple Weather 88.0, neither dipping into Wrong even once.
 
-Every day around midday we capture what each source predicts, then score it the next day against verified actuals from the Open-Meteo historical archive. June gave us 29 clean days to grade. The headline is the gap of 19.0 points a day between the best free forecast and the paid one, on the same weather, in the same town.
+Every day, usually around midday, we capture what each source predicts for that day, then score it the next day against verified actuals from the Open-Meteo historical archive. June gave us 29 clean days to grade. The headline is the gap of 19.0 points a day between the best free forecast and the paid one, on the same weather, in the same town.
 
 ### June 2026 at a glance
 
@@ -84,7 +84,7 @@ Ray's Weather never gives a numeric precip total, and our rule handles that even
 
 A 19.0-point monthly gap means the paid forecast landed a grade band below the free one, every day on average, for a whole month. In classroom terms, Open-Meteo turned in a low-A month and Ray's turned in a C. That gap is not a fluke of June. It tracks the full 118-day record, where Open-Meteo averages 92.0 and Ray's 71.0, about 21 points a day.
 
-Worth keeping in scope. This is a short-range measurement. We capture each forecast around midday and score it against the next day's actuals, so what we're grading is one-day-out accuracy, not [seven- or ten-day lead time](/resources/articles/how-accurate-is-a-10-day-forecast). If you want the full methodology and its limits, the [live scoreboard, updated daily](/right-wrong-ray) shows every source scored, every day, and links back to the receipts. For the longer argument, see [is Ray's Weather accurate?](/resources/articles/is-rays-weather-accurate).
+Worth keeping in scope. This is a short-range measurement. We capture each forecast once a day, usually around midday, and score it against that day's actuals, so what we're grading is same-day accuracy, not [seven- or ten-day lead time](/resources/articles/how-accurate-is-a-10-day-forecast). If you want the full methodology and its limits, the [live scoreboard, updated daily](/right-wrong-ray) shows every source scored, every day, and links back to the receipts. For the longer argument, see [is Ray's Weather accurate?](/resources/articles/is-rays-weather-accurate).
 
 ## See the live scoreboard
 
@@ -104,7 +104,7 @@ Open-Meteo was the most accurate Boone forecast in June 2026 at 92.3 out of 100,
 
 ### How does Dave's Sweater score a forecast?
 
-Each forecast is graded out of 100 points: high temp 30, low temp 30, wind 20, precip type 10, and precip amount 10. We capture the forecast around midday and score it the next day against verified actuals. The scoring is snow-aware and fully documented on the methodology page.
+Each forecast is graded out of 100 points: high temp 30, low temp 30, wind 20, precip type 10, and precip amount 10. We capture the forecast once a day, usually around midday, and score it the next day against verified actuals. The scoring is snow-aware and fully documented on the methodology page.
 
 ### Why did Ray's Weather score lower than the free apps?
 

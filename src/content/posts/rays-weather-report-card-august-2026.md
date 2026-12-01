@@ -24,7 +24,7 @@ We scored 31 days of Boone forecasts in August 2026. Open-Meteo averaged 90.0 an
 
 Ray's Weather averaged 75.3 across 31 scored days in August 2026. That is 0.3 points above the Right line, and the shape underneath it is lopsided. He posted 18 Right days, 11 Meh days, and 2 Wrong days. Open-Meteo averaged 90.0 with 30 Right days and one Meh, a 74.3 on August 27.
 
-Every day around midday we capture each source's forecast, then score it the next day against verified actuals from the Open-Meteo historical archive. The monthly score is the mean of the daily 0 to 100 grades. August had 31 days to grade for every source except OpenWeather, which has 30 scored days.
+Every day, usually early in the morning, we capture each source's forecast, then score it the next day against verified actuals from the Open-Meteo historical archive. The monthly score is the mean of the daily 0 to 100 grades. August had 31 days to grade for every source except OpenWeather, which has 30 scored days.
 
 ### August 2026 at a glance
 
@@ -107,7 +107,7 @@ Of the nine forecasters we track in Boone, MET Norway had the highest August ave
 
 ### How does Dave's Sweater score a forecast?
 
-Each forecast is graded out of 100 points: high temp 30, low temp 30, wind 20, and precipitation 20. We capture the forecast around midday and score it the next day against verified actuals from the Open-Meteo archive. The scoring is snow-aware and documented on the methodology page.
+Each forecast is graded out of 100 points: high temp 30, low temp 30, wind 20, and precipitation 20. We capture the forecast once a day, usually early in the morning, and score it the next day against verified actuals from the Open-Meteo archive. The scoring is snow-aware and documented on the methodology page.
 
 ### Why did Ray's Weather score lower than the free apps?
 

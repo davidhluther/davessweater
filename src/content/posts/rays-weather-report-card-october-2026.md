@@ -26,7 +26,7 @@ Ray's Weather averaged 74.6 across 31 scored days in October 2026, which is Meh 
 
 That 0.4 matters more than its size suggests. July, August, and September all finished as Right months for Ray's, if narrowly, and October broke the run. June, at 69.7, was the last month he averaged below 75.
 
-We capture each source's forecast around midday and grade it the next day against verified actuals from the Open-Meteo historical archive. The monthly score is the mean of the daily 0 to 100 grades. October had 31 clean days for every source.
+We capture each source's forecast once a day, usually in the late morning or early afternoon, and grade it the next day against verified actuals from the Open-Meteo historical archive. The monthly score is the mean of the daily 0 to 100 grades. October had 31 clean days for every source.
 
 ### October 2026 at a glance
 
@@ -111,7 +111,7 @@ Of the nine forecasters we track in Boone, MET Norway had the highest October av
 
 ### How does Dave's Sweater score a forecast?
 
-Each forecast is graded out of 100 points across high temp, low temp, wind, and precipitation. We capture the forecast around midday and score it the next day against verified actuals from the Open-Meteo archive. The scoring is snow-aware and documented on the methodology page.
+Each forecast is graded out of 100 points across high temp, low temp, wind, and precipitation. We capture the forecast once a day, usually in the late morning or early afternoon, and score it the next day against verified actuals from the Open-Meteo archive. The scoring is snow-aware and documented on the methodology page.
 
 ### Why did Ray's Weather score lower than the free apps?
 
