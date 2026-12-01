@@ -165,3 +165,65 @@ def test_flagged_rolled_day_unscored_live_is_scored_by_arm_i(tmp_path):
     keys = sorted(temps)
     hourly.write_text(json.dumps({"hourly": {"time": keys, "temperature_2m": [temps[k] for k in keys]}}))
     assert ss.main(["--data-dir", str(data_dir), "--hourly", str(hourly), "--out", str(tmp_path / "o")]) == 0
+
+
+# ── stored-data integrity (Codex must-fix, 11/30) ────────────────────────────
+import pytest  # noqa: E402
+
+
+def _hourly_file(tmp_path, temps):
+    hourly = tmp_path / "hourly.json"
+    keys = sorted(temps)
+    hourly.write_text(json.dumps({"hourly": {"time": keys, "temperature_2m": [temps[k] for k in keys]}}))
+    return hourly
+
+
+def test_load_rows_fails_on_an_unreadable_comparison(tmp_path):
+    data_dir, _, _ = _make_data(tmp_path)
+    (data_dir / "comparisons" / "2026-11-29.json").write_text("{not json")
+    with pytest.raises(ss.StoredDataError) as e:
+        ss.load_rows(data_dir)
+    assert "2026-11-29.json" in str(e.value)
+
+
+@pytest.mark.parametrize("mutate, needle", [
+    (lambda c: c.pop("date"), "no date"),
+    (lambda c: c.pop("actuals"), "no actuals"),
+    (lambda c: c["sources"].__setitem__("openmeteo", "oops"), "openmeteo"),
+    (lambda c: c["sources"]["openmeteo"].pop("score"), "openmeteo"),
+    (lambda c: c["sources"]["openmeteo"].pop("prediction"), "openmeteo"),
+    (lambda c: c["sources"]["openmeteo"]["score"].pop("score"), "openmeteo"),
+])
+def test_load_rows_names_the_file_and_row_for_malformed_data(tmp_path, mutate, needle):
+    data_dir, _, comp = _make_data(tmp_path)
+    mutate(comp)
+    _write(data_dir / "comparisons" / "2026-11-28.json", comp)
+    with pytest.raises(ss.StoredDataError) as e:
+        ss.load_rows(data_dir)
+    assert "2026-11-28.json" in str(e.value) and needle in str(e.value)
+
+
+def test_note_only_placeholder_is_counted_not_failed(tmp_path):
+    # 2026-03-04 is the one stored case: Ray's screenshot with "extraction
+    # pending", no prediction and no score. Legitimate, so it is reported.
+    data_dir, _, comp = _make_data(tmp_path)
+    comp["sources"]["raysweather"] = {"note": "Screenshot captured but structured data extraction pending",
+                                      "screenshot": "predictions/2026-11-28/rays_forecast.png"}
+    _write(data_dir / "comparisons" / "2026-11-28.json", comp)
+    unscored = []
+    rows = ss.load_rows(data_dir, unscored=unscored)
+    assert [r["src"] for r in rows] == ["openmeteo"]
+    assert unscored == [{"date": "2026-11-28", "src": "raysweather",
+                         "note": "Screenshot captured but structured data extraction pending"}]
+
+
+def test_main_stops_on_malformed_stored_data(tmp_path):
+    data_dir, temps, comp = _make_data(tmp_path / "data")
+    comp["sources"]["openmeteo"].pop("score")
+    _write(data_dir / "comparisons" / "2026-11-28.json", comp)
+    out = tmp_path / "o"
+    assert ss.main(["--data-dir", str(data_dir), "--hourly", str(_hourly_file(tmp_path, temps)),
+                    "--out", str(out)]) == 2
+    assert not out.exists()
+
+

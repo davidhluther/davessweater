@@ -80,22 +80,46 @@ VARIANTS = {
 
 
 # ── inputs ───────────────────────────────────────────────────────────────────
-def load_rows(data_dir=DATA_DIR, since=None, until=None):
+class StoredDataError(Exception):
+    """A stored comparison is malformed. The live-reproduction gate stops on
+    it rather than skipping the row, so a pass means every stored source-day
+    was checked."""
+
+
+def load_rows(data_dir=DATA_DIR, since=None, until=None, unscored=None):
     """Every stored, scored source-day: the raw prediction, its contract, the
-    normalized actuals and the stored score."""
+    normalized actuals and the stored score.
+
+    Malformed data raises StoredDataError naming the file and row: an
+    unreadable file, a missing date or actuals, a source entry that is not an
+    object, or a prediction without a score (or the reverse). The only stored
+    source-day that legitimately has neither is a note-only placeholder (Ray's
+    "Screenshot captured but structured data extraction pending", 2026-03-04);
+    those are appended to `unscored`, when given, so the run can report them."""
     rows = []
     for p in sorted((data_dir / "comparisons").glob("*.json")):
         try:
-            comp = json.load(open(p))
-        except (json.JSONDecodeError, OSError):
-            continue
+            with open(p) as f:
+                comp = json.load(f)
+        except (json.JSONDecodeError, OSError, UnicodeDecodeError) as e:
+            raise StoredDataError(f"{p.name}: unreadable ({e})")
+        if not isinstance(comp, dict):
+            raise StoredDataError(f"{p.name}: not a JSON object")
         d, act = comp.get("date"), comp.get("actuals")
-        if not d or not act or (since and d < since) or (until and d > until):
+        if not d:
+            raise StoredDataError(f"{p.name}: no date")
+        if (since and d < since) or (until and d > until):
             continue
+        if not act:
+            raise StoredDataError(f"{p.name} ({d}): no actuals")
+        sources = comp.get("sources")
+        if not isinstance(sources, dict):
+            raise StoredDataError(f"{p.name} ({d}): no sources object")
         norm = compare._normalize_actual(act)
-        for src, sd in (comp.get("sources") or {}).items():
+        for src, sd in sources.items():
+            where = f"{p.name} ({d}), source {src}"
             if not isinstance(sd, dict):
-                continue
+                raise StoredDataError(f"{where}: entry is {type(sd).__name__}, not an object")
             if src == RAY and sd.get("capture_status") == "rolled" and "score" not in sd:
                 # Flagged rolled capture (capture_rays.py, 11/30/2026 on): live
                 # left the day unscored. Only arm (i) can score it.
@@ -103,12 +127,23 @@ def load_rows(data_dir=DATA_DIR, since=None, until=None):
                 rows.append({"date": d, "src": src, "raw": cap.get("forecast") or {},
                              "pred": None, "act": norm, "stored": None})
                 continue
-            pred = sd.get("prediction")
-            if pred is None or not isinstance(sd.get("score"), dict):
+            has_pred = sd.get("prediction") is not None
+            has_score = "score" in sd
+            if not has_pred and not has_score and sd.get("note"):
+                if unscored is not None:
+                    unscored.append({"date": d, "src": src, "note": sd["note"]})
                 continue
+            if not has_pred:
+                raise StoredDataError(f"{where}: score without a prediction")
+            score = sd.get("score")
+            if not isinstance(score, dict):
+                raise StoredDataError(f"{where}: prediction without a score")
+            if not isinstance(score.get("score"), (int, float)):
+                raise StoredDataError(f"{where}: score object has no numeric score")
+            pred = sd["prediction"]
             rows.append({"date": d, "src": src, "raw": pred,
                          "pred": compare._to_contract(pred), "act": norm,
-                         "stored": sd["score"]["score"]})
+                         "stored": score["score"]})
     return rows
 
 
@@ -298,7 +333,17 @@ def main(argv=None):
     ap.add_argument("--data-dir", type=Path, default=DATA_DIR)
     a = ap.parse_args(argv)
 
-    rows = load_rows(a.data_dir, a.since, a.until)
+    unscored = []
+    try:
+        rows = load_rows(a.data_dir, a.since, a.until, unscored=unscored)
+    except StoredDataError as e:
+        print(f"Stopping: malformed stored data, so the live side cannot be checked in full: {e}")
+        return 2
+    if unscored:
+        print(f"Stored source-days with no prediction and no score (note only, reported, not scored): "
+              f"{len(unscored)}")
+        for u in unscored:
+            print(f"  {u['date']} {u['src']}: {u['note']}")
     if not rows:
         print("No scored source-days in range.")
         return 1
@@ -365,7 +410,7 @@ def main(argv=None):
     stamp = datetime.now().strftime("%Y-%m-%d")
     a.out.mkdir(parents=True, exist_ok=True)
     meta = {"generated": datetime.now().isoformat(timespec="seconds"), "date_range": [dates[0], dates[-1]],
-            "rows": len(rows), "live_reproduced": n_stored - len(bad),
+            "rows": len(rows), "live_reproduced": n_stored - len(bad), "note_only_unscored": unscored,
             "rolled_unscored_live": sorted(r["date"] for r in rows if r["pred"] is None), "rolled_ray_dates": sorted(rolled),
             "recovered_rolled_dates": sorted(r["date"] for r in recovered),
             "overnight_window": [OVERNIGHT_START_H, OVERNIGHT_END_H], "hourly_file": str(hourly_path),
