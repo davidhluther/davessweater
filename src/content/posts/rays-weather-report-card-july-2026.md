@@ -10,7 +10,7 @@ metaDescription: "July 2026 scored: Ray's Weather averaged 77.5 while free Open-
 ---
 # Ray's Weather Report Card: July 2026
 
-We scored 30 days of Boone forecasts in July 2026. Open-Meteo averaged 90.7 and Ray's Weather 77.5, a 13.2-point gap and the narrowest of the three summer months. Ray's logged no Wrong days, after six in June, and still finished last among the nine forecasters we track in Boone.
+We scored 30 days of Boone forecasts in July 2026. Open-Meteo averaged 90.7 and Ray's Weather 77.5, a 13.2-point gap and the narrowest of the three summer months. Ray's logged no Wrong days, after two in June, and still finished last among the nine forecasters we track in Boone.
 
 ## Key takeaways
 
@@ -22,7 +22,7 @@ We scored 30 days of Boone forecasts in July 2026. Open-Meteo averaged 90.7 and 
 
 ## How did Ray's Weather score in July 2026?
 
-Ray's Weather averaged 77.5 across 30 scored days in July 2026. That is a better month than June, when he scored 69.7. He posted 22 Right days and 8 Meh days. Open-Meteo went 30-0-0.
+Ray's Weather averaged 77.5 across 30 scored days in July 2026. That is a better month than June, when he scored 73.9. He posted 22 Right days and 8 Meh days. Open-Meteo went 30-0-0.
 
 ### July 2026 at a glance
 
@@ -85,7 +85,7 @@ Ray's Weather publishes a forecast of rain or snow but never a numeric total. On
 
 ## What does a 13-point monthly gap actually mean?
 
-A 13.2-point gap means the paid forecast landed about a grade band below the free one, on average, for a whole month. Open-Meteo turned in an A- and Ray's a C+. The gap is smaller than June's 21.2 points, and it has not closed. Through July 31, across the 147 days Ray's has been scored since March 5, Open-Meteo averages 90.0 and Ray's 69.2, a 20.8-point difference on the same days.
+A 13.2-point gap means the paid forecast landed about a grade band below the free one, on average, for a whole month. Open-Meteo turned in an A- and Ray's a C+. The gap is smaller than June's 17.0 points, and it has not closed. Through July 31, across the 140 days Ray's has been scored since March 5, Open-Meteo averages 89.8 and Ray's 70.0, a 19.8-point difference on the same days.
 
 This is a short-range measurement. We grade a forecast captured that same day, usually early in the morning, against that day's actuals, so it says nothing about [seven- or ten-day lead time](/resources/articles/how-accurate-is-a-10-day-forecast). The longer argument lives in [is Ray's Weather accurate?](/resources/articles/is-rays-weather-accurate), and the June numbers are in the [June 2026 report card](/report-card/2026-06).
 
@@ -117,7 +117,7 @@ Ray's worst forecast day in July 2026 was July 29, scoring 61.3 out of 100. He f
 
 ### Is Open-Meteo more accurate than Ray's Weather?
 
-In July 2026, yes. Open-Meteo averaged 90.7 versus Ray's 77.5, and it scored higher on 29 of 30 days. Across the 147 days Ray's has been scored since March 5, it averages 90.0 against his 69.2. Open-Meteo is free; Ray's extended forecasts are paid.
+In July 2026, yes. Open-Meteo averaged 90.7 versus Ray's 77.5, and it scored higher on 29 of 30 days. Across the 140 days Ray's has been scored since March 5, it averages 89.8 against his 70.0. Open-Meteo is free; Ray's extended forecasts are paid.
 
 ### How often is a new report card published?
 

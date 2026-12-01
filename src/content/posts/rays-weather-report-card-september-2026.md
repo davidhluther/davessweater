@@ -18,7 +18,7 @@ We scored 30 days of Boone forecasts in September 2026. Open-Meteo averaged 92.8
 - Ray's went 17-12-1; Open-Meteo went 30-0-0 and its worst day was an 82.7 on September 19
 - Open-Meteo beat Ray's on 30 of 30 days, and Ray's best two days (95.2 and 91.6) still trailed Open-Meteo's grades by 0.8 and 4.8 points
 - Ray's one Wrong day was September 5, at 55.0, after a forecast high of 86°F in a 79.1°F afternoon
-- Across July, August, and September combined, Ray's averaged 76.5 against Open-Meteo's 91.2
+- Across July, August, and September combined, Ray's averaged 76.4 against Open-Meteo's 91.3
 
 ## How did Ray's Weather score in September 2026?
 
@@ -83,9 +83,9 @@ Each forecast is graded out of 100, split across four fields:
 
 ## What does a 16-point monthly gap actually mean?
 
-A 16.0-point gap is more than a full letter grade. Open-Meteo turned in an A- and Ray's a C+. The gap has risen each month since July (13.2, then 14.7, then 16.0), though it remains below June's 21.2. Week by week, Open-Meteo led in every block of the month, by as much as 19.7 points (September 1 to 7 and 22 to 28) and as little as 6.6 (September 29 and 30).
+A 16.0-point gap is more than a full letter grade. Open-Meteo turned in an A- and Ray's a C+. The gap has risen each month since July (13.2, then 15.2, then 16.0), though it remains below June's 17.0. Week by week, Open-Meteo led in every block of the month, by as much as 19.7 points (September 1 to 7 and 22 to 28) and as little as 6.6 (September 29 and 30).
 
-The summer as a whole reads cleanly. Across the 91 days of July, August, and September, Ray's averaged 76.5 and Open-Meteo 91.2, a 14.7-point gap, and Ray's came out ahead on 4 of those days. Since Ray's first scored day on March 5, across 208 days, Open-Meteo averages 90.4 and Ray's 71.2, a 19.2-point difference on the same days.
+The summer as a whole reads cleanly. Across the 89 days of July, August, and September, Ray's averaged 76.4 and Open-Meteo 91.3, a 14.9-point gap, and Ray's came out ahead on 3 of those days. Since Ray's first scored day on March 5, across 199 days, Open-Meteo averages 90.4 and Ray's 71.7, an 18.7-point difference on the same days.
 
 All of this measures one-day-out forecasts. It doesn't speak to [seven- or ten-day lead time](/resources/articles/how-accurate-is-a-10-day-forecast), so this card can't say how Ray's does at that range. The case for why we track any of it is in [is Ray's Weather accurate?](/resources/articles/is-rays-weather-accurate), and the month before this one is the [August 2026 report card](/report-card/2026-08).
 
@@ -117,7 +117,7 @@ Ray's worst forecast day in September 2026 was September 5, scoring 55.0 out of 
 
 ### Is Open-Meteo more accurate than Ray's Weather?
 
-In September 2026, yes. Open-Meteo averaged 92.8 versus Ray's 76.8 and scored higher on all 30 days. Across the 208 days Ray's has been scored since March 5, it averages 90.4 against his 71.2. Open-Meteo is free; Ray's extended forecasts are paid.
+In September 2026, yes. Open-Meteo averaged 92.8 versus Ray's 76.8 and scored higher on all 30 days. Across the 199 days Ray's has been scored since March 5, it averages 90.4 against his 71.7. Open-Meteo is free; Ray's extended forecasts are paid.
 
 ### How often is a new report card published?
 

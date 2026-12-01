@@ -4,27 +4,27 @@ slug: rays-weather-report-card-june-2026
 category: report-card
 reportMonth: 2026-06
 date: 2026-07-02
-summary: "June 2026 scored: Open-Meteo 92.3, Apple 88.0, Ray's 73.3. The monthly forecast-accuracy report card for Boone, NC."
+summary: "June 2026 scored: Open-Meteo 90.9, Apple 86.5, Ray's 73.9. The monthly forecast-accuracy report card for Boone, NC."
 metaTitle: "Ray's Weather Report Card: June 2026"
-metaDescription: "June 2026 scored: Ray's Weather averaged 73.3 while free Open-Meteo hit 92.3. See every Boone forecaster's grade and the month's best and worst days."
+metaDescription: "June 2026 scored: Ray's Weather averaged 73.9 while free Open-Meteo hit 90.9. See every Boone forecaster's grade and the month's best and worst days."
 ---
 # Ray's Weather Report Card: June 2026
 
-We scored 29 days of Boone forecasts in June 2026. Open-Meteo led at 92.3, Apple Weather 88.0, and Ray's Weather 73.3, a 19.0-point gap. Ray's went Wrong on 4 days; the free sources on zero.
+We scored 29 days of Boone forecasts in June 2026. Open-Meteo led at 90.9, Apple Weather 86.5, and Ray's Weather 73.9, a 17.0-point gap. Ray's went Wrong on 2 days; the free sources on zero.
 
 ## Key takeaways
 
-- Ray's Weather averaged 73.3 in June 2026, a passing grade, but 19.0 points behind free Open-Meteo's 92.3
+- Ray's Weather averaged 73.9 in June 2026, a passing grade, but 17.0 points behind free Open-Meteo's 90.9
 - Open-Meteo went Right on 28 of 29 days and never once graded Wrong; Apple Weather never graded Wrong either
-- Ray's logged 4 Wrong days in June, including a 26.1 on June 2, the month's low across every source we track
-- The paid forecast still beat its own worst reputation on June 24, scoring 90.7
-- Every free source we track finished June ahead of the paid one, the same pattern as the full 118-day window
+- Ray's logged 2 Wrong days in June, including a 55.3 on June 17, the month's low across every source we track
+- The paid forecast still beat its own worst reputation on June 30, scoring 86.2
+- Every free source we track finished June ahead of the paid one, the same pattern as the full 110-day window
 
 ## How did Ray's Weather score in June 2026?
 
-Ray's Weather averaged 73.3 across 29 scored days in June 2026, landing in "Meh" territory, a passing month but not a strong one. He posted 14 Right days, 11 Meh days, and 4 Wrong days. The free apps most people ignore did better. Open-Meteo averaged 92.3 and Apple Weather 88.0, neither dipping into Wrong even once.
+Ray's Weather averaged 73.9 across 23 scored days in June 2026, landing in "Meh" territory, a passing month but not a strong one. He posted 11 Right days, 10 Meh days, and 2 Wrong days. The free apps most people ignore did better. Open-Meteo averaged 90.9 and Apple Weather 86.5, neither dipping into Wrong even once.
 
-Every day, usually around midday, we capture what each source predicts for that day, then score it the next day against verified actuals from the Open-Meteo historical archive. June gave us 29 clean days to grade. The headline is the gap of 19.0 points a day between the best free forecast and the paid one, on the same weather, in the same town.
+Every day, usually around midday, we capture what each source predicts for that day, then score it the next day against verified actuals from the Open-Meteo historical archive. June gave us 29 clean days to grade, 23 of them for Ray's. The headline is the gap of 17.0 points a day between the best free forecast and the paid one, on the same weather, in the same town.
 
 ### June 2026 at a glance
 
@@ -32,33 +32,33 @@ June ran warm and unremarkable in Boone, the kind of month where a good forecast
 
 ## Which Boone forecast was most accurate in June 2026?
 
-Open-Meteo was the most accurate Boone forecast in June 2026 at 92.3, followed by Apple Weather at 88.0 and Ray's Weather at 73.3. Both free sources cleared the "Right" threshold for the month; Ray's sat in "Meh." The ranking held every week. This was not one bad day dragging an otherwise-tied race apart.
+Open-Meteo was the most accurate Boone forecast in June 2026 at 90.9, followed by Apple Weather at 86.5 and Ray's Weather at 73.9. Both free sources cleared the "Right" threshold for the month; Ray's sat in "Meh." Ray's trailed both of them every week. This was not one bad day dragging an otherwise-tied race apart.
 
 ### How did each forecaster rank in June?
 
 | Source | June avg | R-M-W |
 |---|---|---|
-| Open-Meteo (free) | 92.3 | 28-1-0 |
-| Apple Weather (free) | 88.0 | 26-3-0 |
-| Ray's Weather (paid) | 73.3 | 14-11-4 |
+| Open-Meteo (free) | 90.9 | 28-1-0 |
+| Apple Weather (free) | 86.5 | 27-2-0 |
+| Ray's Weather (paid) | 73.9 | 11-10-2 |
 
 Scores are the mean of each day's 0–100 grade | R-M-W is the count of days graded Right, Meh, and Wrong.
 
 ### What does the R-M-W column mean?
 
-The R-M-W column is the shape behind the average. Right means 75 or above, Meh is 60–74, and Wrong is anything under 60. Open-Meteo's 28-1-0 says it was Right nearly every day. Ray's 14-11-4 says half his month was solid and the other half wobbled, with 11 middling days and 4 outright misses pulling 73.3 down from the 90s the free sources posted.
+The R-M-W column is the shape behind the average. Right means 75 or above, Meh is 60–74, and Wrong is anything under 60. Open-Meteo's 28-1-0 says it was Right nearly every day. Ray's 11-10-2 says about half his month was solid and the other half wobbled, with 10 middling days and 2 outright misses pulling 73.9 well below what the free sources posted.
 
 ## What were Ray's best and worst days in June?
 
-Ray's Weather ranged from 26.1 on June 2, 2026 to 90.7 on June 24, 2026, a 64.6-point swing across a single month. The low is the worst single-source day we recorded anywhere in June; the high is a genuinely strong forecast that shows the ceiling is there when the day cooperates.
+Ray's Weather ranged from 55.3 on June 17, 2026 to 86.2 on June 30, 2026, a 30.9-point swing across a single month. The low is the worst single-source day we recorded anywhere in June; the high is a genuinely strong forecast that shows the ceiling is there when the day cooperates.
 
 ### What was Ray's worst June day?
 
-June 2, 2026 was Ray's worst day of the month at 26.1, deep in Wrong territory and the lowest score any source posted in June. A day like that usually means the temperature call missed badly, since high and low temp are worth 60 of the 100 points. No free source came anywhere near that floor.
+June 17, 2026 was Ray's worst day of the month at 55.3, in Wrong territory and the lowest score any source posted in June. The temperature call missed badly, and high and low temp are worth 60 of the 100 points. He forecast lots of sunshine, an 80°F high, and a 62°F low. Boone reached 73.3°F and dropped to 53.2°F, misses of 6.7 and 8.8 degrees that left him 12.9 and 6.6 of 30 points. Open-Meteo scored 87.0 that day, and neither Open-Meteo nor Apple Weather dropped below 67.5 all month.
 
 ### What was Ray's best June day?
 
-June 24, 2026 was Ray's best day at 90.7, a clean five-ray forecast that would look at home on any source's scoreboard. Ray's Weather can absolutely nail a day, and that is worth saying plainly. The issue the tracker keeps surfacing is that his misses run deeper, and land more often, than the free alternatives'.
+June 30, 2026 was Ray's best day at 86.2, a solid four-ray forecast that would look at home on any source's scoreboard. He called an 84°F high and a 65°F low against 82.0°F and 65.5°F. Ray's Weather can put together a strong day, and that is worth saying plainly. The issue the tracker keeps surfacing is that his misses run deeper, and land more often, than the free alternatives'.
 
 ## Why did the free apps beat the paid one again?
 
@@ -74,15 +74,15 @@ Each forecast is graded out of 100, split across five fields:
 - Precip type: 10
 - Precip amount: 10
 
-Sixty of those points are temperature, so a source that reads daily highs and lows cleanly starts most days near a passing grade. The free sources pull their numbers straight from model output; that consistency is most of the story behind a 92.3 versus a 73.3.
+Sixty of those points are temperature, so a source that reads daily highs and lows cleanly starts most days near a passing grade. The free sources pull their numbers straight from model output; that consistency is most of the story behind a 90.9 versus a 73.9.
 
 ### The precip-amount rule
 
 Ray's Weather never gives a numeric precip total, and our rule handles that evenly. On a dry-forecast day, "no precip" is scored as a zero-inch forecast, so Ray's earns the amount points he's owed. On a wet-forecast day, a rain or snow call with no stated total forfeits the amount field. A source can't gain by leaving the hard number blank. It cuts both ways; it just happens to cost Ray's on the days he calls for rain. See [how the 100-point scoring works](/methodology) for the full model.
 
-## What does a 19-point monthly gap actually mean?
+## What does a 17-point monthly gap actually mean?
 
-A 19.0-point monthly gap means the paid forecast landed a grade band below the free one, every day on average, for a whole month. In classroom terms, Open-Meteo turned in a low-A month and Ray's turned in a C. That gap is not a fluke of June. It tracks the full 118-day record, where Open-Meteo averages 92.0 and Ray's 71.0, about 21 points a day.
+A 17.0-point monthly gap means the paid forecast landed a grade band below the free one, every day on average, for a whole month. In classroom terms, Open-Meteo turned in a low-A month and Ray's turned in a C. That gap is not a fluke of June. It tracks the full 110-day record since March 5, where Open-Meteo averages 89.6 and Ray's 68.0 on the same days, about 22 points a day.
 
 Worth keeping in scope. This is a short-range measurement. We capture each forecast once a day, usually around midday, and score it against that day's actuals, so what we're grading is same-day accuracy, not [seven- or ten-day lead time](/resources/articles/how-accurate-is-a-10-day-forecast). If you want the full methodology and its limits, the [live scoreboard, updated daily](/right-wrong-ray) shows every source scored, every day, and links back to the receipts. For the longer argument, see [is Ray's Weather accurate?](/resources/articles/is-rays-weather-accurate).
 
@@ -96,11 +96,11 @@ Check [today's Dave's Sweater Index](/) for the current sweater verdict, or open
 
 ### Was Ray's Weather accurate in June 2026?
 
-Ray's Weather was moderately accurate in June 2026, averaging 73.3 out of 100 across 29 scored days, a passing "Meh" grade. He posted 14 Right days and 4 Wrong days. Free Open-Meteo (92.3) and Apple Weather (88.0) both scored higher and never graded Wrong.
+Ray's Weather was moderately accurate in June 2026, averaging 73.9 out of 100 across 23 scored days, a passing "Meh" grade. He posted 11 Right days and 2 Wrong days. Free Open-Meteo (90.9) and Apple Weather (86.5) both scored higher and never graded Wrong.
 
 ### What was the most accurate Boone forecast in June 2026?
 
-Open-Meteo was the most accurate Boone forecast in June 2026 at 92.3 out of 100, going Right on 28 of 29 days. Apple Weather placed second at 88.0, and Ray's Weather third at 73.3. Both free sources beat the paid forecast for the month.
+Open-Meteo was the most accurate Boone forecast in June 2026 at 90.9 out of 100, going Right on 28 of 29 days. Apple Weather placed second at 86.5, and Ray's Weather third at 73.9. Both free sources beat the paid forecast for the month.
 
 ### How does Dave's Sweater score a forecast?
 
@@ -112,11 +112,11 @@ Ray's scored lower on temperature misses (60 of the 100 points are high and low 
 
 ### What was Ray's worst forecast day in June 2026?
 
-Ray's worst forecast day in June 2026 was June 2, scoring 26.1 out of 100, deep in Wrong territory and the lowest single-day score any source posted all month. His best day was June 24 at 90.7, so the range within one month spanned 64.6 points.
+Ray's worst forecast day in June 2026 was June 17, scoring 55.3 out of 100, in Wrong territory and the lowest single-day score any source posted all month. His best day was June 30 at 86.2, so the range within one month spanned 30.9 points.
 
 ### Is Open-Meteo more accurate than Ray's Weather?
 
-In June 2026, yes. Open-Meteo averaged 92.3 versus Ray's 73.3, a 19.0-point gap. It holds over the full 118-day tracking window too, where Open-Meteo averages 92.0 and Ray's 71.0. Open-Meteo is free; Ray's extended forecasts are paid.
+In June 2026, yes. Open-Meteo averaged 90.9 versus Ray's 73.9 and scored higher on 22 of the 23 days both were scored. It holds over the full 110-day tracking window too, where Open-Meteo averages 89.6 and Ray's 68.0. Open-Meteo is free; Ray's extended forecasts are paid.
 
 ### How often is a new report card published?
 
