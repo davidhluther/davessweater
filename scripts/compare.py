@@ -125,6 +125,15 @@ def _best_rays_prediction(rays_data, target_date):
     The daily array has per-day entries with high_f/low_f.
     We merge both, preferring whichever has actual values.
     """
+    # A capture taken after Ray's page rolled to "Tonight" (capture_rays
+    # marks it capture_status="rolled") no longer shows the capture day's
+    # daytime forecast: its strip high is tomorrow's. Leave the day unscored
+    # rather than grade another day's forecast. Keyed on the explicit flag
+    # only, so captures saved before the flag existed (and any rescore of
+    # history) are unchanged.
+    if rays_data.get("capture_status") == "rolled":
+        return None
+
     pred = {}
 
     # Start with forecast dict
@@ -568,6 +577,13 @@ def run_daily_comparison(target_date=None):
                 "score": result,
             }
             print(f"  Ray's Weather: {result['score']}/100")
+        elif rays_data.get("capture_status") == "rolled":
+            comparison["sources"]["raysweather"] = {
+                "note": "Captured after the page rolled to tonight; today's forecast was gone, so not scored",
+                "capture_status": "rolled",
+                "screenshot": f"predictions/{target_date}/rays_forecast.png",
+            }
+            print(f"  Ray's Weather: capture rolled to tonight (late capture); not scored")
         else:
             comparison["sources"]["raysweather"] = {
                 "note": "Screenshot captured but structured data extraction pending",

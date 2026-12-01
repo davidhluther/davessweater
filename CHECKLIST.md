@@ -948,6 +948,11 @@ intro + packing list. Plan: `~/.claude/plans/…-gm-playful-flask.md`.
       `tests/test_workflow_gates.py`.
 - [ ] **Merge** on the owner's yes, then confirm the next sentinel run shows event `workflow_run` right
       after the capture, and the backstop passes.
+- [ ] **Rolled Ray captures (11/30)** — a late run reads Ray's page after it rolls to "Tonight": the first
+      strip high is tomorrow's and the day has no daytime text. 24 Ray days through 11/28 (13 of 28 in November),
+      all captured at 1 PM or later; the health check passed every one. Fix on `fix/ray-late-capture-shadow-1130`:
+      the capture records `capture_status: rolled`, compare leaves the day unscored, the health check flags it.
+      History is not rescored. Waiting on the owner's merge; the morning trigger below removes most of the cause.
 - [ ] **Owner decision: an outside morning trigger.** A cron edit cannot make GitHub fire on time. A
       reliable 6 AM Eastern capture needs something outside Actions to call `workflow_dispatch` on
       `daily_capture.yml` (for example a launchd job on the Mac Mini running `gh workflow run`). That is a

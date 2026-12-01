@@ -28,7 +28,8 @@ EST = ZoneInfo("America/New_York")
 # Open-Meteo is a machine API: every one of these is always present, so a missing
 # field is a genuine capture/parse failure.
 #
-# Ray's reliably posts a high/low strip, so those prove his capture worked. His
+# Ray's reliably posts a high/low strip, so those prove his capture RAN (not that
+# it read the right day: see rolled_capture_findings below for late captures). His
 # precip_type and (qualitative) wind are HONEST FORFEITS — the scoring engine
 # already records them as coverage=False on days he gives no number — so requiring
 # them would misread a forfeit as a drop and fail a legitimate day. A total Ray
@@ -58,6 +59,15 @@ def evaluate(comp):
     lines.append(f"Sources scored: {len(scored)} ({', '.join(scored) or 'none'})")
     for key, required in MANDATORY.items():
         sd = sources.get(key)
+        if key == "raysweather" and isinstance(sd, dict) and sd.get("capture_status") == "rolled":
+            # The capture ran, but after Ray's page rolled to "Tonight": compare.py
+            # left the day unscored instead of grading tomorrow's forecast. Not a
+            # capture drop; reported as a rolled-capture flag (see ROLLED_FATAL).
+            msg = "raysweather: capture rolled to tonight (late run); not scored"
+            lines.append(f"  raysweather: ROLLED (late capture, not scored)")
+            if ROLLED_FATAL:
+                problems.append(msg)
+            continue
         if not isinstance(sd, dict) or not isinstance(sd.get("score"), dict):
             problems.append(f"{key}: not scored (capture drop?)")
             lines.append(f"  {key}: NOT SCORED")
@@ -72,6 +82,53 @@ def evaluate(comp):
         else:
             lines.append(f"  {key}: ok ({', '.join(got)})")
     return problems, lines
+
+
+# ── Rolled Ray captures (late runs) ──────────────────────────────────────
+# Ray's high/low strip is NOT proof of a good capture. When GitHub starts the
+# capture after Ray's page rolls to "Tonight" (early afternoon), the strip still
+# has a high and a low, but the high is tomorrow's and the capture day has no
+# daytime text, so wind and precip come from the overnight half. Through
+# 11/28/2026 that hit 24 Ray days, all captured at 1 PM or later, and this guard
+# passed every one. New captures carry capture_status="rolled" and compare.py
+# leaves the day unscored; this check re-detects older captures from the saved
+# strip/raw_text, so a scored day built on a rolled page is flagged too.
+#
+# Flag, not fail, by default: a fatal result here blocks the commit of the whole
+# day's comparison (every source), and the root cause is the late cron, which a
+# re-run cannot fix. The flag prints a GitHub ::warning:: annotation and a step-
+# summary line. Set ROLLED_FATAL = True to fail the run instead.
+ROLLED_FATAL = False
+
+
+def _rays_capture(date):
+    pred_dir = DATA_DIR / "predictions" / date
+    for name in ("rays_boone.rebuilt.json", "rays_boone.json"):
+        p = pred_dir / name
+        if p.exists():
+            try:
+                return json.load(open(p))
+            except (json.JSONDecodeError, OSError):
+                return None
+    return None
+
+
+def rolled_capture_findings(date, comp, capture=None):
+    """Flag a Ray capture taken after the page rolled to "Tonight".
+
+    Returns a list of human-readable findings (empty == not rolled)."""
+    from capture_rays import is_rolled_capture  # stdlib-only parsers; lazy import
+
+    capture = _rays_capture(date) if capture is None else capture
+    if not capture or not is_rolled_capture(capture):
+        return []
+    ray = (comp.get("sources") or {}).get("raysweather") if isinstance(comp, dict) else None
+    captured_at = capture.get("captured_at") or "unknown time"
+    if isinstance(ray, dict) and isinstance(ray.get("score"), dict):
+        return [f"raysweather: scored from a capture taken after the page rolled to tonight "
+                f"({captured_at}); its high is tomorrow's and the day has no daytime forecast."]
+    return [f"raysweather: capture taken after the page rolled to tonight ({captured_at}); "
+            f"day left unscored. Root cause: the capture ran late."]
 
 
 def _apple_fallback_note(date, comp):
@@ -183,6 +240,11 @@ def check(date):
     except (json.JSONDecodeError, OSError) as e:
         return ([f"Comparison for {date} is unreadable: {e}"], [f"comparison for {date}: UNREADABLE"])
     problems, lines = evaluate(comp)
+    for finding in rolled_capture_findings(date, comp):
+        lines.append(f"  ROLLED {finding}")
+        print(f"::warning title=Ray capture rolled to tonight::{finding}")
+        if ROLLED_FATAL and finding not in problems:
+            problems.append(finding)
     lines += _apple_fallback_note(date, comp)
     return problems, lines
 
@@ -208,7 +270,10 @@ def main():
     print(report)
     step_summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if step_summary:
-        footer = "**FAIL**" if problems else ("**OK (drift warning)**" if drift else "**OK**")
+        rolled = any("ROLLED" in ln for ln in lines)
+        footer = ("**FAIL**" if problems else
+                  "**OK (rolled Ray capture: see ROLLED lines)**" if rolled else
+                  "**OK (drift warning)**" if drift else "**OK**")
         with open(step_summary, "a") as f:
             f.write(report + "\n\n" + footer + "\n")
     if problems:

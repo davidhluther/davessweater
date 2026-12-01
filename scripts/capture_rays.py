@@ -125,27 +125,20 @@ async def scrape() -> dict:
             # Parse current temp from "Right Now" section: "XX.X°F"
             result["current"] = _parse_current_from_text(forecast_text)
 
-            # Parse forecast Hi/Lo from the forecast strip
-            result["forecast"] = _parse_forecast_from_text(forecast_text)
-
-            # Parse the daily forecast entries (anchored to the capture date)
-            result["daily"] = _parse_daily_forecast(forecast_text, capture_date=TODAY)
-
-            # Off-by-one canary: daily[0] should be the capture day, so its high
-            # should match the headline "today's" high. Log if it diverges —
-            # don't crash; the capture is still saved for audit.
-            _check_day0_canary(result["daily"], result["forecast"])
-
-            # Extract narrative
-            result["narrative"] = _extract_narrative(forecast_text)
-
-            # Also try to get high from "Today's forecast" narrative line
-            # e.g. "Today's forecast: ...High 71°"
-            if result["forecast"]["today_high_f"] is None:
-                m = re.search(r"(?:Today'?s? forecast|Tonight'?s? forecast)[^.]*?High\s+([\d.]+)", forecast_text, re.I)
-                if m:
-                    result["forecast"]["today_high_f"] = float(m.group(1))
-                    print(f"  got high from narrative: {m.group(1)}")
+            # Parse the strip, the daily entries (anchored to the capture
+            # date) and the narrative; detect a page already rolled to
+            # "Tonight" (late capture) so tomorrow's high is never recorded
+            # as today's. The day-0 canary and the "Today's forecast ...
+            # High N" fallback run inside parse_capture_text on normal pages.
+            parsed = parse_capture_text(forecast_text, TODAY)
+            result["forecast"] = parsed["forecast"]
+            result["daily"] = parsed["daily"]
+            result["narrative"] = parsed["narrative"]
+            result["capture_status"] = parsed["capture_status"]
+            if parsed["rolled_reasons"]:
+                result["rolled_reasons"] = parsed["rolled_reasons"]
+                print(f"  WARNING: page already rolled to tonight ({'; '.join(parsed['rolled_reasons'])}); "
+                      f"capture recorded as '{CAPTURE_STATUS_ROLLED}', today's high left blank")
 
             # ── CLICK "Current" TAB for detailed conditions ───────────────
             try:
@@ -701,6 +694,93 @@ def _check_day0_canary(daily: list, forecast: dict) -> bool:
         )
         return False
     return True
+
+
+# ── rolled-page detection (late captures) ────────────────────────────────────
+# GitHub starts the capture workflow hours late. Once Ray's page rolls over to
+# "Tonight" (early afternoon), the strip opens with tonight's "Lo:" and the
+# capture day has no daytime block left. The first "Hi:" on the strip is then
+# TOMORROW's high, and the only wind/precip text for the capture day is the
+# overnight half. Reading that page as a normal capture scores Ray on
+# tomorrow's forecast (24 Ray days through 11/28/2026, all captured at 1 PM or
+# later). A rolled capture is recorded as such, its strip high is NOT treated
+# as today's high, and compare.py leaves the day unscored instead of grading
+# the wrong forecast.
+
+CAPTURE_STATUS_OK = "ok"
+CAPTURE_STATUS_ROLLED = "rolled"
+
+
+def _detect_rolled_page(forecast: dict, daily: list, text: str = "") -> list:
+    """Return the reasons a parsed capture looks rolled to "Tonight" (empty
+    list == a normal capture). Any one reason marks the page rolled:
+
+    - the strip's first period is a low (tonight), not a high (today);
+    - the capture day (daily[0]) carries no daytime description;
+    - the headline reads "Tonight's forecast" rather than "Today's forecast".
+    """
+    reasons = []
+    strip = (forecast or {}).get("raw_strip") or []
+    if strip and str(strip[0][0]).lower() == "lo":
+        reasons.append("strip starts with tonight's low")
+    if daily:
+        day0 = daily[0] or {}
+        if not (day0.get("daytime_desc") or "").strip():
+            reasons.append("no daytime description for the capture day")
+    if text and re.search(r"Tonight'?s forecast", text, re.I) and not re.search(r"Today'?s forecast", text, re.I):
+        reasons.append("headline is tonight's forecast")
+    return reasons
+
+
+def is_rolled_capture(capture: dict) -> bool:
+    """True when a saved rays_boone.json capture was taken after the page rolled.
+
+    Honors the explicit ``capture_status`` written by new captures, and
+    re-detects from the stored strip/daily/raw_text for captures saved before
+    the flag existed (read-only: used by the health check and the shadow
+    scorer, never to rewrite history)."""
+    if not isinstance(capture, dict):
+        return False
+    status = capture.get("capture_status")
+    if status == CAPTURE_STATUS_ROLLED:
+        return True
+    if status == CAPTURE_STATUS_OK:
+        return False
+    return bool(_detect_rolled_page(capture.get("forecast") or {},
+                                    capture.get("daily") or [],
+                                    capture.get("raw_text") or ""))
+
+
+def parse_capture_text(text: str, capture_date: str) -> dict:
+    """Pure parse of the forecast-tab text into the capture fields.
+
+    Returns ``forecast``, ``daily``, ``narrative``, ``capture_status`` and
+    ``rolled_reasons``. On a rolled page the strip's first "Hi:" belongs to
+    tomorrow, so ``forecast.today_high_f`` is set to None (the value is kept
+    as ``forecast.first_strip_high_f`` for audit) and the narrative "High N"
+    fallback is skipped. ``tonight_low_f`` stays: tonight's low is the
+    capture day's low."""
+    forecast = _parse_forecast_from_text(text)
+    daily = _parse_daily_forecast(text, capture_date=capture_date)
+    reasons = _detect_rolled_page(forecast, daily, text)
+    if reasons:
+        forecast["first_strip_high_f"] = forecast.get("today_high_f")
+        forecast["today_high_f"] = None
+        status = CAPTURE_STATUS_ROLLED
+    else:
+        status = CAPTURE_STATUS_OK
+        _check_day0_canary(daily, forecast)
+        if forecast["today_high_f"] is None:
+            m = re.search(r"(?:Today'?s? forecast)[^.]*?High\s+([\d.]+)", text, re.I)
+            if m:
+                forecast["today_high_f"] = float(m.group(1))
+    return {
+        "forecast": forecast,
+        "daily": daily,
+        "narrative": _extract_narrative(text),
+        "capture_status": status,
+        "rolled_reasons": reasons,
+    }
 
 
 def _extract_narrative(text: str) -> str:
