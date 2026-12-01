@@ -45,7 +45,7 @@ function confidenceMeter(confidence: "high" | "medium" | "low") {
       {/* Off the ds-kicker scale on purpose: this is a legend inside a dense
           day card that has to fit five items on a phone row, not a titling
           kicker. Same for the weekday and temperature below. */}
-      <span className="text-[0.55rem] uppercase tracking-wide text-muted/70">agreement</span>
+      <span className="text-[0.55rem] uppercase tracking-wide text-muted">agreement</span>
     </div>
   );
 }

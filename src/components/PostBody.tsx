@@ -2,6 +2,12 @@ import parse from "html-react-parser";
 import type { BlogPost } from "@/lib/types";
 import { sanitizePostHtml } from "@/lib/html";
 
+// AP style: spell out one through nine, digits from 10 up.
+const AP_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+function apCount(n: number): string {
+  return n >= 0 && n < 10 ? AP_WORDS[n] : String(n);
+}
+
 // The shared render for a native post's on-page table of contents + prose
 // body. Both the Articles detail route and the report-card franchise route use
 // it, so the markdown path AND its presentation live in exactly one place.
@@ -16,19 +22,26 @@ export default function PostBody({ post }: { post: BlogPost }) {
             {post.toc.map((h2) => (
               <li key={h2.id}>
                 {h2.children.length > 0 ? (
-                  <details className="group">
-                    <summary className="flex cursor-pointer list-none items-center gap-1.5 [&::-webkit-details-marker]:hidden">
-                      <span aria-hidden className="text-xs text-muted transition-transform group-open:rotate-90">&#9656;</span>
-                      <a href={`#${h2.id}`} className="text-sm font-semibold text-foreground hover:text-orange-600 hover:underline underline-offset-2">{h2.text}</a>
-                    </summary>
-                    <ul className="ml-4 mt-1.5 space-y-1 border-l border-border pl-4">
+                  // The section link sits outside <summary>: a link inside a
+                  // summary is a nested interactive control (axe
+                  // nested-interactive), so the disclosure toggles only the
+                  // subsection list below it.
+                  <>
+                    <a href={`#${h2.id}`} className="ml-[1.375rem] block text-sm font-semibold text-foreground hover:text-orange-600 hover:underline underline-offset-2">{h2.text}</a>
+                    <details className="group">
+                      <summary className="flex cursor-pointer list-none items-center gap-1.5 py-1 text-xs text-muted [&::-webkit-details-marker]:hidden">
+                        <span aria-hidden className="transition-transform group-open:rotate-90">&#9656;</span>
+                        {apCount(h2.children.length)} {h2.children.length === 1 ? "subsection" : "subsections"}
+                      </summary>
+                      <ul className="ml-4 mt-1.5 space-y-1 border-l border-border pl-4">
                       {h2.children.map((h3) => (
                         <li key={h3.id}>
                           <a href={`#${h3.id}`} className="text-sm text-muted hover:text-orange-600 hover:underline underline-offset-2">{h3.text}</a>
                         </li>
                       ))}
-                    </ul>
-                  </details>
+                      </ul>
+                    </details>
+                  </>
                 ) : (
                   <a href={`#${h2.id}`} className="ml-[1.375rem] block text-sm font-semibold text-foreground hover:text-orange-600 hover:underline underline-offset-2">{h2.text}</a>
                 )}
@@ -50,7 +63,7 @@ export default function PostBody({ post }: { post: BlogPost }) {
           "[&_h3]:font-display [&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:sm:text-xl [&_h3]:text-foreground/90 [&_h3]:scroll-mt-24",
           "[&_h4]:font-display [&_h4]:mt-4 [&_h4]:mb-1 [&_h4]:text-base [&_h4]:font-bold",
           "[&_p]:my-3",
-          "[&_a]:text-orange-600 [&_a]:hover:underline [&_a]:underline-offset-2",
+          "[&_a]:text-orange-600 [&_a]:underline [&_a]:underline-offset-2",
           "[&_ul]:my-3 [&_ul]:space-y-1",
           "[&_ol]:my-3 [&_ol]:space-y-1",
           "[&_li]:ml-5 [&_li]:list-disc",
