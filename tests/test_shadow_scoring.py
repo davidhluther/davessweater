@@ -246,3 +246,22 @@ def test_rebuilt_sibling_still_preferred_when_the_original_is_not_rolled(tmp_pat
     assert compare._rays_capture_path(pred_dir).name == "rays_boone.rebuilt.json"
     (pred_dir / "rays_boone.rebuilt.json").unlink()
     assert compare._rays_capture_path(pred_dir).name == "rays_boone.json"
+# ── omission breaches fail the run (Codex should-fix, 11/30) ─────────────────
+def test_main_fails_and_writes_nothing_on_an_omission_breach(tmp_path, monkeypatch):
+    data_dir, temps, _ = _make_data(tmp_path / "data")
+    real = ss.score_variant
+
+    def with_breach(rows, arms, *a, **k):
+        out, gate = real(rows, arms, *a, **k)
+        if arms == ("d1",):
+            gate["breaches"].append({"date": "2026-11-28", "src": "openmeteo",
+                                     "with_amount": 80.0, "without_amount": 81.0})
+        return out, gate
+
+    monkeypatch.setattr(ss, "score_variant", with_breach)
+    out = tmp_path / "o"
+    assert ss.main(["--data-dir", str(data_dir), "--hourly", str(_hourly_file(tmp_path, temps)),
+                    "--out", str(out)]) == 3
+    assert not out.exists()
+
+

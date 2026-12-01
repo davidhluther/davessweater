@@ -407,6 +407,13 @@ def main(argv=None):
           f"Ray behind every free source: {sf['ray_behind_every_free_source']}; "
           f"omission breaches {sf['omission_breaches']}")
 
+    breached = [n for n in names if res[n]["omission"]["breaches"]]
+    if breached:
+        # Safety endpoint: a variant that pays a source for leaving a
+        # forecast field blank fails the run, and no outputs are written.
+        print(f"\nStopping: omission breaches in {', '.join(breached)}; no outputs written.")
+        return 3
+
     stamp = datetime.now().strftime("%Y-%m-%d")
     a.out.mkdir(parents=True, exist_ok=True)
     meta = {"generated": datetime.now().isoformat(timespec="seconds"), "date_range": [dates[0], dates[-1]],
