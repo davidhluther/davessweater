@@ -156,6 +156,13 @@ export default async function Page() {
           forfeits them on the days he forecasts rain. Staying quiet on the hard number cannot beat answering it.
           A blank is never worth more than a real forecast.
         </p>
+        <p className="mt-3 max-w-2xl ds-body text-muted">
+          One result runs backward, and we would rather say so. On a trace day, when precip fell but stayed
+          inside the band we count as zero, a correct rain call with no total earns 10 of the 20 precip points,
+          while a dry call earns 16. Ray&apos;s made that call on 51 of his 267 scored days through November 28,
+          2026, which costs him about one point on his season average. The only fix would pay for a blank
+          total, so the rule stays.
+        </p>
       </SectionBand>
 
       <SectionBand tone="light">
