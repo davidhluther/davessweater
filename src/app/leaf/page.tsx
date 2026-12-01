@@ -17,6 +17,7 @@ import {
   leafBookends,
   leafByPeak,
   leafSeasonSpan,
+  leafSeasonUngraded,
 } from "@/lib/leaf";
 
 // The cross-town fall-color hub. Static route, no dynamic segment, no route
@@ -36,12 +37,12 @@ const URL = "https://davessweater.com/leaf";
 export const metadata: Metadata = {
   title: "When leaves peak in the NC High Country",
   description:
-    "Predicted peak fall color windows for 18 High Country towns, from Beech Mountain at 5,436 feet down to the Wilkes County valleys near 1,000. Built from elevation and temperature, published free, graded against what actually happens.",
+    "Predicted peak fall color windows for 18 High Country towns, from Beech Mountain at 5,436 feet down to the Wilkes County valleys near 1,000. Built from elevation and temperature, published free, with the grading rules written before the season.",
   alternates: { canonical: "/leaf" },
   openGraph: {
     title: "When leaves peak in the NC High Country | Dave's Sweater",
     description:
-      "Peak fall color windows for 18 towns across 4,400 feet of elevation. Our own model, its arithmetic shown, graded in October against the published color reports.",
+      "Peak fall color windows for 18 towns across 4,400 feet of elevation. Our own model, its arithmetic shown, with the grading rules written before the season.",
     url: URL,
     type: "website",
     images: [ogImage(ogPath.leaf, ogAlt.leaf)],
@@ -92,13 +93,17 @@ export default async function LeafPage() {
   const maxThermalShift = predictions[0].components.max_thermal_shift_days ?? 7;
   const normalYears = predictions[0].thermal?.normal_years ?? 6;
   const scored = board?.summary.scored_rows ?? 0;
+  // After the last window closes with nothing scored, the page stops promising
+  // grading and says the season went ungraded (2026: no observations recorded).
+  const ungraded = leafSeasonUngraded(predictions, scored, new Date());
+  const year = data?.target_year;
 
   const jsonLd = [
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
       "name": "When leaves peak in the NC High Country",
-      "description": `Predicted peak fall color windows for ${predictions.length} High Country towns, built from elevation and temperature and graded against observed color reports.`,
+      "description": `Predicted peak fall color windows for ${predictions.length} High Country towns, built from elevation and temperature${ungraded ? "" : " and graded against observed color reports"}.`,
       "url": URL,
       "isAccessibleForFree": true,
       "publisher": { "@type": "Organization", "name": "Dave's Sweater", "url": "https://davessweater.com" },
@@ -153,7 +158,9 @@ export default async function LeafPage() {
           "name": "How accurate is this fall color forecast?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Unproven, and we say so. This is the model's first live fall. It reproduces the documented elevation gradient in a 2024 and 2025 hindcast, but that does not establish it can tell a warm year from a cool one. In October we score every window against the published fall color reports and publish the result, flattering or not.",
+            "text": "Unproven, and we say so. This is the model's first live fall. It reproduces the documented elevation gradient in a 2024 and 2025 hindcast, but that does not establish it can tell a warm year from a cool one. " + (ungraded
+              ? `No ${year} color observations were recorded, so the ${year} windows went ungraded.`
+              : "In October we score every window against the published fall color reports and publish the result, flattering or not."),
           },
         },
       ],
@@ -269,7 +276,8 @@ export default async function LeafPage() {
           it is: confirmation that the model reproduces the documented elevation gradient. It is not
           confirmation that the model can tell a warm year from a cool one, day for day, because the
           published reports describe the season in the same language every year and never give a
-          dated calendar peak. That test needs graded seasons, and this is the first one.
+          dated calendar peak. That test needs graded seasons,{" "}
+          {ungraded ? `and ${year} went ungraded.` : "and this is the first one."}
         </p>
         <ul className="mt-4 max-w-2xl space-y-2 ds-body text-muted">
           <li>
@@ -321,8 +329,10 @@ export default async function LeafPage() {
           The scoring rules were written and tested in July, before a single observation existed, so
           nothing gets graded on a curve after the fact: full credit within three days of the
           observed peak, then six points off per day, on the same Right and Wrong bands the weather
-          scores use. Starting the week of September 21 we read the published color reports every
-          Monday and record what they say.
+          scores use.
+          {ungraded
+            ? ""
+            : " Starting the week of September 21 we read the published color reports every Monday and record what they say."}
         </p>
         {scored > 0 && board ? (
           <>
@@ -341,8 +351,9 @@ export default async function LeafPage() {
           </>
         ) : (
           <p className="mt-4 max-w-2xl ds-body text-muted">
-            Nothing is scored yet. The leaves have not turned. When they do, the results land here
-            whether or not they flatter the model.
+            {ungraded
+              ? `No ${year} color observations were recorded, so this year's windows went ungraded. The dates above stand as published.`
+              : "Nothing is scored yet. The leaves have not turned. When they do, the results land here whether or not they flatter the model."}
           </p>
         )}
         {sources.length ? (

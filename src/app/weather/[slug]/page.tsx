@@ -10,7 +10,7 @@ import { compositeForecast } from "@/lib/composite";
 import { sweaterFromEffective } from "@/lib/sweater";
 import { MIN_SCORED_DAYS } from "@/lib/gating";
 import { fmtLongDate } from "@/lib/dates";
-import { getLeafPredictions, leafWindowIsCurrent } from "@/lib/leaf";
+import { getLeafPredictions, getLeafScoreboard, leafSeasonUngraded, leafWindowIsCurrent } from "@/lib/leaf";
 import SectionBand from "@/components/SectionBand";
 import CompositeHeadline from "@/components/CompositeHeadline";
 import FiveDayStrip from "@/components/FiveDayStrip";
@@ -79,6 +79,10 @@ export default async function TownWeatherPage({ params }: { params: Promise<{ sl
   // asserting a peak that already came and went.
   const leafRaw = leafAll?.predictions.find((p) => p.slug === slug) ?? null;
   const leaf = leafRaw && leafWindowIsCurrent(leafRaw, new Date()) ? leafRaw : null;
+  const leafBoard = leaf ? await getLeafScoreboard() : null;
+  const leafUngraded = leafAll
+    ? leafSeasonUngraded(leafAll.predictions, leafBoard?.summary.scored_rows ?? 0, new Date())
+    : false;
   const today = townTodayForecasts(f5);
   const composite = compositeForecast(today);
   const days = scoredDays(scores);
@@ -207,6 +211,7 @@ export default async function TownWeatherPage({ params }: { params: Promise<{ sl
               prediction={leaf}
               targetYear={leafAll.target_year}
               modelVersion={leafAll.model_version}
+              ungraded={leafUngraded}
             />
           </div>
         </SectionBand>

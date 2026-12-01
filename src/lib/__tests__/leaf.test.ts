@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
+  leafSeasonUngraded,
   elevationBand, fmtPeakWindow, hasThermalSignal, lapseRatePerThousandFt,
   leafBandRows, leafBarPosition, leafBookends, leafByPeak, leafSeasonSpan,
   leafWindowIsCurrent, ridgeOffsetPhrase, type LeafPrediction,
@@ -272,5 +273,21 @@ describe("leafByPeak", () => {
     const before = input.map((p) => p.slug);
     leafByPeak(input);
     expect(input.map((p) => p.slug)).toEqual(before);
+  });
+});
+
+describe("leafSeasonUngraded", () => {
+  const towns = [boone({ peak_end: "2026-10-26" }), boone({ slug: "north-wilkesboro", peak_end: "2026-11-11" })];
+  it("is false while the last window is still open", () => {
+    expect(leafSeasonUngraded(towns, 0, new Date("2026-11-11T18:00:00"))).toBe(false);
+  });
+  it("is true after the last window closes with nothing scored", () => {
+    expect(leafSeasonUngraded(towns, 0, new Date("2026-11-30T21:00:00"))).toBe(true);
+  });
+  it("is false once anything was scored", () => {
+    expect(leafSeasonUngraded(towns, 3, new Date("2026-11-30T21:00:00"))).toBe(false);
+  });
+  it("is false with no predictions", () => {
+    expect(leafSeasonUngraded([], 0, new Date("2026-11-30T21:00:00"))).toBe(false);
   });
 });

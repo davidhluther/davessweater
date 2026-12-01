@@ -274,6 +274,20 @@ export function lapseRatePerThousandFt(p: LeafPrediction): number | null {
 export const WINDOW_GRACE_DAYS = 45;
 
 /**
+ * True once the last town's predicted window has closed and nothing was scored.
+ * The copy promised grading "in October"; when no observations were recorded
+ * (2026: zero rows in data/leaf/observations.json), that promise has to turn
+ * into a plain statement that the season went ungraded.
+ */
+export function leafSeasonUngraded(predictions: LeafPrediction[], scoredRows: number, today: Date): boolean {
+  if (scoredRows > 0 || predictions.length === 0) return false;
+  const lastEnd = predictions.reduce((max, p) => (p.peak_end > max ? p.peak_end : max), "");
+  const end = new Date(lastEnd + "T23:59:59");
+  if (Number.isNaN(end.getTime())) return false;
+  return today > end;
+}
+
+/**
  * Whether a prediction is still about the fall a reader cares about. A window
  * that closed more than a grace period ago is last year's news, and the site
  * rebuilds daily, so it simply stops rendering rather than sitting there

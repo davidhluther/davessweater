@@ -17,8 +17,8 @@ import { fmtLongDate } from "@/lib/dates";
 // Exactly one: this module carries only its own town's window, so it and /leaf
 // never compete for the same query.
 export default function FallColorWindow({
-  prediction, targetYear, modelVersion,
-}: { prediction: LeafPrediction; targetYear: number; modelVersion: string }) {
+  prediction, targetYear, modelVersion, ungraded = false,
+}: { prediction: LeafPrediction; targetYear: number; modelVersion: string; ungraded?: boolean }) {
   const window = fmtPeakWindow(prediction.peak_start, prediction.peak_end);
   if (!window) return null;
 
@@ -64,9 +64,19 @@ export default function FallColorWindow({
       </p>
 
       <p className="mt-3 ds-body text-muted">
-        A peak window is a claim about October, so it gets graded like every other forecast here.
-        Once the leaves actually turn we score these dates against the published fall color reports
-        and the result goes on the board, flattering or not. This is the model&apos;s first live
+        {ungraded ? (
+          <>
+            A peak window is a claim about October. No {targetYear} color observations were
+            recorded, so this year&apos;s windows went ungraded.
+          </>
+        ) : (
+          <>
+            A peak window is a claim about October, so it gets graded like every other forecast
+            here. Once the leaves actually turn we score these dates against the published fall
+            color reports and the result goes on the board, flattering or not.
+          </>
+        )}{" "}
+        This is the model&apos;s first live
         fall, so read the window as a first attempt with its work shown, not a settled number.{" "}
         <Link href="/leaf" className="text-foreground underline underline-offset-2">
           Every town&apos;s window, and how the model gets a date
