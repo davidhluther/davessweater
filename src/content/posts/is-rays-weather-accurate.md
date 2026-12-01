@@ -115,7 +115,7 @@ Use whatever you like. But if next-day accuracy is the goal, the free apps have 
 
 ## See every forecast scored, daily
 
-Every number here is live and updated each day. Watch it move on [the live Right Ray / Wrong Ray scoreboard](/right-wrong-ray), or start from [today's Dave's Sweater Index and the headline accuracy gap](/) on the homepage. We kept the receipts, and they are public.
+The figures in this article are as of July 2, 2026, scored under the rules in use that day, and they do not update. The current numbers move daily on [the live Right Ray / Wrong Ray scoreboard](/right-wrong-ray), or start from [today's Dave's Sweater Index and the headline accuracy gap](/) on the homepage. We kept the receipts, and they are public.
 
 ## Frequently asked questions
 

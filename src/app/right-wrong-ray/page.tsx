@@ -1,10 +1,10 @@
-import { getLatestComparison, getScores, getLatestForecasts } from "@/lib/data";
+import { getLatestComparison, getScores, getLatestForecasts, getReportCards } from "@/lib/data";
 import { getLeadtimeScores, decayChartSeries } from "@/lib/leadtime";
 import { scoreboardRows } from "@/lib/scoreboard";
 import { HEADLINE_SOURCES, isProvisional } from "@/lib/gating";
 import { sparkSeries, rollingMean } from "@/lib/sparkline";
 import { actualLines, heroStats } from "@/lib/homeStats";
-import { fmtLongDate } from "@/lib/dates";
+import { fmtLongDate, fmtLongMonth } from "@/lib/dates";
 import { FORECASTERS } from "@/lib/forecasters";
 import { cn } from "@/lib/utils";
 import VerdictScale from "@/components/VerdictScale";
@@ -82,9 +82,11 @@ const datasetJsonLd = {
 };
 
 export default async function Page() {
-  const [comp, scores, forecasts, leadtime] = await Promise.all([
-    getLatestComparison(), getScores(), getLatestForecasts(), getLeadtimeScores(),
+  const [comp, scores, forecasts, leadtime, reportCards] = await Promise.all([
+    getLatestComparison(), getScores(), getLatestForecasts(), getLeadtimeScores(), getReportCards(),
   ]);
+  // Newest month first (getReportCards sorts), so the promo follows each new card.
+  const latestCard = reportCards[0] ?? null;
   const trackingDays = heroStats(scores).trackingDays;
   // Accuracy-decay section gates on usable data (2+ sources with 2+ charted
   // points) — the whole section renders nothing otherwise.
@@ -189,18 +191,20 @@ export default async function Page() {
                 The long read
               </div>
               <div className="mt-1 text-sm font-bold text-white">
-                Is Ray&apos;s Weather Accurate? 118 Days Scored
+                Is Ray&apos;s Weather Accurate? 118 Days Scored | July 2, 2026
               </div>
             </Link>
-            <Link href="/report-card/2026-06"
-              className="group rounded-xl border border-white/20 bg-white/5 p-3 transition-colors hover:border-white/40 hover:bg-white/10">
-              <div className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-orange-300">
-                Monthly report card
-              </div>
-              <div className="mt-1 text-sm font-bold text-white">
-                Ray&apos;s Weather Report Card: June 2026
-              </div>
-            </Link>
+            {latestCard && (
+              <Link href={`/report-card/${latestCard.reportMonth}`}
+                className="group rounded-xl border border-white/20 bg-white/5 p-3 transition-colors hover:border-white/40 hover:bg-white/10">
+                <div className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-orange-300">
+                  Monthly report card
+                </div>
+                <div className="mt-1 text-sm font-bold text-white">
+                  Ray&apos;s Weather Report Card: {fmtLongMonth(latestCard.reportMonth)}
+                </div>
+              </Link>
+            )}
           </div>
         </div>
       </section>
