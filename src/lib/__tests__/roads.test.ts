@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { levelDisplay, conditionsAreFresh, type RoadConditions } from "@/lib/roads";
+import { levelDisplay, conditionsAreFresh, fmtFetchedAt, type RoadConditions } from "@/lib/roads";
 
 describe("levelDisplay", () => {
   it("maps each level to a label + tone", () => {
@@ -38,5 +38,18 @@ describe("conditionsAreFresh", () => {
   });
   it("gates off null / missing timestamp", () => {
     expect(conditionsAreFresh(null, now)).toBe(false);
+  });
+});
+
+describe("fmtFetchedAt", () => {
+  it("prints the fetch time on Boone's clock, not the build machine's", () => {
+    expect(fmtFetchedAt("2026-11-30T18:17:53.623841-05:00")).toBe("November 30, 2026, 6:17 PM");
+    expect(fmtFetchedAt("2026-11-30T23:17:53Z")).toBe("November 30, 2026, 6:17 PM");
+  });
+  it("handles daylight time", () => {
+    expect(fmtFetchedAt("2026-07-04T13:05:00Z")).toBe("July 4, 2026, 9:05 AM");
+  });
+  it("returns the raw string when it cannot parse", () => {
+    expect(fmtFetchedAt("not a date")).toBe("not a date");
   });
 });

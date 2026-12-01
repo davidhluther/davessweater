@@ -3,6 +3,7 @@ import SectionBand from "@/components/SectionBand";
 import {
   levelDisplay,
   conditionsAreFresh,
+  fmtFetchedAt,
   type RoadsForecast,
   type RoadConditions,
   type RoadScores,
@@ -95,10 +96,7 @@ export default function RoadConditionsBlock({
           Current conditions
           {fresh && conditions?.fetched_at && (
             <span className="ml-2 align-middle ds-caption font-normal">
-              as of {new Date(conditions.fetched_at).toLocaleString("en-US", {
-                dateStyle: "medium",
-                timeStyle: "short",
-              })}
+              as of {fmtFetchedAt(conditions.fetched_at)}
             </span>
           )}
         </h2>

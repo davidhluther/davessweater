@@ -128,6 +128,20 @@ export function levelDisplay(level: RoadLevel): { label: RoadLevel; tone: "good"
   return { label: level, tone: TONES[level] };
 }
 
+/**
+ * The "as of" stamp for live road conditions, in Boone's own clock. The page
+ * is rendered at build time on a UTC machine, so formatting without an
+ * explicit zone printed 11:17 PM for an 18:17 EST fetch.
+ */
+export function fmtFetchedAt(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  const tz = "America/New_York";
+  const date = d.toLocaleDateString("en-US", { timeZone: tz, month: "long", day: "numeric", year: "numeric" });
+  const time = d.toLocaleTimeString("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit" });
+  return `${date}, ${time}`;
+}
+
 // A capture is "fresh enough to display" only if it fetched today or yesterday
 // and the fetch actually succeeded. Older/failed captures gate the live block
 // off rather than showing stale road state as current.
