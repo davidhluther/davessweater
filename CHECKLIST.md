@@ -4,6 +4,34 @@ This file is the durable single source of truth for outstanding work. Read it at
 start of each session and keep it current — check items off, add new ones, and update it
 in the same change that completes a task. Do not rely on chat memory; this file wins.
 
+## Live-site audit fixes (11/30) — branch `fix/site-audit-1130`, local only, awaiting owner merge
+
+One commit per finding so each can be taken or dropped. Verified with vitest on touched files, tsc, eslint and
+copy lint only: no build, browser or dev server was run that night (machine load). Before merging, run
+`next build` and check `/`, `/right-wrong-ray`, `/leaf`, `/roads`, `/resources/reports` and one town page at
+390 px and desktop.
+
+- [x] Scored-day cards show `rain_in` (8 of 10 cards on 11/29 read "Rain —").
+- [x] `/roads` "as of" time printed in Eastern (was the UTC build clock).
+- [x] `ray_face.svg` 3.17 MB to 27 KB, same wrapper and viewBox.
+- [x] axe: five-day "agreement" label contrast, always-underlined prose links, link moved out of the contents
+      box `<summary>`.
+- [x] Homepage rain-total line no longer implies Ray's published totals on 112 days.
+- [x] Homepage hero cards averaged over one shared window, with the window stated.
+- [x] 07/02 Ray article dated as a snapshot; scoreboard report-card promo follows the newest card.
+- [x] "Around midday" replaced with what `data/predictions/*/meta.json` supports; "next day's actuals"
+      corrected to same-day (site pages, articles, report cards in a separate commit).
+- [x] Leaf surfaces say the 2026 windows went ungraded once the last window closes with nothing scored.
+- [x] Highland Games and fireworks teasers on `/resources/reports` retire after their events.
+- [ ] **OWNER: Ray's rolled-strip scoring (audit finding 1).** After about 1 PM ET Ray's page leads with
+      "tonight", and `compare.py:_best_rays_prediction` takes the strip's first "hi" (tomorrow's high) ahead of
+      the exact-date `daily[]` row. 25 scored days since 03/05 are affected (15 of his 51 Wrong days),
+      including 10/05 and 10/12; without those two days October is 75.9, not the 74.6 "Meh month" the October
+      report card headlines. Needs a scorer fix, a rescore or archive backfill, and a report-card correction.
+      Not touched on this branch.
+- [ ] **OWNER: request indexing for `/roads`** in Search Console ("Discovered - currently not indexed" on
+      11/30).
+
 ## Argon audit pipeline gaps (2026-11-16) — MERGED 11/16 (PR #173), post-merge runs green
 
 - [x] **D6 (high)** `compare.py`: `latest_forecasts.json` + `forecast_5day.json` now rebuild on
