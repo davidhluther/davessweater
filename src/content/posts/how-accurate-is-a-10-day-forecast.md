@@ -3,7 +3,7 @@ title: "How Accurate Is a 10-Day Forecast? Depends Who's Counting"
 slug: how-accurate-is-a-10-day-forecast
 category: articles
 date: 2026-07-02
-summary: "How far out a forecast can be trusted, from the published skill curve to what our own 118-day Boone tracker shows one day out."
+summary: "How far out a forecast can be trusted, from the published skill curve to what our own 110-day Boone tracker shows one day out."
 metaTitle: "How Accurate Is a 10-Day Forecast? An Honest Answer"
 metaDescription: "A 10-day forecast is right about half the time, per NOAA. Here's how accuracy decays by lead time, which forecast to trust, and what our data shows."
 ---
@@ -15,7 +15,7 @@ A 10-day forecast is right only about half the time, per NOAA's NESDIS: near 90%
 
 - NOAA's NESDIS puts forecast skill at ~90% (5-day), ~80% (7-day), and only ~50% (10-day) | published figures, not our measurement
 - The atmosphere has a hard predictability limit of about two weeks; nobody forecasts specific weather reliably past ~10 days
-- Which source you pick matters even one day out: in our 118-day local tracker the best free forecast averaged 92.0 and the paid local incumbent averaged 71.0
+- Which source you pick matters even one day out: in our 110-day local tracker the best free forecast averaged 89.6 and the paid local incumbent averaged 71.7
 - A 10-day forecast is still useful, as a trend, not a plan
 - Our tracker is short-range only (a same-day forecast, captured once a day, vs that day's verified actuals), so the horizon curve above is NOAA's, not ours
 
@@ -66,27 +66,27 @@ This is not a technology problem you can spend your way out of. Better satellite
 
 ## Which weather forecast is most accurate?
 
-The free ones, at least where we've measured. Across 118 days of local tracking in Boone, the best free source (Open-Meteo) averaged 92.0 on our 100-point scale, while the paid local incumbent, Ray's Weather, averaged 71.0. That's about a 21-point gap a day, one day out, between two forecasts for the same sky.
+The free ones, at least where we've measured. Across 110 days of local tracking in Boone, the best free source (Open-Meteo) averaged 89.6 on our 100-point scale, while the paid local incumbent, Ray's Weather, averaged 71.7. That's about an 18-point gap a day, one day out, between two forecasts for the same sky.
 
 One honest caveat up front: This is short-range accuracy. We capture each forecast once a day, usually in the late morning or early afternoon, and score it against that day's verified actuals, so it speaks to same-day skill, not the 10-day decay curve above. Use it as proof that source choice matters even at close range, because it clearly does.
 
-### What our 118-day local tracker found
+### What our 110-day local tracker found
 
 Free beat paid, consistently. Here's the window, every source graded the same way on the same days.
 
-| Source | Type | Avg score (118 days) | Days graded Wrong |
+| Source | Type | Avg score (110 days) | Days graded Wrong |
 |---|---|---|---|
-| Open-Meteo | Free | 92.0 | 0 |
-| Apple Weather | Free | 88.3 | 1 |
-| Ray's Weather | Paid | 71.0 | 23 |
+| Open-Meteo | Free | 89.6 | 1 |
+| Apple Weather | Free | 87.3 | 2 |
+| Ray's Weather | Paid | 71.7 | 19 |
 
-Open-Meteo's full record runs 484 days at 91.8 average, so the 118-day number isn't a lucky streak; it's the steady state. The grade bands:
+Open-Meteo's full record runs 483 days at 89.9 average, so the 110-day number isn't a lucky streak; it's the steady state. The grade bands:
 
 - Right is 75+
 - Meh is 60–74
 - Wrong is under 60
 
-Ray's landed in Wrong on 23 of 118 days; the two free sources managed one Wrong day between them.
+Ray's landed in Wrong on 19 of 110 days; the two free sources managed three Wrong days between them.
 
 ### Is free or paid more accurate one day out?
 
@@ -124,11 +124,11 @@ Yes, substantially. NESDIS puts the five-day forecast near 90% accuracy and the 
 
 ### Which weather forecast is the most accurate?
 
-In our 118-day Boone tracker, the free sources won: Open-Meteo averaged 92.0 and Apple Weather 88.3, versus 71.0 for the paid local incumbent. That's short-range, one-day-out accuracy on our 100-point scale. See [the daily scoreboard, every forecaster graded](/right-wrong-ray) for the live numbers.
+In our 110-day Boone tracker, the free sources won: Open-Meteo averaged 89.6 and Apple Weather 87.3, versus 71.7 for the paid local incumbent. That's short-range, one-day-out accuracy on our 100-point scale. See [the daily scoreboard, every forecaster graded](/right-wrong-ray) for the live numbers.
 
 ### Are paid weather forecasts more accurate than free ones?
 
-Not in our data. Over 118 scored days the best free source beat the paid local incumbent by about 21 points a day, and the free sources logged one Wrong day between them against the paid source's 23. Paying for a forecast buys presentation and brand, not necessarily accuracy.
+Not in our data. Over 110 scored days the best free source beat the paid local incumbent by about 18 points a day, and the free sources logged three Wrong days between them against the paid source's 19. Paying for a forecast buys presentation and brand, not necessarily accuracy.
 
 ### Can any forecast reliably predict weather more than two weeks out?
 

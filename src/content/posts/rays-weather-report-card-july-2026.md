@@ -4,25 +4,25 @@ slug: rays-weather-report-card-july-2026
 category: report-card
 reportMonth: 2026-07
 date: 2026-10-10
-summary: "July 2026 scored: Open-Meteo 90.7, Ray's 77.5. Ray's had no Wrong days, but the free forecast beat him on 29 of 30. The monthly forecast-accuracy report card for Boone, NC."
+summary: "July 2026 scored: Open-Meteo 90.7, Ray's 80.1. Ray's had no Wrong days, but the free forecast beat him on 27 of 30. The monthly forecast-accuracy report card for Boone, NC."
 metaTitle: "Ray's Weather Report Card: July 2026"
-metaDescription: "July 2026 scored: Ray's Weather averaged 77.5 while free Open-Meteo hit 90.7. See how nine Boone forecasters graded and the month's best and worst days."
+metaDescription: "July 2026 scored: Ray's Weather averaged 80.1 while free Open-Meteo hit 90.7. See how nine Boone forecasters graded and the month's best and worst days."
 ---
 # Ray's Weather Report Card: July 2026
 
-We scored 30 days of Boone forecasts in July 2026. Open-Meteo averaged 90.7 and Ray's Weather 77.5, a 13.2-point gap and the narrowest of the three summer months. Ray's logged no Wrong days, after two in June, and still finished last among the nine forecasters we track in Boone.
+We scored 30 days of Boone forecasts in July 2026. Open-Meteo averaged 90.7 and Ray's Weather 80.1, a 10.6-point gap and the narrowest of the three summer months. Ray's logged no Wrong days, after one in June, and still finished last among the nine forecasters we track in Boone.
 
 ## Key takeaways
 
-- Ray's Weather averaged 77.5 in July 2026, a "Right" month on average, but 13.2 points behind free Open-Meteo's 90.7
-- Ray's went Right on 22 days and Meh on 8, with no Wrong days at all
-- Open-Meteo graded Right on all 30 days and beat Ray's on 29 of them; the exception was July 22
-- Ray's low for the month was 61.3 on July 29, a day Open-Meteo scored 95.7
-- All eight other sources we track in Boone finished July ahead of Ray's, the weakest of them (the National Weather Service) by 5.4 points
+- Ray's Weather averaged 80.1 in July 2026, a "Right" month on average, but 10.6 points behind free Open-Meteo's 90.7
+- Ray's went Right on 23 days and Meh on 7, with no Wrong days at all
+- Open-Meteo graded Right on all 30 days and beat Ray's on 27 of them; the exceptions were July 6, July 10, and July 22
+- Ray's low for the month was 66.3 on July 29, a day Open-Meteo scored 95.7
+- All eight other sources we track in Boone finished July ahead of Ray's, the weakest of them (the National Weather Service) by 2.8 points
 
 ## How did Ray's Weather score in July 2026?
 
-Ray's Weather averaged 77.5 across 30 scored days in July 2026. That is a better month than June, when he scored 73.9. He posted 22 Right days and 8 Meh days. Open-Meteo went 30-0-0.
+Ray's Weather averaged 80.1 across 30 scored days in July 2026. That is a better month than June, when he scored 76.9. He posted 23 Right days and 7 Meh days. Open-Meteo went 30-0-0.
 
 ### July 2026 at a glance
 
@@ -30,7 +30,7 @@ July in Boone was warm and wet. Measurable rain fell on 24 of the 30 days, with 
 
 ## Which Boone forecast was most accurate in July 2026?
 
-Google had the highest July average of the nine forecasters at 94.7, with MET Norway at 93.8 and Open-Meteo at 90.7. Ray's Weather was ninth at 77.5. The Open-Meteo lead over Ray's held in every week of the month, from 17.8 points in the first week to 25.7 in the last three days.
+Google had the highest July average of the nine forecasters at 94.7, with MET Norway at 93.8 and Open-Meteo at 90.7. Ray's Weather was ninth at 80.1. The Open-Meteo lead over Ray's held in every week of the month, from 4.4 points in the fourth week to 22.8 in the last three days.
 
 ### How did each forecaster rank in July?
 
@@ -44,27 +44,27 @@ Google had the highest July average of the nine forecasters at 94.7, with MET No
 | WeatherAPI | 85.6 | 28-2-0 |
 | OpenWeather | 84.9 | 24-5-1 |
 | National Weather Service | 82.9 | 24-6-0 |
-| Ray's Weather (paid) | 77.5 | 22-8-0 |
+| Ray's Weather (paid) | 80.1 | 23-7-0 |
 
 Scores are the mean of each day's 0 to 100 grade. R-M-W is the count of days graded Right, Meh, and Wrong.
 
 ### What does the R-M-W column mean?
 
-Right is 75 or above, Meh is 60 to 74, and Wrong is anything under 60. Ray's 22-8-0 is a respectable shape. Most of his July was solid, and the eight Meh days are what separate a 77.5 from the 90s. OpenWeather shows what a Wrong day looks like on the other side of the table. It scored 49.6 on July 10, the lowest grade any source posted all month.
+Right is 75 or above, Meh is 60 to 74, and Wrong is anything under 60. Ray's 23-7-0 is a respectable shape. Most of his July was solid, and the seven Meh days are what separate an 80.1 from the 90s. OpenWeather shows what a Wrong day looks like on the other side of the table. It scored 49.6 on July 10, the lowest grade any source posted all month.
 
 ## What were Ray's best and worst days in July?
 
-Ray's Weather ranged from 61.3 on July 29 to 89.0 on July 22, a 27.7-point swing. His best day was also the one day he beat Open-Meteo. His worst day was a day Open-Meteo nearly aced.
+Ray's Weather ranged from 66.3 on July 29 to 91.4 on July 15, a 25.1-point swing. He beat Open-Meteo on three days, and July 15 was not one of them. His worst day was a day Open-Meteo nearly aced.
 
 ### What was Ray's worst July day?
 
-July 29 was Ray's worst at 61.3. He forecast a low of 54°F and the night bottomed out at 61.1°F, a 7.1-degree miss that cost him 18.3 of the 30 low-temperature points. His high was off by 3 degrees too. Open-Meteo scored 95.7 on the same day.
+July 29 was Ray's worst at 66.3. He forecast a low of 54°F and the night bottomed out at 61.1°F, a 7.1-degree miss that cost him 18.3 of the 30 low-temperature points. His high was off by 3 degrees too. Open-Meteo scored 95.7 on the same day.
 
-July 2 was the runner-up at 64.0. Ray's called for 92°F and a lone afternoon thunderstorm. The high reached 87.6°F, no rain fell, and the rain call came with no total, so he forfeited all 20 precipitation points.
+July 2 was the runner-up at 67.0. Ray's called for 92°F and a lone afternoon thunderstorm. The high reached 87.6°F, no rain fell, and the rain call came with no total, so he forfeited all 20 precipitation points.
 
 ### What was Ray's best July day?
 
-July 22 was his best at 89.0, on a day of heavy rain (0.76 inches) in Boone. He called a 76°F high against an actual 75.3°F and a 63°F low against 63.7°F. Open-Meteo scored 81.7 that day, so this is the one July date where the paid forecast came out ahead.
+July 15 was his best at 91.4, a partly cloudy day with no rain. He called an 84°F high against an actual 80.4°F, a 61°F low against 61.7°F, and wind of 1 to 7 mph against 5.9. Open-Meteo still scored 95.8. His biggest win over it came a week later, on July 22, a day of heavy rain (0.76 inches) when Ray's scored 90.0 to Open-Meteo's 81.7.
 
 ## Why did the free apps beat the paid one again?
 
@@ -83,9 +83,9 @@ Each forecast is graded out of 100, split across four fields:
 
 Ray's Weather publishes a forecast of rain or snow but never a numeric total. On a dry-forecast day, "no precip" is scored as a zero-inch forecast, and Ray's earns those points. On a wet-forecast day, a rain call with no stated total forfeits the amount half of the field. A source can't gain by leaving the hard number blank, and the rule applies to every source the same way.
 
-## What does a 13-point monthly gap actually mean?
+## What does an 11-point monthly gap actually mean?
 
-A 13.2-point gap means the paid forecast landed about a grade band below the free one, on average, for a whole month. Open-Meteo turned in an A- and Ray's a C+. The gap is smaller than June's 17.0 points, and it has not closed. Through July 31, across the 140 days Ray's has been scored since March 5, Open-Meteo averages 89.8 and Ray's 70.0, a 19.8-point difference on the same days.
+A 10.6-point gap means the paid forecast landed about a grade band below the free one, on average, for a whole month. Open-Meteo turned in an A- and Ray's a B-. The gap is smaller than June's 14.0 points, and it has not closed. Through July 31, across the 140 days Ray's has been scored since March 5, Open-Meteo averages 89.8 and Ray's 73.5, a 16.3-point difference on the same days.
 
 This is a short-range measurement. We grade a forecast captured that same day, usually early in the morning, against that day's actuals, so it says nothing about [seven- or ten-day lead time](/resources/articles/how-accurate-is-a-10-day-forecast). The longer argument lives in [is Ray's Weather accurate?](/resources/articles/is-rays-weather-accurate), and the June numbers are in the [June 2026 report card](/report-card/2026-06).
 
@@ -97,11 +97,11 @@ The monthly cards are slices of a record that updates daily. Open [the live scor
 
 ### Was Ray's Weather accurate in July 2026?
 
-Ray's Weather was fairly accurate in July 2026, averaging 77.5 out of 100 across 30 scored days. He posted 22 Right days, 8 Meh days, and no Wrong days. Open-Meteo scored higher at 90.7 and graded Right on all 30 days.
+Ray's Weather was fairly accurate in July 2026, averaging 80.1 out of 100 across 30 scored days. He posted 23 Right days, 7 Meh days, and no Wrong days. Open-Meteo scored higher at 90.7 and graded Right on all 30 days.
 
 ### What was the most accurate Boone forecast in July 2026?
 
-Of the nine forecasters we track in Boone, Google had the highest July average at 94.7 out of 100, followed by MET Norway at 93.8 and Open-Meteo at 90.7. Ray's Weather ranked ninth at 77.5.
+Of the nine forecasters we track in Boone, Google had the highest July average at 94.7 out of 100, followed by MET Norway at 93.8 and Open-Meteo at 90.7. Ray's Weather ranked ninth at 80.1.
 
 ### How does Dave's Sweater score a forecast?
 
@@ -113,11 +113,11 @@ Ray's lost the most ground on the daily high, where his average miss was 3.1°F 
 
 ### What was Ray's worst forecast day in July 2026?
 
-Ray's worst forecast day in July 2026 was July 29, scoring 61.3 out of 100. He forecast an overnight low of 54°F and the actual low was 61.1°F. His best day was July 22 at 89.0, the one day he outscored Open-Meteo.
+Ray's worst forecast day in July 2026 was July 29, scoring 66.3 out of 100. He forecast an overnight low of 54°F and the actual low was 61.1°F. His best day was July 15 at 91.4, and he outscored Open-Meteo on three days in the month.
 
 ### Is Open-Meteo more accurate than Ray's Weather?
 
-In July 2026, yes. Open-Meteo averaged 90.7 versus Ray's 77.5, and it scored higher on 29 of 30 days. Across the 140 days Ray's has been scored since March 5, it averages 89.8 against his 70.0. Open-Meteo is free; Ray's extended forecasts are paid.
+In July 2026, yes. Open-Meteo averaged 90.7 versus Ray's 80.1, and it scored higher on 27 of 30 days. Across the 140 days Ray's has been scored since March 5, it averages 89.8 against his 73.5. Open-Meteo is free; Ray's extended forecasts are paid.
 
 ### How often is a new report card published?
 
