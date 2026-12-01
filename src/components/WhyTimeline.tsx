@@ -123,7 +123,7 @@ export default function WhyTimeline({
             <h3 className="ds-h3">{copy.why.beat4Head}</h3>
             <p className="mt-1 text-sm text-white/70">
               {copy.why.beat4Body}
-              (missing <strong className="text-white">{stats.raysPrecipDays - stats.raysPrecipProvided}</strong> of{" "}
+              (not once in{" "}
               <NumberTicker value={stats.raysPrecipDays} className="font-display font-bold text-white" /> days).
             </p>
           </Beat>

@@ -55,8 +55,10 @@ export const copy = {
     beat3Body:
       "Spending money for offices and equipment helped sell a product, but it doesn't buy accuracy.",
     beat4Head: "It was never better weather.",
-    // The live "{provided} of {days}" rain-total figure renders after this text.
-    // The live "(missing N of M days)" figure renders after this text.
+    // The live "(not once in N days)" figure renders after this text. Ray's has
+    // never published a numeric rain total: the capture stores none, so his
+    // coverage.precip "provided" days are dry forecasts scored as an implied
+    // zero, not totals he gave. Do not render "missing X of N" from that flag.
     beat4Body:
       "It's open data anyone can pull, gated behind a paywall. The habit was the product, bundled with things you don't need and lacking what you do need, like publishing a rain total ",
     beat5Head: "The weather was never his.",
