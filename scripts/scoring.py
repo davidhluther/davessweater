@@ -126,7 +126,7 @@ def _amount_points(pred, actual, actual_type, maxpts=10.0):
     return round(sum(parts), 1) if parts else None
 
 
-def _precip_20(pred, actual, pred_type, actual_type):
+def _precip_20(pred, actual, pred_type, actual_type, trace_form_coherence=False):
     """The merged 20-pt precip field. Returns (points, amount_answered).
 
     Folds the old precip_type (10) + precip_amount (10) into one field so a
@@ -150,7 +150,15 @@ def _precip_20(pred, actual, pred_type, actual_type):
     exactly (so the "Ray never publishes a precip amount" disclosure is intact).
     A none-vs-trace disagreement is NOT treated as a misnamed form: the trace-band
     credit already handles the partial type call, and the amount-vs-observed stays
-    honest (predicting 0" when a trace fell is an accurate amount)."""
+    honest (predicting 0" when a trace fell is an accurate amount).
+
+    `trace_form_coherence` (SHADOW ONLY, default False; the live pipeline never
+    sets it) is option D1 from the 11/30/2026 scoring analysis: on a trace day
+    (observed amounts inside the amount tolerances) a wrong-form precip call
+    gets the same 6-pt identification credit a dry call gets and the wrong-form
+    amount cap does not apply, so one small miss is not charged twice. Omission
+    is still never rewarded: a precip call with no total keeps forfeiting the
+    amount. See scripts/shadow_scoring.py."""
     fp = pred.get("fields_provided", [])
     if "precip_type" not in fp:
         return None, False  # source published no precip forecast at all
@@ -160,10 +168,14 @@ def _precip_20(pred, actual, pred_type, actual_type):
             return amt, True
         return round(_type_points(pred, actual, pred_type, actual_type) * 2, 1), False
     ident = _type_points(pred, actual, pred_type, actual_type)  # 0..10
+    trace_d1 = (trace_form_coherence
+                and _is_trace(actual.get("rain_in"), actual.get("snow_in")))
+    if trace_d1 and pred_type in _PRECIP_TYPES and pred_type != actual_type:
+        ident = max(ident, TYPE_TRACE_CREDIT)
     amt = _amount_points(pred, actual, actual_type)             # 0..10 or None (forfeit)
     if amt is None:
         return round(ident, 1), False
-    if pred_type != actual_type and pred_type in _PRECIP_TYPES:
+    if pred_type != actual_type and pred_type in _PRECIP_TYPES and not trace_d1:
         amt = min(amt, WRONG_FORM_AMOUNT_CAP)
     return round(ident + amt, 1), True
 
@@ -214,14 +226,20 @@ def _precip_bd(pred, actual, actual_type, points):
     return bd
 
 
-def score_prediction(pred, actual):
+def score_prediction(pred, actual, *, trace_form_coherence=False):
+    """Score one forecast against one day's actuals (100-pt scale).
+
+    `trace_form_coherence` is a shadow-test switch (default OFF). The live
+    pipeline (compare.py, rescore_history.py, leadtime.py) never passes it, so
+    live and stored scores are unchanged. See _precip_20."""
     fp = pred.get("fields_provided", [])
     actual_type = precip_type(actual.get("rain_in"), actual.get("snow_in"))
 
     high = _band(pred.get("high_f"), actual.get("high_f"), 30, TEMP_TOL, TEMP_SLOPE) if "high" in fp else None
     low = _band(pred.get("low_f"), actual.get("low_f"), 30, TEMP_TOL, TEMP_SLOPE) if "low" in fp else None
     wind = _wind_points(pred, actual)
-    precip, precip_amount_answered = _precip_20(pred, actual, pred.get("precip_type"), actual_type)
+    precip, precip_amount_answered = _precip_20(pred, actual, pred.get("precip_type"), actual_type,
+                                                trace_form_coherence=trace_form_coherence)
 
     iv = _wind_interval(pred) if "wind" in fp else None
     if iv is None:

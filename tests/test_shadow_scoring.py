@@ -1,0 +1,148 @@
+"""Shadow scoring (11/30/2026 pre-registered test): the D1 switch defaults off,
+the live side reproduces stored scores, and each shadow arm does exactly what
+the pre-registration says, without ever rewarding an omitted precip amount."""
+import json
+
+import compare
+import scoring
+import shadow_scoring as ss
+from scoring import score_prediction
+
+# A rain-and-snow trace day: 0.03" rain, 0.2" snow (inside the 0.1" / 1" tolerances).
+TRACE_MIX = {"high_f": 40.0, "low_f": 30.0, "wind_mph": 5.0, "rain_in": 0.03, "snow_in": 0.2}
+RAIN_CALL = {"high_f": 40.0, "low_f": 30.0, "wind_mph": 5.0, "precip_type": "rain",
+             "rain_in": 0.05, "snow_in": 0.0,
+             "fields_provided": ["high", "low", "wind", "precip_type", "rain_amount", "snow_amount"]}
+DRY_CALL = {**RAIN_CALL, "precip_type": "none", "rain_in": 0.0, "snow_in": 0.0,
+            "fields_provided": ["high", "low", "wind", "precip_type", "rain_amount", "snow_amount"]}
+
+
+def _precip(pred, act, **kw):
+    return score_prediction(pred, act, **kw)["breakdown"]["precip"]["points"]
+
+
+# ── D1 switch ────────────────────────────────────────────────────────────────
+def test_d1_defaults_off():
+    assert score_prediction(RAIN_CALL, TRACE_MIX) == score_prediction(RAIN_CALL, TRACE_MIX, trace_form_coherence=False)
+    # Live: 4 identification + amount capped at 5 = 9, below a dry call's 16.
+    assert _precip(RAIN_CALL, TRACE_MIX) == 9.0
+    assert _precip(DRY_CALL, TRACE_MIX) == 16.0
+
+
+def test_d1_removes_trace_day_double_penalty():
+    assert _precip(RAIN_CALL, TRACE_MIX, trace_form_coherence=True) == 16.0
+    # Dry calls are unchanged by D1.
+    assert _precip(DRY_CALL, TRACE_MIX, trace_form_coherence=True) == 16.0
+
+
+def test_d1_keeps_the_cap_on_measurable_days():
+    wet = {**TRACE_MIX, "rain_in": 0.4, "snow_in": 2.0}
+    assert _precip(RAIN_CALL, wet, trace_form_coherence=True) == _precip(RAIN_CALL, wet)
+
+
+def test_d1_never_rewards_omission():
+    stripped = ss.strip_amount(RAIN_CALL)
+    assert _precip(stripped, TRACE_MIX, trace_form_coherence=True) < _precip(RAIN_CALL, TRACE_MIX, trace_form_coherence=True)
+
+
+def test_live_callers_never_pass_the_switch():
+    import pathlib
+    root = pathlib.Path(scoring.__file__).parent
+    for name in ("compare.py", "rescore_history.py", "leadtime.py", "compare_locations.py"):
+        assert "trace_form_coherence" not in (root / name).read_text(), name
+
+
+# ── overnight minimum ────────────────────────────────────────────────────────
+def _hourly(d, nxt, evening, morning):
+    temps = {}
+    for h in range(24):
+        temps[f"{d}T{h:02d}:00"] = evening if h >= 18 else 20.0  # 20F calendar-day min before 6 PM
+        temps[f"{nxt}T{h:02d}:00"] = morning if h <= 9 else 50.0
+    return temps
+
+
+def test_overnight_min_uses_6pm_to_9am_window():
+    t = _hourly("2026-11-10", "2026-11-11", evening=35.0, morning=31.0)
+    assert ss.overnight_min(t, "2026-11-10") == 31.0
+
+
+def test_overnight_min_needs_ten_hours():
+    assert ss.overnight_min({"2026-11-10T18:00": 30.0}, "2026-11-10") is None
+
+
+# ── end to end on a tiny synthetic data dir ─────────────────────────────────
+def _write(p, obj):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(obj))
+
+
+def _make_data(tmp_path):
+    d, prev = "2026-11-28", "2026-11-27"
+    act = {"high_f": 50.0, "low_f": 20.0, "wind_mph": 5.0, "rain_in": 0.0, "snow_in": 0.0}
+    norm = compare._normalize_actual(act)
+    ray_raw = {"today_high_f": 60.0, "tonight_low_f": 33.0, "wind_lo": 5, "wind_hi": 15,
+               "wind_mph": 10.0, "precip_type": "rain", "daytime_desc": ""}
+    om_raw = {"high_f": 49.0, "low_f": 21.0, "wind_mph": 6.0, "precip_type": "none", "rain_in": 0.0,
+              "snow_in": 0.0, "fields_provided": ["high", "low", "wind", "precip_type", "rain_amount", "snow_amount"]}
+    comp = {"date": d, "actuals": act, "sources": {
+        "raysweather": {"prediction": ray_raw, "score": score_prediction(compare._to_contract(ray_raw), norm)},
+        "openmeteo": {"prediction": om_raw, "score": score_prediction(compare._to_contract(om_raw), norm)}}}
+    _write(tmp_path / "comparisons" / f"{d}.json", comp)
+    # Same-day capture rolled to tonight; the prior day's capture has the real day-ahead row.
+    _write(tmp_path / "predictions" / d / "rays_boone.json",
+           {"forecast": {"raw_strip": [["lo", 33.0], ["hi", 60.0]]},
+            "daily": [{"date": d, "high_f": None, "low_f": 33.0, "daytime_desc": ""}]})
+    _write(tmp_path / "predictions" / prev / "rays_boone.json",
+           {"forecast": {"raw_strip": [["hi", 45.0]]},
+            "daily": [{"date": prev, "high_f": 45.0, "daytime_desc": "Sun"},
+                      {"date": d, "high_f": 51.0, "low_f": None, "daytime_desc": "Sunny; light wind",
+                       "precip_type": "none", "wind_lo": 1, "wind_hi": 7, "wind_mph": 4.0}]})
+    temps = _hourly(d, "2026-11-29", evening=34.0, morning=32.0)
+    return tmp_path, temps, comp
+
+
+def test_live_side_reproduces_and_arms_apply(tmp_path):
+    data_dir, temps, comp = _make_data(tmp_path)
+    rows = ss.load_rows(data_dir)
+    assert ss.reproduce_live(rows) == []
+    rolled = ss.rolled_ray_dates(data_dir, ["2026-11-28"])
+    assert rolled == {"2026-11-28"}
+    res = ss.run(rows, rolled, temps, data_dir)
+    live = {x["src"]: x["score"] for x in res["live"]["scored"]}
+    assert live["raysweather"] == comp["sources"]["raysweather"]["score"]["score"]
+    # (i) day-ahead row: high 51 vs actual 50 is inside the 1F window.
+    i = {x["src"]: x for x in res["i_rolled_dayahead"]["scored"]}
+    assert i["raysweather"]["score"] > live["raysweather"]
+    # (ii) tonight's low 33 vs overnight min 32 (not the 20F calendar min); Open-Meteo untouched.
+    ii = {x["src"]: x["score"] for x in res["ii_overnight_low"]["scored"]}
+    assert ii["openmeteo"] == live["openmeteo"]
+    assert ii["raysweather"] > live["raysweather"]
+    # Nothing is written to the data dir.
+    assert sorted(p.name for p in (data_dir / "comparisons").iterdir()) == ["2026-11-28.json"]
+
+
+def test_rolled_day_without_prior_capture_is_left_unscored(tmp_path):
+    data_dir, temps, _ = _make_data(tmp_path)
+    (data_dir / "predictions" / "2026-11-27" / "rays_boone.json").unlink()
+    rows = ss.load_rows(data_dir)
+    res = ss.run(rows, {"2026-11-28"}, temps, data_dir)
+    assert "raysweather" not in {x["src"] for x in res["i_rolled_dayahead"]["scored"]}
+
+
+def test_main_writes_only_to_the_out_dir(tmp_path):
+    data_dir, temps, _ = _make_data(tmp_path / "data")
+    hourly = tmp_path / "hourly.json"
+    keys = sorted(temps)
+    hourly.write_text(json.dumps({"hourly": {"time": keys, "temperature_2m": [temps[k] for k in keys]}}))
+    out = tmp_path / "out"
+    assert ss.main(["--data-dir", str(data_dir), "--hourly", str(hourly), "--out", str(out)]) == 0
+    assert any(p.suffix == ".csv" for p in out.iterdir()) and any(p.suffix == ".json" for p in out.iterdir())
+
+
+def test_main_stops_when_live_does_not_reproduce(tmp_path):
+    data_dir, temps, comp = _make_data(tmp_path / "data")
+    comp["sources"]["openmeteo"]["score"]["score"] += 1
+    _write(data_dir / "comparisons" / "2026-11-28.json", comp)
+    hourly = tmp_path / "hourly.json"
+    hourly.write_text(json.dumps({"hourly": {"time": [], "temperature_2m": []}}))
+    assert ss.main(["--data-dir", str(data_dir), "--hourly", str(hourly), "--out", str(tmp_path / "o")]) == 2

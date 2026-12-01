@@ -1,0 +1,379 @@
+#!/usr/bin/env python3
+"""Shadow scoring: live scores beside a pre-registered shadow arm, read-only.
+
+Nothing here changes a live or stored score. The script reads
+data/comparisons/*.json and the saved captures, rescores every stored
+source-day twice (live rules, then shadow rules) and writes a dated CSV and
+JSON to an output folder the site never reads (default:
+planning/shadow-scoring/, which .gitignore keeps out of the public repo and
+out of the daily `git add data/`).
+
+Shadow arm S1 (11/30/2026 scoring analysis, pre-registration in
+planning/plans/2026-11-30-shadow-test-preregistration.md):
+
+  (i)   rolled Ray captures: a capture taken after Ray's page rolled to
+        "Tonight" is rescored from the prior day's capture of that date (the
+        day-ahead precedent compare._fix_bucket_low already uses for Met.no and
+        OpenWeatherMap lows), or left unscored when no prior row exists.
+  (ii)  "tonight" lows: sources that publish tonight's low (Ray's Weather,
+        NWS) are graded against the 6 PM to 9 AM overnight minimum from the
+        Open-Meteo hourly archive instead of the calendar-day minimum.
+  (iii) D1: scoring.score_prediction(..., trace_form_coherence=True).
+
+Each arm can also run alone (--variants), for attribution.
+
+Before any shadow number is trusted the live side must reproduce every stored
+score exactly; the run stops (exit 2) on any mismatch. An omission check then
+confirms no source scores higher with its precip amount deleted, under the
+live rules and under every shadow variant.
+
+Usage:
+  python3 scripts/shadow_scoring.py --hourly PATH [--since YYYY-MM-DD]
+                                    [--until YYYY-MM-DD] [--out DIR]
+  python3 scripts/shadow_scoring.py --fetch-hourly   # download the archive
+
+--hourly takes an Open-Meteo archive response with hourly.time and
+hourly.temperature_2m in America/New_York (the provider and grid of the stored
+actuals). --fetch-hourly downloads that series for the scored date range and
+caches it in the output folder.
+"""
+import argparse
+import collections
+import copy
+import csv
+import json
+import statistics as st
+import sys
+import urllib.request
+from datetime import date as _date, datetime, timedelta
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import compare  # noqa: E402
+from capture_rays import is_rolled_capture  # noqa: E402
+from scoring import score_prediction  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
+DEFAULT_OUT = ROOT / "planning" / "shadow-scoring"
+
+RAY = "raysweather"
+# Sources whose published low is "tonight's" (evening into next morning),
+# not a calendar-day minimum.
+NIGHT_LOW_SOURCES = {"raysweather", "nws"}
+OVERNIGHT_START_H = 18   # 6 PM on the scored date
+OVERNIGHT_END_H = 9      # through 9 AM the next morning
+OVERNIGHT_MIN_HOURS = 10
+WRONG_BELOW = 60         # scoring._score_grade: under 60 is a "wrong" verdict
+PRECIP_FORMS = {"rain", "snow", "mixed"}
+
+ARMS = ("rolled_dayahead", "overnight_low", "d1")
+VARIANTS = {
+    "live": (),
+    "i_rolled_dayahead": ("rolled_dayahead",),
+    "ii_overnight_low": ("overnight_low",),
+    "iii_d1": ("d1",),
+    "S1": ARMS,
+}
+
+
+# ── inputs ───────────────────────────────────────────────────────────────────
+def load_rows(data_dir=DATA_DIR, since=None, until=None):
+    """Every stored, scored source-day: the raw prediction, its contract, the
+    normalized actuals and the stored score."""
+    rows = []
+    for p in sorted((data_dir / "comparisons").glob("*.json")):
+        try:
+            comp = json.load(open(p))
+        except (json.JSONDecodeError, OSError):
+            continue
+        d, act = comp.get("date"), comp.get("actuals")
+        if not d or not act or (since and d < since) or (until and d > until):
+            continue
+        norm = compare._normalize_actual(act)
+        for src, sd in (comp.get("sources") or {}).items():
+            if not isinstance(sd, dict):
+                continue
+            pred = sd.get("prediction")
+            if pred is None or not isinstance(sd.get("score"), dict):
+                continue
+            rows.append({"date": d, "src": src, "raw": pred,
+                         "pred": compare._to_contract(pred), "act": norm,
+                         "stored": sd["score"]["score"]})
+    return rows
+
+
+def _rays_capture(data_dir, d):
+    pred_dir = data_dir / "predictions" / d
+    for name in ("rays_boone.rebuilt.json", "rays_boone.json"):
+        p = pred_dir / name
+        if p.exists():
+            try:
+                return json.load(open(p))
+            except (json.JSONDecodeError, OSError):
+                return None
+    return None
+
+
+def rolled_ray_dates(data_dir, dates):
+    """Dates whose Ray capture was taken after the page rolled to tonight."""
+    out = set()
+    for d in dates:
+        cap = _rays_capture(data_dir, d)
+        if cap and is_rolled_capture(cap):
+            out.add(d)
+    return out
+
+
+def ray_dayahead(data_dir, d, same_day_raw):
+    """Ray's forecast for `d` from the prior day's capture, as a contract, or
+    None when no prior capture has a row with a high for `d`. The day-ahead row
+    carries the daytime high and description; when its low is blank the
+    same-day strip low is kept (tonight's low is still right on a rolled page)."""
+    prev = (_date.fromisoformat(d) - timedelta(days=1)).isoformat()
+    cap = _rays_capture(data_dir, prev)
+    if not cap:
+        return None
+    m = next((x for x in (cap.get("daily") or []) if x.get("date") == d), None)
+    if not m or m.get("high_f") is None:
+        return None
+    low = m.get("low_f")
+    if low is None:
+        low = compare._get_low(same_day_raw or {})
+    pred = {"today_high_f": m["high_f"], "tonight_low_f": low}
+    for k in ("category", "daytime_desc", "wind_mph", "wind_lo", "wind_hi", "precip_type"):
+        if m.get(k) is not None:
+            pred[k] = m[k]
+    return compare._to_contract(pred)
+
+
+def load_hourly(path):
+    h = json.load(open(path))
+    return dict(zip(h["hourly"]["time"], h["hourly"]["temperature_2m"]))
+
+
+def overnight_min(temps, d, start_h=OVERNIGHT_START_H, end_h=OVERNIGHT_END_H):
+    """Minimum hourly temperature from start_h on `d` to end_h on `d`+1 (local
+    time), or None with fewer than OVERNIGHT_MIN_HOURS readings."""
+    d0 = datetime.fromisoformat(d + "T00:00")
+    t, end = d0 + timedelta(hours=start_h), d0 + timedelta(days=1, hours=end_h)
+    vals = []
+    while t <= end:
+        v = temps.get(t.strftime("%Y-%m-%dT%H:%M"))
+        if v is not None:
+            vals.append(v)
+        t += timedelta(hours=1)
+    return min(vals) if len(vals) >= OVERNIGHT_MIN_HOURS else None
+
+
+def fetch_hourly(start, end, dest):  # pragma: no cover - network
+    from capture_openmeteo import LAT, LON
+    url = ("https://archive-api.open-meteo.com/v1/archive?"
+           f"latitude={LAT}&longitude={LON}&start_date={start}&end_date={end}"
+           "&hourly=temperature_2m&temperature_unit=fahrenheit&timezone=America/New_York")
+    with urllib.request.urlopen(url, timeout=60) as r:
+        body = r.read()
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(body)
+    return dest
+
+
+# ── scoring ──────────────────────────────────────────────────────────────────
+def strip_amount(pred):
+    p = copy.deepcopy(pred)
+    p["fields_provided"] = [f for f in p.get("fields_provided", [])
+                            if f not in ("rain_amount", "snow_amount")]
+    p["rain_in"] = p["snow_in"] = None
+    return p
+
+
+def prepare(row, arms, rolled, temps, data_dir):
+    """(pred, act) for a row under the given arms, or None when the arm leaves
+    the day unscored (a rolled Ray day with no prior-day row)."""
+    pred, act = row["pred"], row["act"]
+    if "rolled_dayahead" in arms and row["src"] == RAY and row["date"] in rolled:
+        pred = ray_dayahead(data_dir, row["date"], row["raw"])
+        if pred is None:
+            return None
+    if "overnight_low" in arms and row["src"] in NIGHT_LOW_SOURCES and temps is not None:
+        ov = overnight_min(temps, row["date"])
+        if ov is not None:
+            act = dict(act, low_f=ov)
+    return pred, act
+
+
+def score_variant(rows, arms, rolled, temps, data_dir):
+    d1 = "d1" in arms
+    out, gate_elig, gate_breach = [], 0, []
+    for r in rows:
+        prep = prepare(r, arms, rolled, temps, data_dir)
+        if prep is None:
+            continue
+        pred, act = prep
+        s = score_prediction(pred, act, trace_form_coherence=d1)["score"]
+        out.append({"date": r["date"], "src": r["src"], "score": s})
+        if pred.get("precip_type") in PRECIP_FORMS and any(
+                f in pred.get("fields_provided", []) for f in ("rain_amount", "snow_amount")):
+            gate_elig += 1
+            stripped = score_prediction(strip_amount(pred), act, trace_form_coherence=d1)["score"]
+            if stripped > s:
+                gate_breach.append({"date": r["date"], "src": r["src"],
+                                    "with_amount": s, "without_amount": stripped})
+    return out, {"eligible": gate_elig, "breaches": gate_breach}
+
+
+def summarize(scored):
+    by = collections.defaultdict(dict)
+    for x in scored:
+        by[x["src"]][x["date"]] = x["score"]
+    ray = by.get(RAY, {})
+    per = {}
+    for src, dd in by.items():
+        vals = list(dd.values())
+        paired = [dd[d] - ray[d] for d in dd if d in ray]
+        per[src] = {"n": len(vals), "mean": round(st.mean(vals), 2),
+                    "wrong_days": sum(v < WRONG_BELOW for v in vals),
+                    "gap_to_ray": (round(st.mean(paired), 2) if paired and src != RAY else None)}
+    for i, src in enumerate(sorted(per, key=lambda k: -per[k]["mean"])):
+        per[src]["rank"] = i + 1
+    return per
+
+
+def reproduce_live(rows):
+    """Live rescore of every stored source-day; returns the mismatches."""
+    bad = []
+    for r in rows:
+        s = score_prediction(r["pred"], r["act"])["score"]
+        if s != r["stored"]:
+            bad.append({"date": r["date"], "src": r["src"], "stored": r["stored"], "rescored": s})
+    return bad
+
+
+def run(rows, rolled, temps, data_dir=DATA_DIR, variants=VARIANTS):
+    res = {}
+    for name, arms in variants.items():
+        scored, gate = score_variant(rows, arms, rolled, temps, data_dir)
+        res[name] = {"arms": list(arms), "per_source": summarize(scored), "omission": gate,
+                     "scored": scored}
+    return res
+
+
+def safety(res, top_n=3):
+    """Pre-registered safety endpoints, evaluated for the S1 arm."""
+    live, s1 = res["live"]["per_source"], res["S1"]["per_source"]
+    top_live = sorted((k for k in live if k != RAY), key=lambda k: live[k]["rank"])[:top_n]
+    top_rank_changes = [k for k in top_live if live[k]["rank"] != s1.get(k, {}).get("rank")]
+    ray_mean = s1.get(RAY, {}).get("mean")
+    ahead_of_ray = [k for k in s1 if k != RAY and ray_mean is not None and s1[k]["mean"] <= ray_mean]
+    return {
+        "top_sources": top_live,
+        "top_rank_changes": top_rank_changes,
+        "ray_behind_every_free_source": not ahead_of_ray,
+        "free_sources_not_ahead_of_ray": ahead_of_ray,
+        "omission_breaches": {n: len(v["omission"]["breaches"]) for n, v in res.items()},
+    }
+
+
+# ── CLI ──────────────────────────────────────────────────────────────────────
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--hourly", type=Path, help="Open-Meteo archive JSON with hourly temperature_2m")
+    ap.add_argument("--fetch-hourly", action="store_true", help="download the hourly archive first")
+    ap.add_argument("--since")
+    ap.add_argument("--until")
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--data-dir", type=Path, default=DATA_DIR)
+    a = ap.parse_args(argv)
+
+    rows = load_rows(a.data_dir, a.since, a.until)
+    if not rows:
+        print("No scored source-days in range.")
+        return 1
+    dates = sorted({r["date"] for r in rows})
+    bad = reproduce_live(rows)
+    print(f"Live reproduction: {len(rows) - len(bad)}/{len(rows)} stored source-day scores reproduced exactly "
+          f"({dates[0]} to {dates[-1]})")
+    if bad:
+        for b in bad[:20]:
+            print(f"  MISMATCH {b}")
+        print("Stopping: the live side must reproduce stored scores before the shadow side is trusted.")
+        return 2
+
+    hourly_path = a.hourly
+    if a.fetch_hourly:
+        end = (_date.fromisoformat(dates[-1]) + timedelta(days=1)).isoformat()
+        hourly_path = fetch_hourly(dates[0], end, a.out / "cache" / f"hourly_{dates[0]}_{end}.json")
+    if hourly_path is None:
+        print("No --hourly file: arm (ii) cannot run. Pass --hourly PATH or --fetch-hourly.")
+        return 1
+    temps = load_hourly(hourly_path)
+    rolled = rolled_ray_dates(a.data_dir, dates)
+    ray_rows = [r for r in rows if r["src"] == RAY]
+    ray_rolled = [r for r in ray_rows if r["date"] in rolled]
+    recovered = [r for r in ray_rolled if ray_dayahead(a.data_dir, r["date"], r["raw"]) is not None]
+    night_cov = sum(1 for r in rows if r["src"] in NIGHT_LOW_SOURCES and overnight_min(temps, r["date"]) is not None)
+    night_all = sum(1 for r in rows if r["src"] in NIGHT_LOW_SOURCES)
+    print(f"Rolled Ray captures among scored Ray days: {len(ray_rolled)}/{len(ray_rows)} "
+          f"(recoverable from the prior day's capture: {len(recovered)})")
+    print(f"Overnight minimum available for {night_cov}/{night_all} Ray/NWS source-days "
+          f"(others keep the calendar low)")
+
+    res = run(rows, rolled, temps, a.data_dir)
+    live, s1 = res["live"]["per_source"], res["S1"]["per_source"]
+    print("\nsource          |    n | live mean | S1 mean | live gap | S1 gap | live rank | S1 rank")
+    for src in sorted(live, key=lambda k: live[k]["rank"]):
+        L, S = live[src], s1.get(src, {})
+        g = lambda v: f"{v:6.2f}" if v is not None else "   n/a"  # noqa: E731
+        print(f"{src:15s} | {L['n']:4d} | {L['mean']:9.2f} | {S.get('mean', float('nan')):7.2f} | "
+              f"{g(L['gap_to_ray'])}   | {g(S.get('gap_to_ray'))} | {L['rank']:9d} | {S.get('rank', 0):7d}")
+    print("\nPer-arm means (attribution):")
+    names = list(res)
+    print("source          | " + " | ".join(f"{n:>17s}" for n in names))
+    for src in sorted(live, key=lambda k: live[k]["rank"]):
+        print(f"{src:15s} | " + " | ".join(
+            f"{res[n]['per_source'].get(src, {}).get('mean', float('nan')):9.2f} r{res[n]['per_source'].get(src, {}).get('rank', 0):<2d}    "
+            for n in names))
+    rc = [s for s in live if live[s]["rank"] != s1.get(s, {}).get("rank")]
+    print(f"\nRank changes, live to S1: {', '.join(f'{s} {live[s]['rank']}->{s1[s]['rank']}' for s in rc) or 'none'}")
+    for n in names:
+        rp = res[n]["per_source"].get(RAY, {})
+        print(f"Ray days graded Wrong (<{WRONG_BELOW}), {n}: {rp.get('wrong_days')} of {rp.get('n')}")
+    for n in names:
+        g = res[n]["omission"]
+        print(f"Omission check, {n}: {len(g['breaches'])} of {g['eligible']} amount-days score higher "
+              f"with the amount deleted")
+    sf = safety(res)
+    print(f"\nSafety: top sources {sf['top_sources']} rank changes {sf['top_rank_changes'] or 'none'}; "
+          f"Ray behind every free source: {sf['ray_behind_every_free_source']}; "
+          f"omission breaches {sf['omission_breaches']}")
+
+    stamp = datetime.now().strftime("%Y-%m-%d")
+    a.out.mkdir(parents=True, exist_ok=True)
+    meta = {"generated": datetime.now().isoformat(timespec="seconds"), "date_range": [dates[0], dates[-1]],
+            "rows": len(rows), "live_reproduced": len(rows) - len(bad), "rolled_ray_dates": sorted(rolled),
+            "recovered_rolled_dates": sorted(r["date"] for r in recovered),
+            "overnight_window": [OVERNIGHT_START_H, OVERNIGHT_END_H], "hourly_file": str(hourly_path),
+            "safety": sf}
+    jpath = a.out / f"{stamp}-shadow.json"
+    json.dump({"meta": meta, "variants": {n: {k: v for k, v in r.items() if k != "scored"} for n, r in res.items()}},
+              open(jpath, "w"), indent=1)
+    cpath = a.out / f"{stamp}-shadow.csv"
+    live_by = {(x["date"], x["src"]): x["score"] for x in res["live"]["scored"]}
+    s1_by = {(x["date"], x["src"]): x["score"] for x in res["S1"]["scored"]}
+    with open(cpath, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["date", "source", "stored", "live", "S1", "delta", "ray_rolled"])
+        for r in rows:
+            k = (r["date"], r["src"])
+            s = s1_by.get(k)
+            w.writerow([r["date"], r["src"], r["stored"], live_by.get(k), s,
+                        (round(s - live_by[k], 1) if s is not None else None),
+                        r["src"] == RAY and r["date"] in rolled])
+    print(f"\nWrote {jpath}\nWrote {cpath}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -953,6 +953,10 @@ intro + packing list. Plan: `~/.claude/plans/…-gm-playful-flask.md`.
       all captured at 1 PM or later; the health check passed every one. Fix on `fix/ray-late-capture-shadow-1130`:
       the capture records `capture_status: rolled`, compare leaves the day unscored, the health check flags it.
       History is not rescored. Waiting on the owner's merge; the morning trigger below removes most of the cause.
+- [ ] **Shadow test of the 11/30 measurement fixes** — `scripts/shadow_scoring.py` runs live and S1 side by side
+      (prior-day capture for rolled Ray days, overnight-minimum low for Ray and NWS, D1). Full history: Ray 70.6 to
+      75.5, NWS 83.2 to 86.2, NWS and OpenWeatherMap swap 9 and 10, Ray still last, omission breaches 0. Needs the
+      owner's merge and a start date; decision criteria are pre-registered in `planning/plans/` (local only).
 - [ ] **Owner decision: an outside morning trigger.** A cron edit cannot make GitHub fire on time. A
       reliable 6 AM Eastern capture needs something outside Actions to call `workflow_dispatch` on
       `daily_capture.yml` (for example a launchd job on the Mac Mini running `gh workflow run`). That is a

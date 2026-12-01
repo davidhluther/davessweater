@@ -51,6 +51,18 @@ low only when no prior capture exists. Sources reading a
 provider daily-min (Open-Meteo, NWS, WeatherAPI, Visual Crossing, Tomorrow.io, Google) are unaffected. Applied
 forward in the daily run and backfilled across history via `scripts/backfill_bucket_low.py`.
 
+**Rolled Ray captures (11/30/2026, branch `fix/ray-late-capture-shadow-1130`):** a capture taken after Ray's page
+rolls to "Tonight" is recorded as `capture_status: rolled` by `capture_rays.py`; `compare.py:_best_rays_prediction`
+leaves that day unscored rather than grading tomorrow's strip high. Keyed on the explicit flag only, so history is
+unchanged. `check_capture_health.py` flags rolled captures (`ROLLED_FATAL` off by default).
+
+**Shadow test, not live (11/30/2026):** `score_prediction(..., trace_form_coherence=True)` is option D1 (no wrong-form
+cap and 6-pt form credit on trace days). It defaults off and no live caller passes it. `scripts/shadow_scoring.py`
+scores every stored day live and under shadow arm S1 (D1, the prior-day capture for rolled Ray days, and the 6 PM to
+9 AM overnight minimum as the low target for Ray's and NWS's "tonight" lows), checks that live reproduces every
+stored score and that no source gains by deleting its precip amount, and writes to `planning/shadow-scoring/`
+(gitignored; the site never reads it). Adoption follows the pre-registered criteria, not this doc.
+
 Grade thresholds (`_score_grade()`):
 - 90+ → Right (5 rays)
 - 75+ → Right (4 rays)
