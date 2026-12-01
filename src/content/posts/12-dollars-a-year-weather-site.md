@@ -5,16 +5,16 @@ category: articles
 date: 2026-07-02
 summary: "How Dave's Sweater runs on a $12/year domain and free APIs, and still shows free forecasts beating the paid one."
 metaTitle: "This Weather Site Runs on $12 a Year"
-metaDescription: "One person, free weather APIs, and a nightly GitHub Actions job beat a paid regional forecaster by about 18 points a day. Total cost: a $12 domain. Here's the stack."
+metaDescription: "One person, free weather APIs, and a nightly GitHub Actions job beat a paid regional forecaster by about 21 points a day. Total cost: a $12 domain. Here's the stack."
 ---
 # This Weather Site Costs $12 a Year to Run
 
-Dave's Sweater runs on one cost: a $12/year domain. Free APIs, a daily GitHub Actions job, and Vercel's free tier handle the rest, and free forecasts beat the paid service by about 18 points a day over 118 days.
+Dave's Sweater runs on one cost: a $12/year domain. Free APIs, a daily GitHub Actions job, and Vercel's free tier handle the rest, and free forecasts beat the paid service by about 21 points a day over 118 days.
 
 ## The takeaways
 
 - The only bill that clears is a $12/year domain. Everything else runs on free tiers or genuinely free, no-sign-up APIs
-- Over 118 days, the best free source (Open-Meteo, 92.0 avg) beat the paid regional forecaster (Ray's Weather, 71.0 avg) by about 18 points a day
+- Over 118 days, the best free source (Open-Meteo, 92.0 avg) beat the paid regional forecaster (Ray's Weather, 71.0 avg) by about 21 points a day
 - The stack is roughly eight free forecast APIs, one daily GitHub Actions job, a Python-stdlib pipeline, and Next.js on Vercel: no servers, no database, no employees
 - Every score is public as CSV and JSON, so you can check the bill and the receipts yourself
 - The honest caveats: This measures short-range accuracy, and "actuals" come from the Open-Meteo archive, both disclosed on the methodology page
@@ -43,7 +43,7 @@ Two of those zeros are different kinds of zero, and a technical reader will want
 
 ## How can free weather APIs beat a paid service?
 
-They already do, measured daily. Over the 118-day tracking window, Open-Meteo (free) averages 92.0 on a 100-point scale and Ray's Weather (paid) averages 71.0, a gap of about 18 points a day. Apple Weather, also free, sits at 88.3. The free forecasts most people ignore have been quietly outscoring the one the region pays attention to, and the scoreboard runs every day.
+They already do, measured daily. Over the 118-day tracking window, Open-Meteo (free) averages 92.0 on a 100-point scale and Ray's Weather (paid) averages 71.0, a gap of about 21 points a day. Apple Weather, also free, sits at 88.3. The free forecasts most people ignore have been quietly outscoring the one the region pays attention to, and the scoreboard runs every day.
 
 ### The 118-day scoreboard
 
@@ -57,7 +57,7 @@ Every forecaster gets the same test: Capture the forecast, then grade it against
 
 Seven other free sources have short samples so far (nine scored days each, so treat them as provisional), yet every one currently beats Ray's 71.0: Met.no 95.6, Google 94.0, Visual Crossing 93.7, Tomorrow.io 91.5, OpenWeatherMap 87.2, WeatherAPI 86.3, and NWS 84.1. Small samples, same direction.
 
-### Why the gap holds: about 18 points a day
+### Why the gap holds: about 21 points a day
 
 The gap isn't a one-week fluke. [June 2026 alone ran 23 scored days for Ray's](/report-card/2026-06): Open-Meteo 90.9, Apple 88.1, Ray's 76.9, a 14.0-point June gap. Ray's best June day landed at 87.1 on June 24; his worst hit 55.5 on June 17. Part of the spread is structural: Ray's Weather never publishes a numeric precip amount, so under the implied-zero rule he forfeits the precip-amount field on wet-forecast days and earns it on dry ones. If you want the fuller version, [the full 118-day review of Ray's Weather](/resources/articles/is-rays-weather-accurate) has the deeper breakdown.
 
@@ -115,7 +115,7 @@ For non-commercial use, yes: no API key, no sign-up, and no credit card. It's th
 
 ### Can free weather APIs beat a paid weather service?
 
-By our tracker, yes. Over 118 days, Open-Meteo (free) averaged 92.0 and Ray's Weather (paid) averaged 71.0, about 18 points a day. Apple Weather, also free, averaged 88.3. Seven other free sources lead Ray's too, though on smaller, provisional samples.
+By our tracker, yes. Over 118 days, Open-Meteo (free) averaged 92.0 and Ray's Weather (paid) averaged 71.0, about 21 points a day. Apple Weather, also free, averaged 88.3. Seven other free sources lead Ray's too, though on smaller, provisional samples.
 
 ### What does the GitHub Actions job actually do each day?
 
