@@ -51,7 +51,7 @@ function srcMeta(key: string): { label: string; iconSrc?: string; iconChar?: str
 function predFields(e: SourceEntry): { hiLo: string; wind: string; rain: string } {
   const p = e.prediction;
   const hi = p.today_high_f ?? p.high_f, lo = p.tonight_low_f ?? p.low_f;
-  const wind = p.wind_mph, rain = p.precip_in ?? p.rainfall_in;
+  const wind = p.wind_mph, rain = p.precip_in ?? p.rain_in ?? p.rainfall_in;
   return {
     hiLo: `${hi ?? "—"}° / ${lo ?? "—"}°`,
     wind: wind != null ? `${Math.round(wind * 10) / 10} mph` : "—",

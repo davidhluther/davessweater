@@ -43,6 +43,14 @@ describe("predFields", () => {
     expect(f.wind).toBe("—");
     expect(f.rain).toBe("—");
   });
+  it("shows rain_in for adapters that report rain without a precip_in total", () => {
+    const f = predFields(entry(90, { precip_in: undefined, rain_in: 0.42 }));
+    expect(f.rain).toBe('0.42"');
+  });
+  it("keeps precip_in ahead of rain_in when both exist", () => {
+    const f = predFields(entry(90, { precip_in: 0.559, rain_in: 0.5 }));
+    expect(f.rain).toBe('0.559"');
+  });
 });
 
 describe("barColor", () => {

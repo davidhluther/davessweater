@@ -12,7 +12,7 @@ export interface SweaterWeather {
 }
 
 export interface Prediction {
-  high_f?: number; low_f?: number; precip_in?: number; snow_in?: number;
+  high_f?: number; low_f?: number; precip_in?: number; rain_in?: number; snow_in?: number;
   precip_prob?: number; weather_code?: number; conditions?: string;
   category?: string; wind_mph?: number;
   today_high_f?: number; tonight_low_f?: number; daytime_desc?: string; rainfall_in?: number;
