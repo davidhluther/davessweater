@@ -193,6 +193,8 @@ def test_load_rows_fails_on_an_unreadable_comparison(tmp_path):
     (lambda c: c["sources"]["openmeteo"].pop("score"), "openmeteo"),
     (lambda c: c["sources"]["openmeteo"].pop("prediction"), "openmeteo"),
     (lambda c: c["sources"]["openmeteo"]["score"].pop("score"), "openmeteo"),
+    (lambda c: c.__setitem__("actuals", "oops"), "actuals"),
+    (lambda c: c["sources"]["openmeteo"].__setitem__("prediction", [1]), "openmeteo"),
 ])
 def test_load_rows_names_the_file_and_row_for_malformed_data(tmp_path, mutate, needle):
     data_dir, _, comp = _make_data(tmp_path)
@@ -265,3 +267,71 @@ def test_main_fails_and_writes_nothing_on_an_omission_breach(tmp_path, monkeypat
     assert not out.exists()
 
 
+
+
+
+# ── Codex must-fix on the 11/30 fix round ────────────────────────────────────
+@pytest.mark.parametrize("entry, needle", [
+    # A note does not excuse a row that lost its prediction and score but kept other fields.
+    ({"note": "extraction pending", "source_url": "https://example.test"}, "note-only"),
+    ({"note": "extraction pending", "prediction": None}, "note-only"),
+    # A flagged rolled day is unscored by design; one that carries a prediction is damaged.
+    ({"capture_status": "rolled", "note": "rolled", "prediction": {"today_high_f": 60.0}}, "rolled"),
+])
+def test_unscored_exceptions_are_limited_to_their_known_shapes(tmp_path, entry, needle):
+    data_dir, _, comp = _make_data(tmp_path)
+    comp["sources"]["raysweather"] = entry
+    _write(data_dir / "comparisons" / "2026-11-28.json", comp)
+    with pytest.raises(ss.StoredDataError) as e:
+        ss.load_rows(data_dir)
+    assert "raysweather" in str(e.value) and needle in str(e.value)
+
+
+def _fake_fetch(temps):
+    def fetch(start, end, dest):
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        keys = sorted(temps)
+        dest.write_text(json.dumps({"hourly": {"time": keys, "temperature_2m": [temps[k] for k in keys]}}))
+        return dest
+    return fetch
+
+
+def test_fetch_hourly_leaves_nothing_under_out_on_an_omission_breach(tmp_path, monkeypatch):
+    data_dir, temps, _ = _make_data(tmp_path / "data")
+    real = ss.score_variant
+
+    def with_breach(rows, arms, *a, **k):
+        out, gate = real(rows, arms, *a, **k)
+        if arms == ("d1",):
+            gate["breaches"].append({"date": "2026-11-28", "src": "openmeteo",
+                                     "with_amount": 80.0, "without_amount": 81.0})
+        return out, gate
+
+    monkeypatch.setattr(ss, "score_variant", with_breach)
+    monkeypatch.setattr(ss, "fetch_hourly", _fake_fetch(temps))
+    out = tmp_path / "o"
+    assert ss.main(["--data-dir", str(data_dir), "--fetch-hourly", "--out", str(out)]) == 3
+    assert not out.exists()
+
+
+def test_fetch_hourly_cache_lands_under_out_after_the_checks_pass(tmp_path, monkeypatch):
+    data_dir, temps, _ = _make_data(tmp_path / "data")
+    monkeypatch.setattr(ss, "fetch_hourly", _fake_fetch(temps))
+    out = tmp_path / "o"
+    assert ss.main(["--data-dir", str(data_dir), "--fetch-hourly", "--out", str(out)]) == 0
+    cached = list((out / "cache").glob("hourly_*.json"))
+    assert len(cached) == 1
+    meta = json.load(open(next(out.glob("*-shadow.json"))))["meta"]
+    assert meta["hourly_file"] == str(cached[0])
+
+
+def test_main_exits_2_when_a_stored_value_has_the_wrong_type(tmp_path):
+    # A field of the wrong type inside a prediction gets past the loader's
+    # shape checks; the run must still stop with exit 2, not a traceback.
+    data_dir, temps, comp = _make_data(tmp_path / "data")
+    comp["sources"]["openmeteo"]["prediction"]["high_f"] = {"x": 1}
+    _write(data_dir / "comparisons" / "2026-11-28.json", comp)
+    out = tmp_path / "o"
+    assert ss.main(["--data-dir", str(data_dir), "--hourly", str(_hourly_file(tmp_path, temps)),
+                    "--out", str(out)]) == 2
+    assert not out.exists()

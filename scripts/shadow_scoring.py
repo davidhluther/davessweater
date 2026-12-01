@@ -35,15 +35,17 @@ Usage:
 --hourly takes an Open-Meteo archive response with hourly.time and
 hourly.temperature_2m in America/New_York (the provider and grid of the stored
 actuals). --fetch-hourly downloads that series for the scored date range and
-caches it in the output folder.
+caches it in the output folder once the run's checks have passed.
 """
 import argparse
 import collections
 import copy
 import csv
 import json
+import shutil
 import statistics as st
 import sys
+import tempfile
 import urllib.request
 from datetime import date as _date, datetime, timedelta
 from pathlib import Path
@@ -80,6 +82,12 @@ VARIANTS = {
 
 
 # ── inputs ───────────────────────────────────────────────────────────────────
+# The only fields a stored source entry may hold when it has neither a
+# prediction nor a score (Ray's 2026-03-04 "extraction pending" placeholder).
+NOTE_ONLY_KEYS = {"note", "screenshot"}
+_BAD_VALUE = (TypeError, ValueError, AttributeError, KeyError)
+
+
 class StoredDataError(Exception):
     """A stored comparison is malformed. The live-reproduction gate stops on
     it rather than skipping the row, so a pass means every stored source-day
@@ -115,7 +123,12 @@ def load_rows(data_dir=DATA_DIR, since=None, until=None, unscored=None):
         sources = comp.get("sources")
         if not isinstance(sources, dict):
             raise StoredDataError(f"{p.name} ({d}): no sources object")
-        norm = compare._normalize_actual(act)
+        if not isinstance(act, dict):
+            raise StoredDataError(f"{p.name} ({d}): actuals is {type(act).__name__}, not an object")
+        try:
+            norm = compare._normalize_actual(act)
+        except _BAD_VALUE as e:
+            raise StoredDataError(f"{p.name} ({d}): actuals cannot be normalized ({type(e).__name__}: {e})")
         for src, sd in sources.items():
             where = f"{p.name} ({d}), source {src}"
             if not isinstance(sd, dict):
@@ -123,6 +136,8 @@ def load_rows(data_dir=DATA_DIR, since=None, until=None, unscored=None):
             if src == RAY and sd.get("capture_status") == "rolled" and "score" not in sd:
                 # Flagged rolled capture (capture_rays.py, 11/30/2026 on): live
                 # left the day unscored. Only arm (i) can score it.
+                if sd.get("prediction") is not None:
+                    raise StoredDataError(f"{where}: rolled capture carries a prediction but no score")
                 cap = _rays_capture(data_dir, d) or {}
                 rows.append({"date": d, "src": src, "raw": cap.get("forecast") or {},
                              "pred": None, "act": norm, "stored": None})
@@ -130,6 +145,9 @@ def load_rows(data_dir=DATA_DIR, since=None, until=None, unscored=None):
             has_pred = sd.get("prediction") is not None
             has_score = "score" in sd
             if not has_pred and not has_score and sd.get("note"):
+                extra = sorted(set(sd) - NOTE_ONLY_KEYS)
+                if extra:
+                    raise StoredDataError(f"{where}: note-only entry carries other fields ({', '.join(extra)})")
                 if unscored is not None:
                     unscored.append({"date": d, "src": src, "note": sd["note"]})
                 continue
@@ -141,8 +159,13 @@ def load_rows(data_dir=DATA_DIR, since=None, until=None, unscored=None):
             if not isinstance(score.get("score"), (int, float)):
                 raise StoredDataError(f"{where}: score object has no numeric score")
             pred = sd["prediction"]
-            rows.append({"date": d, "src": src, "raw": pred,
-                         "pred": compare._to_contract(pred), "act": norm,
+            if not isinstance(pred, dict):
+                raise StoredDataError(f"{where}: prediction is {type(pred).__name__}, not an object")
+            try:
+                contract = compare._to_contract(pred)
+            except _BAD_VALUE as e:
+                raise StoredDataError(f"{where}: prediction cannot be read ({type(e).__name__}: {e})")
+            rows.append({"date": d, "src": src, "raw": pred, "pred": contract, "act": norm,
                          "stored": score["score"]})
     return rows
 
@@ -291,7 +314,11 @@ def reproduce_live(rows):
     for r in rows:
         if r["pred"] is None:
             continue  # live left it unscored; nothing stored to reproduce
-        s = score_prediction(r["pred"], r["act"])["score"]
+        try:
+            s = score_prediction(r["pred"], r["act"])["score"]
+        except _BAD_VALUE as e:
+            raise StoredDataError(f"{r['date']}, source {r['src']}: stored values cannot be scored "
+                                  f"({type(e).__name__}: {e})")
         if s != r["stored"]:
             bad.append({"date": r["date"], "src": r["src"], "stored": r["stored"], "rescored": s})
     return bad
@@ -348,7 +375,11 @@ def main(argv=None):
         print("No scored source-days in range.")
         return 1
     dates = sorted({r["date"] for r in rows})
-    bad = reproduce_live(rows)
+    try:
+        bad = reproduce_live(rows)
+    except StoredDataError as e:
+        print(f"Stopping: malformed stored data, so the live side cannot be checked in full: {e}")
+        return 2
     n_stored = sum(r["pred"] is not None for r in rows)
     print(f"Live reproduction: {n_stored - len(bad)}/{n_stored} stored source-day scores reproduced exactly "
           f"({dates[0]} to {dates[-1]})")
@@ -358,10 +389,13 @@ def main(argv=None):
         print("Stopping: the live side must reproduce stored scores before the shadow side is trusted.")
         return 2
 
-    hourly_path = a.hourly
+    # A fetched archive waits in a temporary folder and moves under --out only
+    # after the omission check passes, so a failed run leaves --out untouched.
+    hourly_path, fetched_tmp = a.hourly, None
     if a.fetch_hourly:
         end = (_date.fromisoformat(dates[-1]) + timedelta(days=1)).isoformat()
-        hourly_path = fetch_hourly(dates[0], end, a.out / "cache" / f"hourly_{dates[0]}_{end}.json")
+        fetched_tmp = Path(tempfile.mkdtemp(prefix="shadow-hourly-"))
+        hourly_path = fetch_hourly(dates[0], end, fetched_tmp / f"hourly_{dates[0]}_{end}.json")
     if hourly_path is None:
         print("No --hourly file: arm (ii) cannot run. Pass --hourly PATH or --fetch-hourly.")
         return 1
@@ -412,10 +446,18 @@ def main(argv=None):
         # Safety endpoint: a variant that pays a source for leaving a
         # forecast field blank fails the run, and no outputs are written.
         print(f"\nStopping: omission breaches in {', '.join(breached)}; no outputs written.")
+        if fetched_tmp:
+            shutil.rmtree(fetched_tmp, ignore_errors=True)
         return 3
 
     stamp = datetime.now().strftime("%Y-%m-%d")
     a.out.mkdir(parents=True, exist_ok=True)
+    if fetched_tmp:
+        kept = a.out / "cache" / hourly_path.name
+        kept.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(hourly_path), str(kept))
+        shutil.rmtree(fetched_tmp, ignore_errors=True)
+        hourly_path = kept
     meta = {"generated": datetime.now().isoformat(timespec="seconds"), "date_range": [dates[0], dates[-1]],
             "rows": len(rows), "live_reproduced": n_stored - len(bad), "note_only_unscored": unscored,
             "rolled_unscored_live": sorted(r["date"] for r in rows if r["pred"] is None), "rolled_ray_dates": sorted(rolled),
