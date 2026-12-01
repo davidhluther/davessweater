@@ -202,16 +202,16 @@ def test_point_wind_unchanged():
 
 def test_interval_wind_width_penalty():
     # wide range pays a vagueness tax even when the midpoint is accurate
-    r = score_prediction(W(wind_lo=5, wind_hi=15), ACTW)  # mid 10, width 10 -> eff |10-8|+5=7 -> 20-(7-3)*2
-    assert r["breakdown"]["wind"]["points"] == 12.0
+    r = score_prediction(W(wind_lo=5, wind_hi=15), ACTW)  # mid 10, width 10 -> eff |10-8|+2.5=4.5 -> 20-(4.5-3)*2  (tax 0.25x, lowered from 0.5x on 12/01/2026)
+    assert r["breakdown"]["wind"]["points"] == 17.0
 
 def test_tight_interval_keeps_credit():
-    r = score_prediction(W(wind_lo=5, wind_hi=10), ACTW)  # mid 7.5, width 5 -> eff |7.5-8|+2.5=3.0 -> 20
+    r = score_prediction(W(wind_lo=5, wind_hi=10), ACTW)  # mid 7.5, width 5 -> eff |7.5-8|+1.25=1.75 -> 20
     assert r["breakdown"]["wind"]["points"] == 20.0
 
 def test_qualitative_wind_as_nws_interval():
-    # "light" maps to (1,7); mid 4, width 6 -> eff |4-8|+3=7 -> 12
-    assert score_prediction(W(wind_lo=1, wind_hi=7), ACTW)["breakdown"]["wind"]["points"] == 12.0
+    # "light" maps to (1,7); mid 4, width 6 -> eff |4-8|+1.5=5.5 -> 20-(5.5-3)*2 = 15 (0.25x tax since 12/01/2026)
+    assert score_prediction(W(wind_lo=1, wind_hi=7), ACTW)["breakdown"]["wind"]["points"] == 15.0
 
 def test_wind_forfeit_when_absent():
     p = W(); p["fields_provided"] = ["high","low"]  # no wind provided

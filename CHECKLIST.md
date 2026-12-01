@@ -4,6 +4,16 @@ This file is the durable single source of truth for outstanding work. Read it at
 start of each session and keep it current — check items off, add new ones, and update it
 in the same change that completes a task. Do not rely on chat memory; this file wins.
 
+## Wind range-width tax 0.5x to 0.25x (12/01) — branch `fix/wind-range-tax-025-1201`, local only, awaiting owner merge
+
+- [x] `WIND_WIDTH_K` 0.5 to 0.25 in `scripts/scoring.py` (owner decision 12/01); `docs/agent/scoring.md`, the
+      methodology page (one dated line) and `tests/test_scoring.py` updated.
+- [x] History rescored with `rescore_history.py` (231 Ray days and 24 Apple days moved; every other source and
+      every town board unchanged); Ray stays unscored on the 24 rolled days. `scores.json`, `scores_export.csv`
+      and the lead-time files rebuilt.
+- [x] Report cards June to October and the two 07/02 articles that quote live windows corrected to the rescored data.
+- [ ] **OWNER:** merge to `main` (production deploy). Not pushed.
+
 ## Live-site audit fixes (11/30) — branch `fix/site-audit-1130`, local only, awaiting owner merge
 
 One commit per finding so each can be taken or dropped. Verified with vitest on touched files, tsc, eslint and
@@ -556,7 +566,7 @@ source-registry/adapter pattern, and reworked scoring into the coupled, snow-awa
 
 ## Done: Fair Ray scoring — capture fix + interval wind scoring (PR #67 — merged)
 Fixed 3 capture/scoring bugs unfairly mis-scoring Ray + a latent append-only `entries[]` drift. Wind is now
-scored as an **interval** with a 0.5× width vagueness tax (point forecasts unchanged → Open-Meteo provably
+scored as an **interval** with a width vagueness tax (0.5× at the time; 0.25× since 12/01/2026) (point forecasts unchanged → Open-Meteo provably
 untouched); qualitative wind mapped via the NWS scale; precip amount honestly forfeited. Whole Ray era
 backfilled from saved `raw_text` (originals preserved) + re-scored; guarded by `tests/test_scores_consistency.py`.
 Plan: `planning/plans/2026-06-24-rays-capture-interval-scoring.md`.

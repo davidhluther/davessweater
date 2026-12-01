@@ -32,10 +32,11 @@ const jsonLd = [
     // Real dates from the changelog: page shipped with R4 (2026-06-26); last
     // substantive change was crediting Ray's per-town sky icon as his
     // precipitation call on the town boards (2026-07-27); the recalibration
-    // (2026-07-26) added the 1°F temp window + merged 20-pt precip field. Bump
+    // (2026-07-26) added the 1°F temp window + merged 20-pt precip field; the wind
+    // range-width charge dropped from 0.5x to 0.25x on 2026-12-01. Bump
     // dateModified when the scoring model or a documented grading rule changes.
     "datePublished": "2026-06-26",
-    "dateModified": "2026-07-27",
+    "dateModified": "2026-12-01",
     "isAccessibleForFree": true,
     "author": { "@type": "Organization", "name": "Dave's Sweater" },
     "publisher": { "@type": "Organization", "name": "Dave's Sweater", "url": "https://davessweater.com" },
@@ -113,9 +114,10 @@ export default async function Page() {
                 <td className="py-2 pr-3 tabular-nums">20</td>
                 <td className="py-2">
                   Within 3 mph of actual, then &minus;2 pts per mph beyond. A forecast given as a{" "}
-                  <em>range</em>{" "}is scored at its midpoint, then taxed by half the range width for vagueness. A
+                  <em>range</em>{" "}is scored at its midpoint, then taxed by a quarter of the range width for vagueness. A
                   5&ndash;15 mph range scores lower than a precise 10 mph for the same midpoint. A single number
-                  has zero width and pays no tax.
+                  has zero width and pays no tax. On 12/01/2026 the wind range-width charge was lowered from half
+                  to a quarter of the range width, and history was rescored with it.
                 </td>
               </tr>
               <tr>

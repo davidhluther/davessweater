@@ -8,7 +8,7 @@ No I/O. Inputs are normalized prediction/actual dicts (see plan contract)."""
 # register over -4. 1°F is the "essentially perfect" threshold.
 TEMP_TOL, TEMP_SLOPE = 1.0, 3.0
 WIND_TOL, WIND_SLOPE = 3.0, 2.0
-WIND_WIDTH_K = 0.5  # vagueness tax: half the forecast-range width is added to the error
+WIND_WIDTH_K = 0.25  # vagueness tax: a quarter of the forecast-range width is added to the error (lowered from 0.5, owner decision 12/01/2026)
 RAIN_TOL, RAIN_SLOPE = 0.1, 20.0
 SNOW_MIN_TOL, SNOW_PCT, SNOW_SLOPE = 1.0, 0.20, 2.0
 TYPE_TRACE_CREDIT = 6.0  # none-vs-precip disagreement inside the amount tolerances

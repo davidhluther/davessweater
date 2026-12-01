@@ -6,7 +6,7 @@
 |---------------|-----------|------------------|------------------------|
 | High temp     | 30        | within 1°F = full | -3 pts per °F beyond  |
 | Low temp      | 30        | within 1°F = full | -3 pts per °F beyond  |
-| Wind speed    | 20        | within 3 mph = full | -2 pts per mph beyond (interval midpoint + a 0.5× range-width vagueness tax) |
+| Wind speed    | 20        | within 3 mph = full | -2 pts per mph beyond (interval midpoint + a 0.25× range-width vagueness tax; lowered from 0.5× on 12/01/2026 by owner decision, history rescored) |
 | Precip        | 20        | **dry day:** predicted amount vs 0" scored over the full 20 (type & amount encode the same fact — no double count). **wet day:** 10 identification (exact form = 10; right category / wrong form = 4; trace-band none-vs-precip = 6) + 10 amount, snow-aware (rain ±0.1", snow ±max(1", 20%)) | amount rain -20/in, snow -2/in; amount **capped at 5** when a real form is misnamed; amount **forfeited** (0) when precip is named but the total is omitted |
 
 **Scoring recalibration (2026-07-26):** the temperature full-credit window tightened from **2°F to 1°F**
