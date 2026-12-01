@@ -8,6 +8,9 @@ import { GMHG_DAYS } from "@/lib/gmhg/schedule";
 /** MacRae Meadows itself — the forecast + field anchor (NOT Boone's pipeline
  *  coords). Elevation is real (4301 ft); Open-Meteo's grid cell smooths terrain,
  *  so we frame temps as directional. Mirrors data/gmhg_events.json meta. */
+// Last day of the 2026 Games. Promos for the planner retire after it.
+export const GMHG_LAST_DAY = "2026-07-12";
+
 export const MACRAE = { lat: 36.086254, lon: -81.849066, elevationM: 1311 } as const;
 
 // ── Origins → lots: static drive-time estimates (minutes) ────────────────────

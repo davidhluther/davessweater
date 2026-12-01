@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { NY_TZ, localDateString } from "@/lib/solar";
+import { GMHG_LAST_DAY } from "@/lib/gmhg/constants";
 
 // Homepage promo strip for the Highland Games planner. Renders through the event
 // and retires itself the day after (the site rebuilds on every daily data
@@ -8,11 +9,10 @@ import { NY_TZ, localDateString } from "@/lib/solar";
 // edges, so it fades into the teal-900 band behind the masked left edge.
 const SLUG = "/reports/grandfather-mountain-highland-games-planner-2026";
 const FIRST_DAY = "2026-07-09";
-const LAST_DAY = "2026-07-12";
 
 export default function GmhgBanner() {
   const today = localDateString(NY_TZ);
-  if (today > LAST_DAY) return null; // retire after the games
+  if (today > GMHG_LAST_DAY) return null; // retire after the games
   const live = today >= FIRST_DAY;
   return (
     <Link

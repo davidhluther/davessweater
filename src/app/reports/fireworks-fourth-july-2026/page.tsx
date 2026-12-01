@@ -299,7 +299,10 @@ export default async function Page() {
         </div>
         <div className="mx-auto w-full max-w-4xl px-4 py-10 sm:py-12">
           <p className="ds-kicker text-orange-300">
-            The High Country fireworks page | Updated every morning
+            {/* The forecast is hidden in archive mode, so the promise goes with it. */}
+            {mode === "archive"
+              ? "The High Country fireworks page"
+              : "The High Country fireworks page | Updated every morning"}
           </p>
           <h1 className="mt-1 ds-h1">
             {`${SEASON.year} Fourth of July fireworks in Boone & the High Country`}

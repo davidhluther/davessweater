@@ -6,6 +6,9 @@ import SectionBand from "@/components/SectionBand";
 import SightlineTeaser from "@/components/SightlineTeaser";
 import GmhgPlannerTeaser from "@/components/gmhg/GmhgPlannerTeaser";
 import JsonLd from "@/components/JsonLd";
+import { NY_TZ, localDateString } from "@/lib/solar";
+import { pageMode } from "@/lib/fireworks";
+import { GMHG_LAST_DAY } from "@/lib/gmhg/constants";
 
 const DEF = CATEGORIES.find((c) => c.key === "reports")!;
 
@@ -20,6 +23,11 @@ export const metadata = {
 };
 
 export default function Page() {
+  // Event teasers retire with their events. The site rebuilds on every daily
+  // data commit, so these date checks stay current without a deploy.
+  const today = localDateString(NY_TZ);
+  const gmhgLive = today <= GMHG_LAST_DAY;
+  const fireworksLive = pageMode(today) !== "archive";
   const jsonLd = [
     breadcrumbs([
       { name: "Home", path: "/" },
@@ -67,7 +75,7 @@ export default function Page() {
                   {r.summary && <p className="mt-1 ds-body text-muted">{r.summary}</p>}
                 </div>
               </div>
-              {r.href === "/reports/grandfather-mountain-highland-games-planner-2026" && (
+              {r.href === "/reports/grandfather-mountain-highland-games-planner-2026" && gmhgLive && (
                 <div className="mt-4 rounded-xl border border-border bg-surface p-4">
                   <p className="ds-kicker text-orange-600">Jump straight into the planner</p>
                   <p className="mt-1 mb-3 ds-body text-muted">Pick a day, or start with the marquee events.</p>
@@ -106,18 +114,20 @@ export default function Page() {
       {/* Live teaser from the fireworks report: same input module as the
           on-page checker; Check hands off to /fireworks, which auto-runs it.
           Retire (or generalize) when the season's report rotates out. */}
-      <div className="mt-6 rounded-2xl border border-border bg-surface p-5">
-        <p className="ds-kicker text-orange-600">
-          Try the fireworks report
-        </p>
-        <h2 className="mt-1 ds-h3 text-foreground">Where should you watch from?</h2>
-        <p className="mt-1 mb-3 max-w-2xl ds-body text-muted">
-          Type an address (or share your location) and the report computes the terrain between you
-          and every show, showing which fireworks you can actually see from there, paired with that
-          night&apos;s sky forecast.
-        </p>
-        <SightlineTeaser />
-      </div>
+      {fireworksLive && (
+        <div className="mt-6 rounded-2xl border border-border bg-surface p-5">
+          <p className="ds-kicker text-orange-600">
+            Try the fireworks report
+          </p>
+          <h2 className="mt-1 ds-h3 text-foreground">Where should you watch from?</h2>
+          <p className="mt-1 mb-3 max-w-2xl ds-body text-muted">
+            Type an address (or share your location) and the report computes the terrain between you
+            and every show, showing which fireworks you can actually see from there, paired with that
+            night&apos;s sky forecast.
+          </p>
+          <SightlineTeaser />
+        </div>
+      )}
     </SectionBand>
   );
 }
