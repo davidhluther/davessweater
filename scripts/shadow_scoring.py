@@ -96,6 +96,13 @@ def load_rows(data_dir=DATA_DIR, since=None, until=None):
         for src, sd in (comp.get("sources") or {}).items():
             if not isinstance(sd, dict):
                 continue
+            if src == RAY and sd.get("capture_status") == "rolled" and "score" not in sd:
+                # Flagged rolled capture (capture_rays.py, 11/30/2026 on): live
+                # left the day unscored. Only arm (i) can score it.
+                cap = _rays_capture(data_dir, d) or {}
+                rows.append({"date": d, "src": src, "raw": cap.get("forecast") or {},
+                             "pred": None, "act": norm, "stored": None})
+                continue
             pred = sd.get("prediction")
             if pred is None or not isinstance(sd.get("score"), dict):
                 continue
@@ -193,7 +200,9 @@ def prepare(row, arms, rolled, temps, data_dir):
     """(pred, act) for a row under the given arms, or None when the arm leaves
     the day unscored (a rolled Ray day with no prior-day row)."""
     pred, act = row["pred"], row["act"]
-    if "rolled_dayahead" in arms and row["src"] == RAY and row["date"] in rolled:
+    if pred is None and "rolled_dayahead" not in arms:
+        return None  # unscored live (flagged rolled capture); only arm (i) scores it
+    if "rolled_dayahead" in arms and row["src"] == RAY and (row["date"] in rolled or pred is None):
         pred = ray_dayahead(data_dir, row["date"], row["raw"])
         if pred is None:
             return None
@@ -245,6 +254,8 @@ def reproduce_live(rows):
     """Live rescore of every stored source-day; returns the mismatches."""
     bad = []
     for r in rows:
+        if r["pred"] is None:
+            continue  # live left it unscored; nothing stored to reproduce
         s = score_prediction(r["pred"], r["act"])["score"]
         if s != r["stored"]:
             bad.append({"date": r["date"], "src": r["src"], "stored": r["stored"], "rescored": s})
@@ -293,7 +304,8 @@ def main(argv=None):
         return 1
     dates = sorted({r["date"] for r in rows})
     bad = reproduce_live(rows)
-    print(f"Live reproduction: {len(rows) - len(bad)}/{len(rows)} stored source-day scores reproduced exactly "
+    n_stored = sum(r["pred"] is not None for r in rows)
+    print(f"Live reproduction: {n_stored - len(bad)}/{n_stored} stored source-day scores reproduced exactly "
           f"({dates[0]} to {dates[-1]})")
     if bad:
         for b in bad[:20]:
@@ -311,11 +323,11 @@ def main(argv=None):
     temps = load_hourly(hourly_path)
     rolled = rolled_ray_dates(a.data_dir, dates)
     ray_rows = [r for r in rows if r["src"] == RAY]
-    ray_rolled = [r for r in ray_rows if r["date"] in rolled]
+    ray_rolled = [r for r in ray_rows if r["date"] in rolled or r["pred"] is None]
     recovered = [r for r in ray_rolled if ray_dayahead(a.data_dir, r["date"], r["raw"]) is not None]
     night_cov = sum(1 for r in rows if r["src"] in NIGHT_LOW_SOURCES and overnight_min(temps, r["date"]) is not None)
     night_all = sum(1 for r in rows if r["src"] in NIGHT_LOW_SOURCES)
-    print(f"Rolled Ray captures among scored Ray days: {len(ray_rolled)}/{len(ray_rows)} "
+    print(f"Rolled Ray captures among Ray days (scored live or flagged): {len(ray_rolled)}/{len(ray_rows)} "
           f"(recoverable from the prior day's capture: {len(recovered)})")
     print(f"Overnight minimum available for {night_cov}/{night_all} Ray/NWS source-days "
           f"(others keep the calendar low)")
@@ -352,7 +364,8 @@ def main(argv=None):
     stamp = datetime.now().strftime("%Y-%m-%d")
     a.out.mkdir(parents=True, exist_ok=True)
     meta = {"generated": datetime.now().isoformat(timespec="seconds"), "date_range": [dates[0], dates[-1]],
-            "rows": len(rows), "live_reproduced": len(rows) - len(bad), "rolled_ray_dates": sorted(rolled),
+            "rows": len(rows), "live_reproduced": n_stored - len(bad),
+            "rolled_unscored_live": sorted(r["date"] for r in rows if r["pred"] is None), "rolled_ray_dates": sorted(rolled),
             "recovered_rolled_dates": sorted(r["date"] for r in recovered),
             "overnight_window": [OVERNIGHT_START_H, OVERNIGHT_END_H], "hourly_file": str(hourly_path),
             "safety": sf}
@@ -369,8 +382,8 @@ def main(argv=None):
             k = (r["date"], r["src"])
             s = s1_by.get(k)
             w.writerow([r["date"], r["src"], r["stored"], live_by.get(k), s,
-                        (round(s - live_by[k], 1) if s is not None else None),
-                        r["src"] == RAY and r["date"] in rolled])
+                        (round(s - live_by[k], 1) if s is not None and k in live_by else None),
+                        r["src"] == RAY and (r["date"] in rolled or r["pred"] is None)])
     print(f"\nWrote {jpath}\nWrote {cpath}")
     return 0
 

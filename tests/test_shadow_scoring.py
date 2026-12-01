@@ -146,3 +146,22 @@ def test_main_stops_when_live_does_not_reproduce(tmp_path):
     hourly = tmp_path / "hourly.json"
     hourly.write_text(json.dumps({"hourly": {"time": [], "temperature_2m": []}}))
     assert ss.main(["--data-dir", str(data_dir), "--hourly", str(hourly), "--out", str(tmp_path / "o")]) == 2
+
+
+def test_flagged_rolled_day_unscored_live_is_scored_by_arm_i(tmp_path):
+    # From the capture fix on, compare leaves a flagged rolled day unscored.
+    # The shadow must still see it: live skips it, arm (i) scores it day-ahead.
+    data_dir, temps, comp = _make_data(tmp_path)
+    comp["sources"]["raysweather"] = {"note": "rolled", "capture_status": "rolled"}
+    _write(data_dir / "comparisons" / "2026-11-28.json", comp)
+    rows = ss.load_rows(data_dir)
+    assert ss.reproduce_live(rows) == []
+    res = ss.run(rows, set(), temps, data_dir)
+    assert "raysweather" not in {x["src"] for x in res["live"]["scored"]}
+    assert "raysweather" not in {x["src"] for x in res["ii_overnight_low"]["scored"]}
+    assert "raysweather" in {x["src"] for x in res["i_rolled_dayahead"]["scored"]}
+    assert "raysweather" in {x["src"] for x in res["S1"]["scored"]}
+    hourly = tmp_path / "hourly.json"
+    keys = sorted(temps)
+    hourly.write_text(json.dumps({"hourly": {"time": keys, "temperature_2m": [temps[k] for k in keys]}}))
+    assert ss.main(["--data-dir", str(data_dir), "--hourly", str(hourly), "--out", str(tmp_path / "o")]) == 0
