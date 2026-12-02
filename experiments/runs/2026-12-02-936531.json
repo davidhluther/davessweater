@@ -1,0 +1,147 @@
+{
+  "run_id": "2026-12-02-936531",
+  "started": "2026-12-02T08:00:53-05:00",
+  "dry_run": false,
+  "steps": [
+    {
+      "name": "preflight",
+      "status": "ok",
+      "note": "main, rebase ok, no tracked changes",
+      "at": "2026-12-02T08:00:56-05:00"
+    },
+    {
+      "name": "read-decisions",
+      "status": "ok",
+      "note": "d-20261028-9cb2 still open (task 6hw55hc8pR6X2Hq8 unchecked, no comments); no approvals pending",
+      "at": "2026-12-02T08:01:11-05:00"
+    },
+    {
+      "name": "measure",
+      "status": "skip",
+      "note": "foscoe already concluded 10/23 (reverted, 40041a4b); active_experiment key is human-only and not yet cleared",
+      "at": "2026-12-02T08:01:15-05:00"
+    },
+    {
+      "name": "propose",
+      "status": "skip",
+      "note": "blocked: active_experiment not cleared (decision d-20261028-9cb2 open since 10/28); one experiment at a time",
+      "at": "2026-12-02T08:01:16-05:00"
+    },
+    {
+      "name": "apply",
+      "status": "skip",
+      "note": "no approved proposal; active_experiment gate",
+      "at": "2026-12-02T08:01:17-05:00"
+    },
+    {
+      "name": "queue-decisions",
+      "status": "ok",
+      "note": "0 new; d-20261028-9cb2 still open",
+      "at": "2026-12-02T08:01:19-05:00"
+    },
+    {
+      "name": "commit",
+      "status": "skip",
+      "note": "nothing staged beyond state/digest; committed in step 10",
+      "at": "2026-12-02T08:01:23-05:00"
+    },
+    {
+      "name": "push",
+      "status": "ok",
+      "note": "push of state commit handled below",
+      "at": "2026-12-02T08:01:24-05:00"
+    },
+    {
+      "name": "ledger",
+      "status": "skip",
+      "note": "no experiment change",
+      "at": "2026-12-02T08:01:25-05:00"
+    },
+    {
+      "name": "digest",
+      "status": "ok",
+      "note": "experiments/digests/2026-12-02-936531.md",
+      "at": "2026-12-02T08:01:28-05:00"
+    },
+    {
+      "name": "email",
+      "status": "ok",
+      "note": "filed: ds-weekly-report delivers to the VP at 10:15",
+      "at": "2026-12-02T08:01:32-05:00"
+    },
+    {
+      "name": "todoist",
+      "status": "ok",
+      "note": "parent 6j6cwCjfpfpjJ3cg in Sites (6hWM6rRQFvmfhMhg; no DavesSweater project exists); no new sub-tasks",
+      "at": "2026-12-02T08:01:48-05:00"
+    }
+  ],
+  "what_changed": [],
+  "decisions_resolved": [],
+  "ahrefs_units": 0,
+  "execution_owner": {
+    "holder_pid": 15925,
+    "holder_process_start": "Wed Dec  2 13:00:03 2026",
+    "run_id": "8d7665e0-b9c3-4bd2-be56-96ad701bea53",
+    "child_pid": 15968,
+    "child_process_start": "Wed Dec  2 13:00:11 2026",
+    "writer_pgid": 15968,
+    "session_id": "8d7665e0-b9c3-4bd2-be56-96ad701bea53",
+    "lane_run_id": "2026-12-02-936531",
+    "started": "2026-12-02T08:00:53-05:00",
+    "cwd": "/Users/davidluther/Projects/worktrees/ds-experiments",
+    "note": "Live supervisor or bound writer excludes other writes; reads remain available."
+  },
+  "session_id": "8d7665e0-b9c3-4bd2-be56-96ad701bea53",
+  "active_experiment": {
+    "name": "foscoe-title-meta-ctr",
+    "status": "measuring",
+    "applied_at": "2026-09-25T10:57:00-04:00",
+    "applied_sha": "5c95c2423a72a46f3652eab7af479ba7da5f31bf",
+    "window_end": "2026-10-23",
+    "metric": "CTR on foscoe-intent queries (Search Console)",
+    "baseline": {
+      "foscoe_intent_impressions": 403,
+      "foscoe_intent_clicks": 0,
+      "foscoe_intent_ctr": "0.00%",
+      "foscoe_intent_avg_position": 10.4,
+      "as_of": "2026-09-16 re-verification, window 2026-08-18..09-14"
+    },
+    "revert_cmd": "git revert 5c95c2423a72a46f3652eab7af479ba7da5f31bf",
+    "revision": "5c95c2423a72a46f3652eab7af479ba7da5f31bf",
+    "scope": {
+      "target": "/weather/foscoe title + meta description override (single slug)",
+      "controls": "16 other town pages stay on the template",
+      "approval": "d-20260908-5ef7; experiments/proposals/2026-09-08-foscoe-title-meta-ctr.md",
+      "window_end": "2026-10-23",
+      "metric": "CTR on foscoe-intent queries (Search Console)",
+      "revert": "git revert 5c95c2423a72a46f3652eab7af479ba7da5f31bf"
+    }
+  },
+  "active_experiment_authorization": {
+    "actor": "human",
+    "at": "2026-10-14T09:36:52-04:00",
+    "revision": "5c95c2423a72a46f3652eab7af479ba7da5f31bf",
+    "scope": {
+      "target": "/weather/foscoe title + meta description override (single slug)",
+      "controls": "16 other town pages stay on the template",
+      "approval": "d-20260908-5ef7; experiments/proposals/2026-09-08-foscoe-title-meta-ctr.md",
+      "window_end": "2026-10-23",
+      "metric": "CTR on foscoe-intent queries (Search Console)",
+      "revert": "git revert 5c95c2423a72a46f3652eab7af479ba7da5f31bf"
+    },
+    "payload_sha256": "01e6d6305905f1bf04510bf5d083ee527c0a97879831c47436fd97048c920431"
+  },
+  "this_week": [
+    "idle 5th week: foscoe closed 10/23 but active_experiment still set; waiting on David to clear (Todoist 6hw55hc8pR6X2Hq8)"
+  ],
+  "cost": "cash 0 USD \u00b7 units 0 \u00b7 sonnet-5-5 \u00b7 25 tool calls",
+  "parent_task": [
+    "6j6cwCjfpfpjJ3cg"
+  ],
+  "finished": "2026-12-02T08:01:48-05:00",
+  "minutes": 0.9,
+  "digest_sent": true,
+  "digest_path": "experiments/digests/2026-12-02-936531.md",
+  "status": "ok"
+}
