@@ -1,0 +1,701 @@
+{
+  "date": "2026-12-15",
+  "location": "Vilas",
+  "location_slug": "vilas",
+  "actuals": {
+    "date": "2026-12-15",
+    "fetched_at": "2026-12-16T15:04:20.764473-05:00",
+    "location": "Vilas",
+    "location_slug": "vilas",
+    "high_f": 56.7,
+    "low_f": 27.0,
+    "wind_mph": 16.6,
+    "gust_mph": 41.4,
+    "precip_type": "mixed",
+    "rain_in": 0.228,
+    "snow_in": 0.152,
+    "precip_in": 0.38,
+    "weather_code": 73,
+    "conditions": "Moderate snow",
+    "category": "snow"
+  },
+  "sources": {
+    "googleweather": {
+      "prediction": {
+        "date": "2026-12-15",
+        "high_f": 49.1,
+        "low_f": 24.1,
+        "wind_mph": 15.0,
+        "precip_type": "snow",
+        "rain_in": 0.071,
+        "snow_in": 0.32,
+        "precip_prob": 36,
+        "fields_provided": [
+          "high",
+          "low",
+          "wind",
+          "precip_type",
+          "rain_amount"
+        ]
+      },
+      "score": {
+        "score": 62.4,
+        "grade": {
+          "verdict": "meh",
+          "ray_count": 3
+        },
+        "coverage": {
+          "high_temp": true,
+          "low_temp": true,
+          "wind": true,
+          "precip": true
+        },
+        "breakdown": {
+          "high_temp": {
+            "points": 10.2,
+            "max": 30,
+            "scored": true,
+            "predicted": 49.1,
+            "actual": 56.7,
+            "error": 7.6
+          },
+          "low_temp": {
+            "points": 24.3,
+            "max": 30,
+            "scored": true,
+            "predicted": 24.1,
+            "actual": 27.0,
+            "error": 2.9
+          },
+          "wind": {
+            "points": 20.0,
+            "max": 20,
+            "scored": true,
+            "predicted": 15.0,
+            "actual": 16.6,
+            "error": 1.6
+          },
+          "precip": {
+            "points": 7.9,
+            "max": 20,
+            "scored": true,
+            "predicted": 0.071,
+            "actual": 0.228,
+            "error": 0.157,
+            "unit": "in_liquid"
+          }
+        }
+      }
+    },
+    "metno": {
+      "prediction": {
+        "date": "2026-12-15",
+        "high_f": 53.2,
+        "low_f": null,
+        "wind_mph": 17.2,
+        "precip_type": "rain",
+        "rain_in": 0.031,
+        "snow_in": null,
+        "precip_prob": null,
+        "fields_provided": [
+          "high",
+          "wind",
+          "precip_type",
+          "rain_amount"
+        ]
+      },
+      "score": {
+        "score": 49.6,
+        "grade": {
+          "verdict": "wrong",
+          "ray_count": 2
+        },
+        "coverage": {
+          "high_temp": true,
+          "low_temp": false,
+          "wind": true,
+          "precip": true
+        },
+        "breakdown": {
+          "high_temp": {
+            "points": 22.5,
+            "max": 30,
+            "scored": true,
+            "predicted": 53.2,
+            "actual": 56.7,
+            "error": 3.5
+          },
+          "low_temp": {
+            "points": null,
+            "max": 30,
+            "scored": false,
+            "predicted": null,
+            "actual": 27.0,
+            "error": null
+          },
+          "wind": {
+            "points": 20.0,
+            "max": 20,
+            "scored": true,
+            "predicted": 17.2,
+            "actual": 16.6,
+            "error": 0.6
+          },
+          "precip": {
+            "points": 7.1,
+            "max": 20,
+            "scored": true,
+            "predicted": 0.031,
+            "actual": 0.228,
+            "error": 0.197,
+            "unit": "in_liquid"
+          }
+        }
+      }
+    },
+    "nws": {
+      "prediction": {
+        "date": "2026-12-15",
+        "high_f": 47.0,
+        "low_f": 22.0,
+        "wind_mph": 3.0,
+        "precip_type": "rain",
+        "rain_in": null,
+        "snow_in": null,
+        "precip_prob": 39,
+        "fields_provided": [
+          "high",
+          "low",
+          "wind",
+          "precip_type"
+        ],
+        "short_forecast": "Patchy Fog",
+        "detailed_forecast": "Patchy fog and a slight chance of rain before 7am, then a chance of rain and patchy fog between 7am and 8am, then patchy fog and a slight chance of rain between 8am and 9am, then a chance of rain and patchy fog between 9am and noon, then patchy fog and a slight chance of rain between noon and 2pm, then a chance of rain and patchy fog. Mostly cloudy. High near 47, with temperatures falling to around 33 in the afternoon. Northwest wind 3 to 15 mph, with gusts as high as 28 mph. Chance of precipitation is 40%. New rainfall amounts less than a tenth of an inch possible."
+      },
+      "score": {
+        "score": 25.9,
+        "grade": {
+          "verdict": "wrong",
+          "ray_count": 1
+        },
+        "coverage": {
+          "high_temp": true,
+          "low_temp": true,
+          "wind": true,
+          "precip": false
+        },
+        "breakdown": {
+          "high_temp": {
+            "points": 3.9,
+            "max": 30,
+            "scored": true,
+            "predicted": 47.0,
+            "actual": 56.7,
+            "error": 9.7
+          },
+          "low_temp": {
+            "points": 18.0,
+            "max": 30,
+            "scored": true,
+            "predicted": 22.0,
+            "actual": 27.0,
+            "error": 5.0
+          },
+          "wind": {
+            "points": 0.0,
+            "max": 20,
+            "scored": true,
+            "predicted": 3.0,
+            "actual": 16.6,
+            "error": 13.6
+          },
+          "precip": {
+            "points": 4.0,
+            "max": 20,
+            "scored": true,
+            "predicted": null,
+            "actual": 0.228,
+            "error": null,
+            "unit": "in_liquid"
+          }
+        }
+      }
+    },
+    "openmeteo": {
+      "prediction": {
+        "date": "2026-12-15",
+        "high_f": 54.4,
+        "low_f": 28.2,
+        "wind_mph": 17.2,
+        "precip_type": "rain",
+        "rain_in": 0.071,
+        "snow_in": 0.022,
+        "precip_in": 0.093,
+        "precip_prob": 44,
+        "weather_code": 61,
+        "conditions": "Slight rain",
+        "category": "rain",
+        "fields_provided": [
+          "high",
+          "low",
+          "wind",
+          "precip_type",
+          "rain_amount",
+          "snow_amount"
+        ]
+      },
+      "score": {
+        "score": 84.5,
+        "grade": {
+          "verdict": "right",
+          "ray_count": 4
+        },
+        "coverage": {
+          "high_temp": true,
+          "low_temp": true,
+          "wind": true,
+          "precip": true
+        },
+        "breakdown": {
+          "high_temp": {
+            "points": 26.1,
+            "max": 30,
+            "scored": true,
+            "predicted": 54.4,
+            "actual": 56.7,
+            "error": 2.3
+          },
+          "low_temp": {
+            "points": 29.4,
+            "max": 30,
+            "scored": true,
+            "predicted": 28.2,
+            "actual": 27.0,
+            "error": 1.2
+          },
+          "wind": {
+            "points": 20.0,
+            "max": 20,
+            "scored": true,
+            "predicted": 17.2,
+            "actual": 16.6,
+            "error": 0.6
+          },
+          "precip": {
+            "points": 9.0,
+            "max": 20,
+            "scored": true,
+            "predicted": 0.071,
+            "actual": 0.228,
+            "error": 0.157,
+            "unit": "in_liquid"
+          }
+        }
+      }
+    },
+    "openweathermap": {
+      "prediction": {
+        "date": "2026-12-15",
+        "high_f": 55.0,
+        "low_f": null,
+        "wind_mph": 13.1,
+        "precip_type": "rain",
+        "rain_in": 0.072,
+        "snow_in": null,
+        "precip_prob": 100,
+        "fields_provided": [
+          "high",
+          "wind",
+          "precip_type",
+          "rain_amount"
+        ]
+      },
+      "score": {
+        "score": 54.8,
+        "grade": {
+          "verdict": "wrong",
+          "ray_count": 2
+        },
+        "coverage": {
+          "high_temp": true,
+          "low_temp": false,
+          "wind": true,
+          "precip": true
+        },
+        "breakdown": {
+          "high_temp": {
+            "points": 27.9,
+            "max": 30,
+            "scored": true,
+            "predicted": 55.0,
+            "actual": 56.7,
+            "error": 1.7
+          },
+          "low_temp": {
+            "points": null,
+            "max": 30,
+            "scored": false,
+            "predicted": null,
+            "actual": 27.0,
+            "error": null
+          },
+          "wind": {
+            "points": 19.0,
+            "max": 20,
+            "scored": true,
+            "predicted": 13.1,
+            "actual": 16.6,
+            "error": 3.5
+          },
+          "precip": {
+            "points": 7.9,
+            "max": 20,
+            "scored": true,
+            "predicted": 0.072,
+            "actual": 0.228,
+            "error": 0.156,
+            "unit": "in_liquid"
+          }
+        }
+      }
+    },
+    "raysweather": {
+      "prediction": {
+        "date": "2026-12-15",
+        "high_f": 49,
+        "low_f": 24,
+        "golfballs": 1,
+        "icon_day": "Day/02_Rain/01_Sct_Rain_Light.png",
+        "icon_night": "Night/04_Snow/01_Sct_Flurries.png",
+        "precip_type": "rain",
+        "fields_provided": [
+          "high",
+          "low",
+          "precip_type"
+        ]
+      },
+      "score": {
+        "score": 37.9,
+        "grade": {
+          "verdict": "wrong",
+          "ray_count": 1
+        },
+        "coverage": {
+          "high_temp": true,
+          "low_temp": true,
+          "wind": false,
+          "precip": false
+        },
+        "breakdown": {
+          "high_temp": {
+            "points": 9.9,
+            "max": 30,
+            "scored": true,
+            "predicted": 49,
+            "actual": 56.7,
+            "error": 7.7
+          },
+          "low_temp": {
+            "points": 24.0,
+            "max": 30,
+            "scored": true,
+            "predicted": 24,
+            "actual": 27.0,
+            "error": 3.0
+          },
+          "wind": {
+            "points": null,
+            "max": 20,
+            "scored": false,
+            "predicted": null,
+            "actual": 16.6,
+            "error": null
+          },
+          "precip": {
+            "points": 4.0,
+            "max": 20,
+            "scored": true,
+            "predicted": null,
+            "actual": 0.228,
+            "error": null,
+            "unit": "in_liquid"
+          }
+        }
+      }
+    },
+    "tomorrowio": {
+      "prediction": {
+        "date": "2026-12-15",
+        "high_f": 48.4,
+        "low_f": 25.5,
+        "wind_mph": 19.0,
+        "precip_type": "mixed",
+        "rain_in": 0.01,
+        "snow_in": 0.29,
+        "precip_prob": 15,
+        "fields_provided": [
+          "high",
+          "low",
+          "wind",
+          "precip_type",
+          "rain_amount",
+          "snow_amount"
+        ]
+      },
+      "score": {
+        "score": 74.2,
+        "grade": {
+          "verdict": "meh",
+          "ray_count": 3
+        },
+        "coverage": {
+          "high_temp": true,
+          "low_temp": true,
+          "wind": true,
+          "precip": true
+        },
+        "breakdown": {
+          "high_temp": {
+            "points": 8.1,
+            "max": 30,
+            "scored": true,
+            "predicted": 48.4,
+            "actual": 56.7,
+            "error": 8.3
+          },
+          "low_temp": {
+            "points": 28.5,
+            "max": 30,
+            "scored": true,
+            "predicted": 25.5,
+            "actual": 27.0,
+            "error": 1.5
+          },
+          "wind": {
+            "points": 20.0,
+            "max": 20,
+            "scored": true,
+            "predicted": 19.0,
+            "actual": 16.6,
+            "error": 2.4
+          },
+          "precip": {
+            "points": 17.6,
+            "max": 20,
+            "scored": true,
+            "predicted": 0.01,
+            "actual": 0.228,
+            "error": 0.218,
+            "unit": "in_liquid"
+          }
+        }
+      }
+    },
+    "visualcrossing": {
+      "prediction": {
+        "date": "2026-12-15",
+        "high_f": 55.2,
+        "low_f": 26.2,
+        "wind_mph": 18.3,
+        "precip_type": "mixed",
+        "rain_in": 0.067,
+        "snow_in": 0.1,
+        "precip_prob": 38,
+        "fields_provided": [
+          "high",
+          "low",
+          "wind",
+          "precip_type",
+          "rain_amount",
+          "snow_amount"
+        ]
+      },
+      "score": {
+        "score": 97.3,
+        "grade": {
+          "verdict": "right",
+          "ray_count": 5
+        },
+        "coverage": {
+          "high_temp": true,
+          "low_temp": true,
+          "wind": true,
+          "precip": true
+        },
+        "breakdown": {
+          "high_temp": {
+            "points": 28.5,
+            "max": 30,
+            "scored": true,
+            "predicted": 55.2,
+            "actual": 56.7,
+            "error": 1.5
+          },
+          "low_temp": {
+            "points": 30.0,
+            "max": 30,
+            "scored": true,
+            "predicted": 26.2,
+            "actual": 27.0,
+            "error": 0.8
+          },
+          "wind": {
+            "points": 20.0,
+            "max": 20,
+            "scored": true,
+            "predicted": 18.3,
+            "actual": 16.6,
+            "error": 1.7
+          },
+          "precip": {
+            "points": 18.8,
+            "max": 20,
+            "scored": true,
+            "predicted": 0.067,
+            "actual": 0.228,
+            "error": 0.161,
+            "unit": "in_liquid"
+          }
+        }
+      }
+    },
+    "weatherapi": {
+      "prediction": {
+        "date": "2026-12-15",
+        "high_f": 50.4,
+        "low_f": 24.6,
+        "wind_mph": 16.6,
+        "precip_type": "mixed",
+        "rain_in": 0.05,
+        "snow_in": 0.268,
+        "precip_prob": 80,
+        "fields_provided": [
+          "high",
+          "low",
+          "wind",
+          "precip_type",
+          "rain_amount",
+          "snow_amount"
+        ]
+      },
+      "score": {
+        "score": 78.3,
+        "grade": {
+          "verdict": "right",
+          "ray_count": 4
+        },
+        "coverage": {
+          "high_temp": true,
+          "low_temp": true,
+          "wind": true,
+          "precip": true
+        },
+        "breakdown": {
+          "high_temp": {
+            "points": 14.1,
+            "max": 30,
+            "scored": true,
+            "predicted": 50.4,
+            "actual": 56.7,
+            "error": 6.3
+          },
+          "low_temp": {
+            "points": 25.8,
+            "max": 30,
+            "scored": true,
+            "predicted": 24.6,
+            "actual": 27.0,
+            "error": 2.4
+          },
+          "wind": {
+            "points": 20.0,
+            "max": 20,
+            "scored": true,
+            "predicted": 16.6,
+            "actual": 16.6,
+            "error": 0.0
+          },
+          "precip": {
+            "points": 18.4,
+            "max": 20,
+            "scored": true,
+            "predicted": 0.05,
+            "actual": 0.228,
+            "error": 0.178,
+            "unit": "in_liquid"
+          }
+        }
+      }
+    },
+    "composite": {
+      "prediction": {
+        "high_f": 51.6,
+        "low_f": 25.1,
+        "wind_mph": 14.9,
+        "precip_type": "mixed",
+        "rain_in": 0.053,
+        "snow_in": 0.17,
+        "precip_in": 0.223,
+        "members": [
+          "googleweather",
+          "metno",
+          "nws",
+          "openmeteo",
+          "openweathermap",
+          "tomorrowio",
+          "visualcrossing",
+          "weatherapi"
+        ],
+        "member_count": 8
+      },
+      "score": {
+        "score": 83.5,
+        "grade": {
+          "verdict": "right",
+          "ray_count": 4
+        },
+        "coverage": {
+          "high_temp": true,
+          "low_temp": true,
+          "wind": true,
+          "precip": true
+        },
+        "breakdown": {
+          "high_temp": {
+            "points": 17.7,
+            "max": 30,
+            "scored": true,
+            "predicted": 51.6,
+            "actual": 56.7,
+            "error": 5.1
+          },
+          "low_temp": {
+            "points": 27.3,
+            "max": 30,
+            "scored": true,
+            "predicted": 25.1,
+            "actual": 27.0,
+            "error": 1.9
+          },
+          "wind": {
+            "points": 20.0,
+            "max": 20,
+            "scored": true,
+            "predicted": 14.9,
+            "actual": 16.6,
+            "error": 1.7
+          },
+          "precip": {
+            "points": 18.5,
+            "max": 20,
+            "scored": true,
+            "predicted": 0.053,
+            "actual": 0.228,
+            "error": 0.175,
+            "unit": "in_liquid"
+          }
+        }
+      }
+    }
+  }
+}
