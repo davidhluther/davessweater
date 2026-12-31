@@ -51,6 +51,10 @@ export async function getFireworksForecast(): Promise<FireworksForecastFile | nu
   return readJson<FireworksForecastFile>(join(DATA, "fireworks_forecast.json"));
 }
 
+export async function getNyeFireworksForecast(): Promise<FireworksForecastFile | null> {
+  return readJson<FireworksForecastFile>(join(DATA, "nye_fireworks_forecast.json"));
+}
+
 export async function getTerrain(): Promise<TerrainFile | null> {
   return readJson<TerrainFile>(join(DATA, "terrain.json"));
 }
