@@ -33,6 +33,16 @@ export interface ReportEntry {
 
 export const REPORTS: ReportEntry[] = [
   {
+    title: "New Year's Eve 2026 fireworks in Boone and the High Country: Times, sky forecast, and who can watch",
+    href: "/reports/fireworks-new-years-eve-2026",
+    date: "2026-12-31",
+    summary:
+      "What you get: The three midnight shows at Sugar Mountain, Beech Mountain, and Appalachian Ski Mtn., which ones are free to watch, a fireworks-specific sky forecast, the midnight wind chill at each, and a sightline check from any address.",
+    // CC0 1.0, owner-supplied ("Feuerwerk_1"); generic fireworks, not a local shot.
+    image: "/assets/fireworks-photo.webp",
+    imageAlt: "Fireworks bursting against a night sky",
+  },
+  {
     title: "Grandfather Mountain Highland Games 2026: Schedule, Parking & Day Planner",
     href: "/reports/grandfather-mountain-highland-games-planner-2026",
     date: "2026-07-06",

@@ -105,7 +105,12 @@ function recommendation(results: ShowResult[], sky: CheckerShowSky[], spots: Che
   return "Nothing clears from your spot, and no tested public spot bails you out. Pick a show and attend in person.";
 }
 
-export default function SightlineChecker({ sky, spots }: { sky: CheckerShowSky[]; spots: CheckerSpot[] }) {
+/** A launch site to test; defaults to the Fourth of July venues. */
+export interface CheckerVenue { id: string; name: string; lat: number; lon: number }
+
+export default function SightlineChecker(
+  { sky, spots, venues = VENUES }: { sky: CheckerShowSky[]; spots: CheckerSpot[]; venues?: CheckerVenue[] },
+) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [address, setAddress] = useState("");
   const tilesRef = useRef(new Map<string, ImageData>());
@@ -138,7 +143,7 @@ export default function SightlineChecker({ sky, spots }: { sky: CheckerShowSky[]
       setStatus({ kind: "working", message: "Reading the terrain around you…" });
       const ground = await bestGroundNear(getElev, { lat, lon });
       const results: ShowResult[] = [];
-      for (const v of VENUES) {
+      for (const v of venues) {
         setStatus({ kind: "working", message: `Checking the ${v.name} show…` });
         const r90 = await losToBurst(getElev, { lat, lon }, ground, { lat: v.lat, lon: v.lon }, BURST_TYPICAL_M);
         const r150 = await losToBurst(getElev, { lat, lon }, ground, { lat: v.lat, lon: v.lon }, BURST_FINALE_M);
@@ -230,7 +235,7 @@ export default function SightlineChecker({ sky, spots }: { sky: CheckerShowSky[]
           Use My Location
         </button>
         <span className="ds-body text-muted">or</span>
-        <form onSubmit={checkAddress} className="flex min-w-0 flex-1 gap-2">
+        <form onSubmit={checkAddress} className="flex min-w-0 flex-1 basis-full gap-2 sm:basis-0">
           <input
             type="text"
             value={address}

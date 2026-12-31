@@ -63,6 +63,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages = [
     { url: `${base}/methodology`, changeFrequency: "monthly" as const, priority: 0.7 },
     { url: `${base}/about`, changeFrequency: "monthly" as const, priority: 0.6 },
+    { url: `${base}/reports/fireworks-new-years-eve-2026`, changeFrequency: "daily" as const, priority: 0.8 },
     { url: `${base}/reports/fireworks-fourth-july-2026`, changeFrequency: "daily" as const, priority: 0.8 },
     { url: `${base}/reports/grandfather-mountain-highland-games-planner-2026`, changeFrequency: "weekly" as const, priority: 0.8 },
   ];

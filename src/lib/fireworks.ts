@@ -114,10 +114,21 @@ export function downwindCompass(fromDeg: number): string {
 }
 
 export function windowStats(hours: FireworksHour[]): WindowStats | null {
-  const window = hours.filter((h) => {
+  return statsOver(hours.filter((h) => {
     const hr = Number(h.time.slice(11, 13));
     return (SHOW_WINDOW_HOURS as readonly number[]).includes(hr);
-  });
+  }));
+}
+
+/**
+ * Same aggregation over an explicit list of local hours ("2026-12-31T23",
+ * "2027-01-01T00"), for shows whose window is not 8-11 PM or crosses midnight.
+ */
+export function windowStatsAt(hours: FireworksHour[], hourPrefixes: readonly string[]): WindowStats | null {
+  return statsOver(hours.filter((h) => hourPrefixes.includes(h.time.slice(0, 13))));
+}
+
+function statsOver(window: FireworksHour[]): WindowStats | null {
   if (!window.length) return null;
   const spread = window
     .filter((h) => h.temp_f !== null && h.dewpoint_f !== null)
@@ -142,8 +153,11 @@ export function windowStats(hours: FireworksHour[]): WindowStats | null {
 
 const r1 = (x: number) => Math.round(x * 10) / 10;
 
-/** Apply the published rubric to a night's window stats. */
-export function nightVerdict(stats: WindowStats | null): NightOutlook {
+/**
+ * Apply the published rubric to a night's window stats. `precipWord` names
+ * what falls ("Rain" in July; winter pages pass "Snow or rain").
+ */
+export function nightVerdict(stats: WindowStats | null, precipWord = "Rain"): NightOutlook {
   // Low cloud is the core mountain-show signal; without it we don't guess.
   if (!stats || stats.cloudLowAvg === null) {
     return { verdict: "unavailable", reasons: [], stats: stats ?? null };
@@ -164,7 +178,7 @@ export function nightVerdict(stats: WindowStats | null): NightOutlook {
     stats.precipProbAvg !== null && stats.precipTotalIn !== null &&
     stats.precipProbAvg >= R.obstructed.precipProbAvgPct && stats.precipTotalIn >= R.obstructed.precipTotalIn
   ) {
-    reasons.push(`Rain is likely (${Math.round(stats.precipProbAvg)}%) and material (${r1(stats.precipTotalIn)}″).`);
+    reasons.push(`${precipWord} is likely (${Math.round(stats.precipProbAvg)}%) and material (${r1(stats.precipTotalIn)}″).`);
   }
   if (reasons.length) return { verdict: "obstructed", reasons, stats };
 
@@ -175,7 +189,7 @@ export function nightVerdict(stats: WindowStats | null): NightOutlook {
     reasons.push(`A ${Math.round(stats.cloudMidAvg)}% mid-level deck may mute the high bursts.`);
   }
   if (stats.precipProbAvg !== null && stats.precipProbAvg >= R.iffy.precipProbAvgPct) {
-    reasons.push(`Rain chance averages ${Math.round(stats.precipProbAvg)}%.`);
+    reasons.push(`${precipWord} chance averages ${Math.round(stats.precipProbAvg)}%.`);
   }
   if (stats.spreadMinF !== null && stats.spreadMinF < R.iffy.spreadMinF) {
     reasons.push(`Temp and dew point pinch to ${r1(stats.spreadMinF)}°F, the valley-fog setup.`);
