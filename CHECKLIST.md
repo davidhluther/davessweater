@@ -4,14 +4,15 @@ This file is the durable single source of truth for outstanding work. Read it at
 start of each session and keep it current — check items off, add new ones, and update it
 in the same change that completes a task. Do not rely on chat memory; this file wins.
 
-## New Year's Eve fireworks report (12/31) — branch `feat/nye-fireworks-2026`, awaiting owner merge
+## New Year's Eve fireworks report (12/31) — merged and live 12/31 (PR 180)
 
 - [x] `/reports/fireworks-new-years-eve-2026`: Sugar Mountain, Beech Mountain and Appalachian Ski Mtn., each read off
       the resort's own page on 12/31; sky verdict on the three hours around midnight, wind chill, sightline checker.
 - [x] `scripts/capture_nye_fireworks_forecast.py` in `daily_capture.yml`, self-gating 12/26 to 12/31; 12/31 data committed.
 - [x] Homepage strip, sitemap, reports list and share image. The strip and the forecast retire themselves on 01/01.
 - [x] vitest, pytest, copy lint, eslint, production build, design gate (mechanical) and a 390 px walk all pass.
-- [ ] **OWNER:** merge to `main` (production deploy).
+- [x] Owner said merge 12/31; PR 180 merged, page live on davessweater.com.
+- [x] IndexNow key in `public/` and `scripts/indexnow_ping.py`; run it after a new page deploys.
 - [ ] Next December: re-verify the three shows and bump `NYE_SEASON` and the route year.
 
 ## Wind range-width tax 0.5x to 0.25x (12/01) — branch `fix/wind-range-tax-025-1201`, local only, awaiting owner merge
