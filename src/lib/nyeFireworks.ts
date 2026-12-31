@@ -125,16 +125,18 @@ export const NYE_VENUES: NyeVenue[] = [
       { name: "Appalachian Ski Mtn. (official)", url: "https://appskimtn.com/news/new-years-eve-celebration" },
       { name: "Watauga Democrat roundup", url: "https://www.wataugademocrat.com/news/main_street/new-years-eve-in-the-high-country-brings-music-and-fireworks/article_fc7b450a-c6c1-4279-b19d-d8168e4e2bfe.html" },
       { name: "ExploreBoone (Watauga County TDA)", url: "https://www.exploreboone.com/event/new-years-eve-at-appalachian-ski-mountain/28613/" },
+      { name: "High Country Host roundup", url: "https://highcountryhost.com/NC-High-Country-New-Years-Celebrations-2026" },
     ],
     verifiedOn: "2026-12-31",
     weatherPolicy: "Not stated.",
     logistics: [
       "This one is not a drive-up show. The resort, verbatim: \"parking for NYE is limited to guests who have made advanced skiing, snowboarding or ice skating reservations ONLY. No admission will be given this year to people who have not made reservations.\"",
       "The resort confirms fireworks, late-night skiing, and ice skating for the night. It names no outside viewing spot.",
-      "The county TDA lists a torchlight parade at 11:45 PM.",
+      "The county TDA lists the slopes open until 11:30 PM and a torchlight parade at 11:45 PM. The Watauga Democrat puts the torchlight show and fireworks at 12 a.m., so be in place by 11:45.",
+      "Questions about a reservation go to the resort at (828) 295-7828.",
     ],
     caveats: [
-      "The resort's own page promises fireworks and gives no clock time. Midnight comes from the Watauga Democrat's roundup and the county TDA, so we mark the time as reported.",
+      "The resort's own page promises fireworks and gives no clock time. Midnight comes from the Watauga Democrat (\"about midnight\") and the High Country Host roundup (\"midnight fireworks\"), so we mark the time as reported.",
     ],
   },
 ];
@@ -146,7 +148,7 @@ export const NYE_NO_SHOW_TOWNS: { id: string; town: string; headline: string; no
     town: "Boone",
     headline: "a ball drop, no fireworks",
     note:
-      "Downtown Boone's midnight is the Horton Hotel's rooftop ball drop. No Boone listing we could find mentions fireworks. The nearest show is Appalachian Ski Mtn., which is reservation holders only this year, so the nearest one you can walk up to is Sugar Mountain or Beech Mountain.",
+      "Downtown Boone's midnight is the Horton Hotel's rooftop ball drop, which the county TDA says you can watch free from the Jones House lawn across King Street. No Boone listing we could find mentions fireworks. The nearest show is Appalachian Ski Mtn., which is reservation holders only this year, so the nearest one you can walk up to is Sugar Mountain or Beech Mountain.",
     sources: [
       { name: "ExploreBoone, Horton Hotel ball drop", url: "https://www.exploreboone.com/event/the-horton-hotel-nye-ball-drop/26667/" },
     ],

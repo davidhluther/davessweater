@@ -118,7 +118,7 @@ function buildFaqs(views: VenueView[], sunset: string | null): Faq[] {
     {
       id: "faq-time",
       q: "What time are the New Year's Eve fireworks in the High Country?",
-      a: "Midnight, all three. Sugar Mountain Resort and Beech Mountain Resort both state midnight on their own pages; Sugar adds a torchlight parade down the slopes at 11:45 PM. Appalachian Ski Mtn. confirms fireworks without printing a time, and local coverage puts it at about midnight too. We found no early, kid-bedtime show anywhere in the three counties this year.",
+      a: "All three are set for midnight. Sugar Mountain Resort and Beech Mountain Resort both state midnight on their own pages; Sugar adds a torchlight parade down the slopes at 11:45 PM. Appalachian Ski Mtn. confirms fireworks without printing a time, and local coverage puts it at about midnight too. We found no early, kid-bedtime show anywhere in the three counties this year.",
     },
     {
       id: "faq-free",
@@ -128,13 +128,13 @@ function buildFaqs(views: VenueView[], sunset: string | null): Faq[] {
     {
       id: "faq-both",
       q: "Can I see more than one show?",
-      a: "Attend more than one, no. They all fire at the same minute. Sugar and Beech sit about five miles apart with Banner Elk in the valley between them, so a high, open spot between them has a chance at both; run your address through the checker on this page and it will tell you what the terrain allows.",
+      a: "Attend more than one, no. All three are set for the same time. Sugar and Beech sit about five miles apart with Banner Elk in the valley between them, so a high, open spot between them has a chance at both; run your address through the checker on this page and it will tell you what the terrain allows.",
     },
     {
       id: "faq-cold",
       q: "How cold will it be at midnight?",
       a: temps.length
-        ? `As of this morning's forecast, at midnight: ${temps.join("; ")}. "Feels like" is the National Weather Service wind chill. You will be standing still on snow for half an hour or more, which feels colder than the number.`
+        ? `As of this morning's forecast, at midnight: ${temps.join("; ")}. "Feels like" is the National Weather Service wind chill. You will be standing still on snow while you wait, which feels colder than the number.`
         : "The per-show midnight temperature and wind chill appear on this page once the forecast is within range. Plan for below freezing at resort elevation, standing still on snow.",
     },
     {
@@ -268,7 +268,7 @@ export default async function Page() {
           </p>
           <h1 className="mt-1 ds-h1">{`New Year's Eve ${YEAR} fireworks in Boone & the High Country`}</h1>
           <p className="mt-2 max-w-2xl text-sm text-white/70">
-            Three shows, all at ski resorts, all at midnight. Two are free to watch and one is reservation
+            Three shows, all at ski resorts, all set for midnight. Two are free to watch and one is reservation
             holders only. Below are each show&apos;s sky forecast, the wind chill you will be standing in,
             and a sightline check from any address.
           </p>
@@ -375,7 +375,7 @@ export default async function Page() {
         </div>
         {showSky && windBits.length > 0 && (
           <p className="mt-3 max-w-2xl ds-body text-muted">
-            <strong className="text-foreground">Smoke check.</strong> Wind around midnight runs{" "}
+            <strong className="text-foreground">Smoke check.</strong> Wind averaged over the hour either side of midnight runs{" "}
             {windBits.join(" | ")}. Smoke drifts downwind, so stand on the upwind side of whichever show you
             pick.
           </p>
@@ -391,20 +391,20 @@ export default async function Page() {
       <SectionBand tone="dark" id="cold" className="max-w-4xl">
         <h2 className="ds-h2">How Cold Is Midnight on the Mountain?</h2>
         <p className="mb-3 mt-1 max-w-2xl text-sm text-white/70">
-          Nobody needs dusk computed on December 31; the sun set in Boone at {sunset ?? "5:22 PM"}. The
-          number that decides your night is the one you stand in.{" "}
+          The sun sets in Boone at {sunset ?? "5:22 PM"} on December 31, so darkness is settled long
+          before midnight. The number that decides your night is the one you stand in.{" "}
           <strong className="text-orange-300">Feels Like</strong> is the National Weather Service wind
           chill at each launch site for the midnight hour.
         </p>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[34rem] text-sm">
+          <table className="w-full min-w-[36rem] text-sm">
             <thead>
               <tr className="border-b border-white/20 text-left text-white/70">
                 <th className="py-2 pr-3">Show</th>
-                <th className="py-2 pr-3">First Shell</th>
-                <th className="py-2 pr-3">Air Temp</th>
                 <th className="py-2 pr-3 font-bold text-orange-300">Feels Like</th>
+                <th className="py-2 pr-3">Air Temp</th>
                 <th className="py-2 pr-3">Wind</th>
+                <th className="py-2 pr-3">First Shell</th>
                 <th className="py-2">Who Can Watch</th>
               </tr>
             </thead>
@@ -416,17 +416,17 @@ export default async function Page() {
                       {venue.name}
                     </a>
                   </td>
-                  <td className="py-2 pr-3 whitespace-nowrap">
-                    {timeLabel(venue).replace(/^m/, "M")}
-                  </td>
-                  <td className="py-2 pr-3 tabular-nums whitespace-nowrap">
-                    {showSky && atStart?.temp_f != null ? `${Math.round(atStart.temp_f)}°F` : "—"}
-                  </td>
                   <td className="py-2 pr-3 tabular-nums whitespace-nowrap font-semibold text-orange-300">
                     {showSky && feelsLikeF !== null ? `${Math.round(feelsLikeF)}°F` : "—"}
                   </td>
                   <td className="py-2 pr-3 tabular-nums whitespace-nowrap">
+                    {showSky && atStart?.temp_f != null ? `${Math.round(atStart.temp_f)}°F` : "—"}
+                  </td>
+                  <td className="py-2 pr-3 tabular-nums whitespace-nowrap">
                     {showSky && atStart?.wind_mph != null ? `${Math.round(atStart.wind_mph)} mph` : "—"}
+                  </td>
+                  <td className="py-2 pr-3 whitespace-nowrap">
+                    {timeLabel(venue).replace(/^m/, "M")}
                   </td>
                   <td className="py-2 whitespace-nowrap">{venue.access === "free" ? "Anyone, free" : "Reservations only"}</td>
                 </tr>
@@ -435,15 +435,15 @@ export default async function Page() {
           </table>
         </div>
         <p className="mt-3 max-w-2xl text-sm text-white/70">
-          A sweater alone does not cover this. You will stand still on snow for half an hour or more
-          between the torchlight parade and the last shell. Dress for colder than the table says and bring
-          something to stand on.
+          A sweater alone does not cover this. Expect to stand still on snow for a while; Sugar&apos;s
+          torchlight parade starts 15 minutes before the first shell. Dress for colder than the table says
+          and bring something to stand on.
         </p>
         {moonDownAtMidnight && (
           <p className="mt-3 max-w-2xl text-sm text-white/70">
-            <strong className="text-white">The moon, since you asked.</strong> A{" "}
-            {Math.round(newYearPacket.moon.fraction * 100)}%-lit {newYearPacket.moon.name} does not rise
-            until {fmtTime(newYearPacket.moonrise, NY_TZ)}, after the finales. Photographers get a
+            <strong className="text-white">The moon, since you asked.</strong> The{" "}
+            {newYearPacket.moon.name} does not rise until {fmtTime(newYearPacket.moonrise, NY_TZ)}, after
+            the finales. Photographers get a
             moonless sky for the whole show.
           </p>
         )}
@@ -491,7 +491,7 @@ export default async function Page() {
                 <p className="mt-1.5 ds-body text-muted">
                   <strong className="text-foreground">{venue.locationName}, {venue.town}.</strong>{" "}
                   {venue.officialWording
-                    ? <>Official wording: &ldquo;{venue.officialWording}&rdquo;</>
+                    ? <>The resort says, &ldquo;{venue.officialWording}&rdquo;</>
                     : <>The resort confirms fireworks and publishes no start time; local coverage says about midnight.</>}
                 </p>
                 <p className={`mt-1.5 text-sm font-semibold ${venue.access === "free" ? "text-green-700" : "text-orange-600"}`}>
@@ -580,7 +580,7 @@ export default async function Page() {
           The sightline check uses USGS bare-earth elevation (about 33 ft resolution) from the open AWS
           terrain tiles, earth curvature with a standard refraction allowance, eye height about 6 ft above
           the local high ground, and a published ±{ftFromM50(MARGIN_NOISE_M)} ft noise band. Typical shells
-          burst around {ftFromM50(BURST_TYPICAL_M)} ft up and finales near {ftFromM50(BURST_FINALE_M)} ft.
+          burst around {ftFromM50(BURST_TYPICAL_M)} ft up and finales near {ftFromM50(BURST_FINALE_M)} ft.{" "}
           Launch coordinates are each resort&apos;s base area, since none of the three publishes its exact
           launch point, so treat a close call as a maybe. The model cannot see trees or buildings.
         </p>

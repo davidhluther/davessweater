@@ -21,7 +21,7 @@ export default async function OgImage() {
   // The hero volley, quoted in the card's sky.
   const bursts = [
     { top: -150, right: -110, size: 430, rgb: "248, 113, 113" },
-    { top: 40, right: 250, size: 260, rgb: "255, 255, 255" },
+    { top: -110, right: 300, size: 220, rgb: "255, 255, 255" },
     { top: 170, right: -60, size: 320, rgb: "96, 165, 250" },
   ];
 
@@ -91,7 +91,7 @@ export default async function OgImage() {
             marginTop: "auto",
             justifyContent: "space-between",
             alignItems: "center",
-            fontSize: 26,
+            fontSize: 22,
           }}
         >
           <span>davessweater.com/reports/fireworks-new-years-eve-2026</span>
