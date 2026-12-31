@@ -4,6 +4,13 @@ This file is the durable single source of truth for outstanding work. Read it at
 start of each session and keep it current — check items off, add new ones, and update it
 in the same change that completes a task. Do not rely on chat memory; this file wins.
 
+## Self-hosted fonts (12/31) — branch `fix/self-host-fonts`, awaiting owner merge
+
+- [x] Inter and Space Grotesk load from `src/assets/fonts/` through `next/font/local`. A failed Google Fonts fetch
+      failed the preview build of PR 181 on 12/31; the build no longer reaches Google Fonts.
+- [x] Same layout as production at 390 px and 1280 px (identical heading box and page height; under 0.1% of pixels differ).
+- [ ] **OWNER:** merge to `main` (production deploy).
+
 ## New Year's Eve fireworks report (12/31) — merged and live 12/31 (PR 180)
 
 - [x] `/reports/fireworks-new-years-eve-2026`: Sugar Mountain, Beech Mountain and Appalachian Ski Mtn., each read off
