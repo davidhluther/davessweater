@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { weatherNavTowns } from "@/lib/towns";
@@ -10,8 +10,17 @@ import JsonLd from "@/components/JsonLd";
 import AnalyticsScripts from "@/components/AnalyticsScripts";
 import TrackingOptOut from "@/components/TrackingOptOut";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-space-grotesk" });
+// Self-hosted (both SIL Open Font License, latin subset, variable weight) so a
+// build never depends on reaching Google Fonts; a failed fetch there failed a
+// deploy on 12/31/2026.
+const inter = localFont({
+  src: "../assets/fonts/inter-latin-wght-normal.woff2",
+  weight: "100 900", style: "normal", display: "swap", variable: "--font-inter",
+});
+const spaceGrotesk = localFont({
+  src: "../assets/fonts/space-grotesk-latin-wght-normal.woff2",
+  weight: "300 700", style: "normal", display: "swap", variable: "--font-space-grotesk",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://davessweater.com"),
