@@ -381,6 +381,13 @@ export default async function Page() {
           (July 9–12, MacRae Meadows). Filter the schedule, then get parking by day, the shuttle fare,
           between-event walk times, and a printable per-day itinerary.
         </p>
+        <p className="mt-2 text-sm">
+          <span className="font-bold">Winter edition.</span> The{" "}
+          <Link href="/reports/fireworks-new-years-eve-2026" className="text-teal underline underline-offset-2">
+            New Year&apos;s Eve 2026 fireworks report
+          </Link>{" "}
+          covers the three midnight shows at Sugar Mountain, Beech Mountain, and Appalachian Ski Mtn.
+        </p>
       </SectionBand>
 
       <SectionBand tone="light" id="checker" className="max-w-4xl">
